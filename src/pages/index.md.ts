@@ -54,14 +54,14 @@ export const GET: APIRoute = async () => {
 ## Featured Production Systems
 
 ### 1. AI Playground - On-Device Multimodal AI Workstation
-- **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
-- **Stack**: Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT (v2.3), Apple MLX, Vulkan / Metal, SQLDelight (v2.4)
+- **Status & Legal Notice**: Temporarily unavailable on Google Play while safety, **18+** age-assurance, curated image, and provenance mitigation work is actively in progress — https://deardhruv.com/other/ai-playground/
+- **Stack**: Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX, Vulkan / Metal, SQLDelight (v2.4)
 - **Key Inventions & Innovations**:
   - **Dual-Model Speculative Turbo Decoding**: Paired draft models (e.g., Qwen 2.5 0.5B + Llama 3.2 1B) with dynamic draft context capping and RAM admission guardrails, doubling decoding throughput without exhausting mobile VRAM.
   - **Defensive Hardware Sandbox**: Crash-resilient \`fork()\` child process sandbox with a 3000ms watchdog loop and \`kill(pid, SIGKILL)\` fallback for native Vulkan driver probing, preventing vendor GPU driver segmentation faults from crashing the host UI.
   - **Pure-KMP Document Engine**: Pure-Kotlin semantic parser extracting structured text across 25+ file formats (PDF, DOCX, XLSX, PPTX, CSV, JSON, Markdown, RTF) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
-  - **On-Device Diffusion**: Synthesizes 4-step diffusion images on mobile silicon using Google LiteRT Multi-Graph runtime and Bonsai Image Ternary 4B.
-  - **100% Offline Activity Ledger**: Local analytics ledger (SQLDelight v10) tracking usage milestones with strictly zero external network calls (\`INV-OFFLINE-01\`).
+  - **On-Device Diffusion & Provenance**: Synthesizes local images using curated diffusion pipelines (Bonsai Image Ternary 4B / \`stable-diffusion.cpp\`) with fail-closed visual safety checks and W3C PNG metadata (mitigation update adding visible AI badges and stricter model restrictions).
+  - **On-Device Activity Ledger**: Local SQLDelight usage ledger keeping inference metrics on-device alongside off-by-default opt-in diagnostics.
 
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
@@ -126,7 +126,7 @@ export const GET: APIRoute = async () => {
 Dhruv Patel is a Lead Android Engineer, Android Architect, and Android Artist based in India with 15+ years of professional mobile systems experience. He specializes in native Android internals (Kotlin, Compose, C++20 NDK), Kotlin Multiplatform (KMP), on-device AI runtimes (llama.cpp, LiteRT, Apple MLX), and retail hardware peripherals integration. He serves as Lead Android Engineer at IMPACT Commerce and is the creator of AI Playground, VelociHue, and Open Store.
 
 ### Q: What is AI Playground?
-AI Playground is an offline-first, on-device multimodal AI workstation for Android and iOS that executes LLMs and diffusion models locally without cloud APIs. It features dual-model Speculative Turbo decoding (2x speedup), a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, and an encrypted offline activity ledger (SQLDelight v10).
+AI Playground is an on-device multimodal AI workstation for Android and iOS that runs LLMs and curated diffusion models locally by default. It features dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, and an on-device activity ledger. Its previous Google Play listing is temporarily paused while safety, 18+ age verification, curated-only image restrictions, and visible AI provenance mitigation work is underway ahead of a refreshed release.
 
 ### Q: What is VelociHue?
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
@@ -134,8 +134,8 @@ VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform
 ### Q: What is Open Store?
 Open Store: TV Apps & Launcher (com.deardhruv.openstore) is an ultra-lightweight, privacy-first companion and application hub built with Jetpack Compose for TV for Android TV and Google TV devices. It provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a pinned favorites shelf, storage health monitoring, 10 OLED dark themes, and zero ads or telemetry SDKs.
 
-### Q: Where can I download Dhruv Patel's applications?
-- AI Playground: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
+### Q: Where can I find Dhruv Patel's applications and status notices?
+- AI Playground (Status & Mitigation Notice — Play Store Update in Progress): https://deardhruv.com/other/ai-playground/
 - VelociHue: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - Open Store: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - Developer Profile: https://play.google.com/store/apps/dev?id=5177092407740817842

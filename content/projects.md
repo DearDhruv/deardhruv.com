@@ -12,9 +12,11 @@ This page documents selected engineering case studies across **independent produ
 
 ### 1. AI Playground - On-Device Multimodal AI Workstation
 
-**Summary:** A privacy-first mobile workstation that runs multimodal LLMs and diffusion models locally on phones without cloud dependencies.  
-**Role:** Director & Lead Engineer &middot; **Status:** Live on Google Play (v1.7.7 Production) &middot; iOS in development  
-**Stack:** Kotlin Multiplatform (CMP 1.12), Modern C++20 / NDK (JNI), llama.cpp v0.8.0, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+**Summary:** A local-first mobile workstation that runs multimodal LLMs and curated diffusion models on phones by default, with optional network features and off-by-default diagnostics.  
+**Role:** Director & Lead Engineer &middot; **Status:** Temporarily Unavailable on Google Play (Mitigation & 18+ Compliance Work in Progress) &middot; iOS in development  
+**Stack:** Kotlin Multiplatform (CMP 1.12), Modern C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+
+> **Play Store Status Note (`2026-11-30`):** The previous Google Play package (`com.deardhruv.llmplayground`) was suspended and is temporarily unavailable while active engineering work is in progress to strengthen safety filters, restrict Image Studio exclusively to curated SFW models, integrate **18+ / Play Age Signals**, add visible `"AI Generated"` output badges, and prepare a refreshed **18+** release (`com.deardhruv.aiplayground`).
 
 #### The Problem
 Most AI applications depend entirely on cloud APIs. For users analyzing personal notes, proprietary code, or confidential spreadsheets, sending raw data to remote servers introduces serious privacy concerns, recurring subscription costs, and requires a continuous network connection. I built AI Playground to explore how far consumer phones could be pushed as self-contained, offline-first inference engines.
@@ -55,11 +57,11 @@ flowchart TD
 3. **Defensive `fork()` Child Process Sandbox:** To prevent vendor GPU driver bugs from crashing the application, native driver probing runs inside an isolated child process with a 3000ms non-blocking watchdog and `kill(pid, SIGKILL)` fallback. If the driver faults, the child process exits cleanly while the host UI remains responsive.
 4. **Pure-KMP Document Parsing Engine:** Extracts structured text across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression, avoiding third-party native binaries or external web services.
 5. **On-Device Diffusion & Bonsai Image Ternary 4B:** Local text-to-image synthesis supporting 16 curated models across Android (LiteRT multi-graph, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML), with 4-step synthesis via Bonsai Image Ternary 4B (FLUX.2-klein quantized to 1.58-bit/2-bit ternary weights) and W3C PNG `tEXt` chunk attribution metadata.
-6. **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, offline touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
-7. **100% Offline Activity Ledger:** Tracks local usage milestones via SQLDelight (schema v10) with strictly zero network calls (`INV-OFFLINE-01`).
+6. **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
+7. **On-Device Activity Ledger:** Tracks local usage milestones via SQLDelight with no remote telemetry unless diagnostics are explicitly opted into.
 
 #### Links & Artifacts
-- **Google Play:** [AI Playground on Google Play](https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground)
+- **Availability & Legal Status:** [AI Playground Safety, Privacy & Mitigation Status](/other/ai-playground/)
 - **Technical Series:** [Beyond the Model 6-Part Engineering Series](/posts/ai_playground_series/)
 
 ---

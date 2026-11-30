@@ -34,19 +34,19 @@ This portfolio separates my **independent engineering products** from **selected
 
 ### 1. AI Playground - On-Device Multimodal AI Workstation
 **Role:** Director & Lead Engineer  
-**Tech:** Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp v0.8.0, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
-**Status:** Live on Google Play (v1.7.7 Production) &middot; iOS in development
+**Tech:** Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+**Status:** Temporarily Unavailable on Google Play (Safety, 18+ & Compliance Mitigation in Progress) &middot; iOS in development
 
-An offline-first multimodal AI workstation that runs local LLMs and diffusion models directly on mobile silicon, keeping user conversations, documents, and generated images private with zero cloud telemetry (`INV-OFFLINE-01`).
+An on-device-first multimodal AI workstation that runs local LLMs and curated diffusion models directly on mobile silicon, keeping user conversations, documents, and generated images private by default while supporting optional network features and off-by-default diagnostics. **Google Play availability is currently paused** while I complete comprehensive safety, **18+** age verification (Play Age Signals), curated-only image restrictions, and visible `"AI Generated"` output provenance updates ahead of a fresh release (`com.deardhruv.aiplayground`).
 
 - **Multi-Engine On-Device Runtimes:** Runs GGUF models via high-performance `llama.cpp` JNI bindings with dynamic multi-binary `LlamaEngineLoader` (OpenCL/Vulkan GPU routing on Android and native Metal GPU on iOS), Safetensors models via Apple MLX Swift on iOS, and MediaPipe `.task` models.
 - **Dual-Model Speculative Turbo Decoding:** Couples compact companion draft models (e.g. Qwen 2.5 0.5B) with target models (e.g. Llama 3.2 1B). Dynamic draft context capping and KV cache session pre-warming double decoding throughput on local mobile silicon without VRAM exhaustion.
 - **Defensive Hardware Sandbox:** Designed a crash-resilient `fork()` child process watchdog sandbox with a 3000ms loop and `kill(pid, SIGKILL)` fallback for native Vulkan driver probing, preventing vendor GPU driver segmentation faults from crashing the application UI.
-- **On-Device Diffusion & Bonsai Image Ternary 4B:** Local text-to-image synthesis supporting 16 curated models across Android (LiteRT multi-graph, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML), with 4-step synthesis via Bonsai Image Ternary 4B (FLUX.2-klein quantized to 1.58-bit/2-bit ternary weights) and W3C PNG `tEXt` chunk attribution metadata.
+- **On-Device Diffusion & Visual Safety Gate:** Local text-to-image synthesis via LiteRT multi-graph pipelines (`Bonsai Image Ternary 4B`) and `stable-diffusion.cpp` protected by pre-gen prompt filters, dual fail-closed pixel safety classifiers, and W3C PNG `tEXt` chunk attribution metadata (expanding in the current update to curated-only models and visible `"AI Generated"` corner watermarks).
 - **Pure-KMP Document Parsing Engine:** Offline semantic extraction across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
-- **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, offline touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
+- **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device speech-to-text, and 11 localized languages with native RTL support.
 
-👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
+👉 **Artifacts & Links:** [Play Status & Mitigation Notice](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
 
 ---
 

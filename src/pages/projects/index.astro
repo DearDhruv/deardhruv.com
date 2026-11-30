@@ -23,15 +23,15 @@ const projectSchemas = [
       price: '0',
       priceCurrency: 'USD'
     },
-    installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground',
-    downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground',
-    description: 'Offline-first, on-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and diffusion models with zero cloud telemetry.',
+    installUrl: 'https://deardhruv.com/other/ai-playground/',
+    downloadUrl: 'https://deardhruv.com/other/ai-playground/',
+    description: 'On-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and curated diffusion models. Temporarily unavailable on Google Play while safety and 18+ compliance mitigation work is in progress.',
     featureList: [
       'Dual-model Speculative Turbo decoding (2x throughput)',
       'Defensive fork() child process sandbox for Vulkan driver isolation',
       'Pure-KMP document parser across 25+ formats',
-      'On-device diffusion synthesis via Google LiteRT',
-      '100% offline activity ledger with SQLDelight'
+      'On-device diffusion synthesis via Google LiteRT & stable-diffusion.cpp',
+      'On-device SQLDelight activity ledger with off-by-default diagnostics'
     ]
   },
   {
@@ -94,7 +94,7 @@ const projectSchemas = [
         name: 'What architectural innovations power AI Playground?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'AI Playground operates 100% offline without cloud telemetry. Innovations include dual-model Speculative Turbo decoding (2x generation speedups), a defensive fork() child process sandbox that prevents vendor Vulkan GPU segmentation faults from crashing the app, pure-KMP document ingestion across 25+ formats using RFC 1951 Deflate, and on-device diffusion image synthesis.'
+          text: 'AI Playground processes AI inference locally by default, with optional network features and off-by-default diagnostics. Key architecture includes dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan GPU isolation, pure-KMP document ingestion across 25+ formats, and curated on-device diffusion currently undergoing 18+ and safety mitigation updates ahead of a refreshed Google Play release.'
         }
       },
       {

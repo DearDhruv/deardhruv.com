@@ -1,13 +1,15 @@
 +++
 title = "Privacy Policy - AI Playground"
-date = "2026-11-25"
+date = "2026-11-30"
 [author]
 name = "Dhruv Patel"
 +++
 
 ## Privacy Policy
 
-This privacy policy applies to the **AI Playground** mobile application (`com.deardhruv.llmplayground`) for mobile devices, together with any related services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
+> **Service Availability & Mitigation Update (`2026-11-30`):** The previous Google Play listing for AI Playground (`com.deardhruv.llmplayground`) is currently suspended and temporarily unavailable on Google Play. Mitigation and compliance engineering work is actively in progress for an upcoming refreshed **18+** release (`com.deardhruv.aiplayground`), which adds Google Play Age Signals verification, explicit opt-in gating for system speech recognition fallback, visible `"AI Generated"` watermarks, and stricter model/content safeguards. This policy continues to govern existing local installations and reflects both current behavior and in-progress updates.
+
+This privacy policy applies to the **AI Playground** mobile application (`com.deardhruv.llmplayground`, and upcoming refreshed releases) for mobile devices, together with any related services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
 
 AI Playground is built for **on-device AI inference**: text chat, image generation, document Q&A, OCR, and system text-selection actions run locally on your device. Your prompts, chat conversations, documents, and generated images are stored locally on your device, no account is required, and the Service Provider operates no server that receives your prompts, chats, images, or documents. The Application also includes optional user-initiated network features and optional, opt-in Google Firebase telemetry (off by default). This policy explains what stays on your device, what is sent when you enable optional features, and how you control it.
 
@@ -65,7 +67,7 @@ If you choose to use optional online features, your device connects to external 
 
 ## On-Device Safety Checks & In-App Content Reporting
 
-* **On-Device Content Safety Filtering:** Prompt and output text safety checks and the fail-closed image safety classifier run **100% locally on your device**. Your prompts and generated images are never sent to an external moderation server.
+* **On-Device Content Safety Filtering:** Prompt and output text safety checks and the fail-closed image safety classifier run **locally on your device**. Your prompts and generated images are never sent to an external moderation server.
 * **In-App Content Reports (Stored On-Device Only):** You can tap **Report** on generated images (in Image Studio), saved images (in Image Gallery details), AI chat replies, and the system-wide text-selection (**Process Text**) sheet. Reports (surface, selected reason category, model identifier/name, local item identifier, optional notes you write, and a timestamp) are stored **only on your device** in local SQLite storage and are not automatically uploaded anywhere.
 * **Immediate Local Removal:** Submitting a report immediately deletes a reported image from your device and hides a reported chat or text-selection output locally.
 * **Optional Support Email Copy:** Inside the report sheet, you may optionally choose to tap **"Send Copy to Developer Support"**. That action opens your device's email app with a pre-filled draft to `dhruv.time@gmail.com` containing **only** the report reason, surface, model ID, and any optional notes you entered (never raw images, prompts, or chat transcripts). Sending the email is completely voluntary; if you send it, the Service Provider receives your email address and the details you chose to send solely to review the safety issue and improve the Application.
@@ -125,7 +127,7 @@ If a security breach occurs that affects personal data held or controlled by the
 
 The Service Provider may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date. Where required by applicable law, the Service Provider will obtain consent before material changes take effect. Previous versions are available upon request at `dhruv.time@gmail.com`.
 
-This Privacy Policy is effective and last updated as of **2026-11-25**.
+This Privacy Policy is effective and last updated as of **2026-11-30**.
 
 ## Contact Us
 

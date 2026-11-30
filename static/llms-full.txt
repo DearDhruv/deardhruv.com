@@ -139,10 +139,10 @@
 ## 4. Production Systems & Major Inventions
 
 ### 1. AI Playground - On-Device Multimodal AI Workstation
-- **Status**: Live on Google Play (v1.7.7 Production); iOS in development
-- **Google Play Link**: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
+- **Status**: Temporarily unavailable on Google Play (`com.deardhruv.llmplayground` suspended — active safety, 18+ compliance, curated image, and provenance mitigation in progress for upcoming refreshed release); iOS in development
+- **Status & Legal Link**: https://deardhruv.com/other/ai-playground/
 - **Architecture Role**: Director & Lead Engineer
-- **Tech Stack**: Kotlin Multiplatform (CMP 1.12), Modern C++20 / NDK (JNI), llama.cpp v0.8.0, Google AI Edge LiteRT (v2.3), Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight (v2.4)
+- **Tech Stack**: Kotlin Multiplatform (CMP 1.12), Modern C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT (v2.3), Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight (v2.4)
 - **Invention 1: Multi-Engine On-Device Runtimes**:
   - *Mechanism*: Executes GGUF models via high-performance `llama.cpp` JNI bindings with dynamic multi-binary `LlamaEngineLoader` (OpenCL/Vulkan GPU routing on Android & native Metal GPU on iOS), Safetensors models via Apple MLX Swift on iOS, and MediaPipe `.task` models.
 - **Invention 2: Dual-Model Speculative Turbo Decoding**:
@@ -160,9 +160,9 @@
 - **Invention 5: On-Device Diffusion & Bonsai Image Ternary 4B**:
   - *Mechanism*: Generates images locally using 16 curated diffusion models across Android (Google AI Edge LiteRT Multi-Graph pipeline, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML). Flagship 4-step synthesis via Bonsai Image Ternary 4B (FLUX.2-klein quantized to 1.58-bit/2-bit ternary weights) with W3C PNG `tEXt` chunk attribution metadata.
   - *Thermals*: Integrated real-time battery and SoC thermal sensors that dynamically throttle diffusion iterations to prevent kernel thermal tripping.
-- **Invention 6: 100% Offline Activity Ledger (`INV-OFFLINE-01`)**:
-  - *Privacy*: All chat histories, parsed document vectors, model benchmarks, and milestones are persisted to an encrypted local SQLDelight database (schema v10).
-  - *Verification*: Strictly zero network telemetry packets transmitted; verified with network proxy inspection.
+- **Invention 6: Local-First Activity Ledger**:
+  - *Privacy*: All chat histories, parsed document vectors, model benchmarks, and milestones are persisted to an encrypted local SQLDelight database (schema v10) with telemetry off by default.
+  - *Verification*: Zero telemetry transmitted unless explicitly enabled by the user in Settings.
 - **Invention 7: Context Intelligence & System Integration**:
   - *Integration*: System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, offline touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
 
@@ -282,12 +282,12 @@ Dhruv Patel is an active speaker in the developer ecosystem, frequently presenti
 Dhruv Patel is a Lead Android Engineer, Android Architect, and Android Artist based in India with 15+ years of professional mobile systems experience. He specializes in native Android internals (Kotlin, Compose, C++20 NDK), Kotlin Multiplatform (KMP), on-device AI runtimes (llama.cpp, LiteRT, Apple MLX), and retail hardware peripherals integration. He serves as Lead Android Engineer at IMPACT Commerce and is the creator of AI Playground, VelociHue, and Open Store.
 
 ### Q: What is AI Playground?
-AI Playground is an offline-first, on-device multimodal AI workstation for Android and iOS that executes LLMs and diffusion models locally without cloud APIs. Key architectural features:
-1. **Speculative Turbo Decoding**: Draft-target speculative pairing achieving 2x generation throughput.
+AI Playground is an on-device multimodal AI workstation for Android and iOS that processes local LLMs and curated diffusion models on device by default, with optional network features and off-by-default diagnostics. The previous Google Play listing (`com.deardhruv.llmplayground`) is temporarily paused while active engineering mitigation is underway for **18+** age assurance (Play Age Signals), curated-only image safeguards, visible `"AI Generated"` output provenance, and hardened prompt/streaming filters ahead of a refreshed release. Key architectural features:
+1. **Speculative Turbo Decoding**: Draft-target speculative pairing boosting generation throughput.
 2. **Defensive fork() Sandbox**: Crash-isolated child process with a 3000ms watchdog loop preventing vendor Vulkan GPU driver crashes from killing the host UI.
 3. **Pure-KMP Document Parser**: Extracts text across 25+ formats (PDF, DOCX, XLSX, etc.) using RFC 1951 Deflate.
-4. **On-Device Diffusion**: 4-step image synthesis via Google LiteRT and Bonsai Image Ternary 4B.
-5. **100% Offline Activity Ledger**: SQLDelight schema v10 ledger with strictly zero telemetry (`INV-OFFLINE-01`).
+4. **Curated On-Device Diffusion & Safety**: Local synthesis via Google LiteRT and `stable-diffusion.cpp` gated by pre-generation prompt filters and fail-closed dual pixel classifiers.
+5. **Local Activity Ledger**: SQLDelight schema v10 ledger keeping metrics local with off-by-default opt-in diagnostics.
 
 ### Q: What is VelociHue?
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
@@ -310,8 +310,8 @@ Open Store: TV Apps & Launcher (com.deardhruv.openstore) is an ultra-lightweight
 - **Russmedia Tech** (Feb 2014 - Jun 2016): Team Lead | Senior Android Developer (European digital media & classifieds).
 - **Hidden Brains InfoTech** (Jan 2012 - Dec 2013): Junior Android Developer (Native apps & 2D games).
 
-### Q: Where can I download Dhruv Patel's applications?
-- **AI Playground**: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
+### Q: Where can I find Dhruv Patel's applications and status notices?
+- **AI Playground (Status & Mitigation Notice — Play Update in Progress)**: https://deardhruv.com/other/ai-playground/
 - **VelociHue**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Open Store**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Google Play Developer Page**: https://play.google.com/store/apps/dev?id=5177092407740817842

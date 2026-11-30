@@ -18,9 +18,9 @@ const homeSchemas = [
       price: '0',
       priceCurrency: 'USD'
     },
-    installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground',
-    downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground',
-    description: 'Offline-first, on-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and diffusion models with zero cloud telemetry.'
+    installUrl: 'https://deardhruv.com/other/ai-playground/',
+    downloadUrl: 'https://deardhruv.com/other/ai-playground/',
+    description: 'On-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and curated diffusion models. Temporarily unavailable on Google Play while 18+ age compliance and safety mitigation updates are in progress.'
   },
   {
     '@type': 'SoftwareApplication',
@@ -230,7 +230,7 @@ const homeSchemas = [
           <div style="margin-bottom: var(--space-3);">
             <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
               <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 01</span>
-              <span class="badge">Flagship &middot; On-Device AI</span>
+              <span class="badge">Play Update in Progress</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">
               <a href="/posts/ai_playground_series/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
@@ -239,24 +239,24 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            An offline-first multimodal AI workstation running local LLMs and diffusion models directly on mobile silicon with zero cloud telemetry. Features multi-engine runtimes (llama.cpp JNI, LiteRT, Apple MLX Metal), dual-model Speculative Turbo decoding (2x speedup), native <code>fork()</code> Vulkan crash isolation, on-device Bonsai 4B diffusion, and pure-KMP document parsing across 25+ formats.
+            An on-device multimodal AI workstation running local LLMs and diffusion models on mobile silicon (<code>llama.cpp</code> JNI, LiteRT, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation and pure-KMP document parsing. <strong>Google Play availability is temporarily paused</strong> while mitigation work is underway for <strong>18+</strong> age verification, curated-only image models, visible AI provenance badges, and tighter safety filters.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
             <span class="chip">Compose MP</span>
-            <span class="chip">Image Gen</span>
+            <span class="chip">18+ Safety Work</span>
             <span class="chip">llama.cpp</span>
             <span class="chip">LiteRT</span>
             <span class="chip">MLX/Metal</span>
           </div>
           <div class="layout-cluster">
-            <a href="https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4.5 3.5v17a1.5 1.5 0 0 0 2.25 1.3l13.5 -8.5a1.5 1.5 0 0 0 0 -2.6l-13.5 -8.5a1.5 1.5 0 0 0 -2.25 1.3z" />
-                <path d="M4.5 3.5l10.5 10.5" />
-                <path d="M4.5 20.5l10.5 -10.5" />
+            <a href="/other/ai-playground/" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              <span>Google Play</span>
+              <span>Status &amp; Legal</span>
             </a>
             <a href="/posts/ai_playground_series/" class="btn btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>

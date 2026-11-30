@@ -1043,5 +1043,5 @@ And I am still building it.
 **Project:** AI Playground  
 **Website:** https://deardhruv.com  
 **Repository:** Private codebase  
-**Google Play:** [AI Playground on Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground)
+**Availability & Legal:** [AI Playground — Status & Mitigation Notice](/other/ai-playground/)
 

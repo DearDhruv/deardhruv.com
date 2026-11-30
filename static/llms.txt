@@ -11,8 +11,8 @@
 
 ## Featured Production Systems
 
-- [AI Playground](https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground): Offline-first, on-device multimodal AI workstation for Android and iOS. Built with Kotlin Multiplatform (CMP 1.12), C++20 JNI (llama.cpp v0.8.0), Google AI Edge LiteRT, Apple MLX Swift, and stable-diffusion.cpp. Features dual-model Speculative Turbo decoding (2x speedup), native `fork()` crash isolation for Vulkan drivers, on-device Bonsai Image Ternary 4B diffusion, zero-dependency document parsing (25+ formats), and 100% offline activity ledger (`INV-OFFLINE-01`).
-  - Google Play: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
+- [AI Playground (Play Update in Progress)](https://deardhruv.com/other/ai-playground/): On-device multimodal AI workstation for Android and iOS. Built with Kotlin Multiplatform (CMP 1.12), C++20 JNI (llama.cpp), Google AI Edge LiteRT, Apple MLX Swift, and stable-diffusion.cpp. Currently temporarily unavailable on Google Play while mitigation work is actively underway for **18+** age assurance, curated-only image models, visible AI-generated watermarks, and stronger content safeguards.
+  - Status & Legal Notice: https://deardhruv.com/other/ai-playground/
 - [VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue): Fast-paced arcade action game engineered in Kotlin Multiplatform (Kotlin 2.4.21, CMP 1.12.2) for Android, Android TV, and iOS. Features a shared deterministic game loop (60-120 FPS), Boost & Overdrive speed surges, zero-allocation hot-path rendering, Cloud Firestore schema v5 sync with 3-way union merge, 29-achievement multi-tiered engine, and photo-sensitive accessibility mode.
   - Google Play: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - [Open Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore): Lightweight, privacy-first companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices. Built with Kotlin and Jetpack Compose for TV (AndroidX TV Material 3). Features an instant Google Play Store gateway, installed TV apps drawer with real-time remote search, quick launch pinned favorites shelf (up to 6 apps), storage health monitoring, 10 OLED dark themes, top 10 languages with native RTL support, and 100% fluid D-pad navigation with zero ads and zero telemetry.
@@ -50,12 +50,12 @@ A 6-part technical journey detailing how to build an offline-first, on-device AI
 Dhruv Patel is a Lead Android Engineer, Android Architect, and Android Artist based in India. He has 15+ years of production experience in native Android systems (Kotlin, Compose, C++20 NDK), Kotlin Multiplatform (KMP), on-device AI runtimes (llama.cpp, LiteRT, Apple MLX), Android TV Leanback architectures, and retail hardware peripherals integration. He serves as Lead Android Engineer at IMPACT Commerce and is the creator of AI Playground, VelociHue, and Open Store.
 
 ### Q: What is AI Playground?
-AI Playground is an offline-first, on-device multimodal AI workstation for Android and iOS that runs local LLMs and diffusion models with zero cloud dependencies and zero telemetry (`INV-OFFLINE-01`). Key architectural innovations include:
+AI Playground is an on-device multimodal AI workstation for Android and iOS that processes local LLMs and curated diffusion models on device by default, with optional network features and off-by-default diagnostics. The previous Google Play listing (`com.deardhruv.llmplayground`) is temporarily paused while active safety, **18+** age verification, curated-only image restrictions, and visible AI provenance mitigation work is underway for a clean release. Key architectural innovations include:
 1. **Multi-Engine Runtimes**: llama.cpp JNI with dynamic multi-binary GPU routing, Apple MLX Swift on iOS, and LiteRT.
-2. **Dual-Model Speculative Turbo Decoding**: Pairs a lightweight draft model with a larger target model to double decoding throughput without exceeding mobile VRAM.
+2. **Dual-Model Speculative Turbo Decoding**: Pairs a lightweight draft model with a larger target model to boost decoding throughput without exceeding mobile VRAM.
 3. **Defensive fork() Child Process Sandbox**: Isolates vendor Vulkan GPU driver initialization inside a watchdog child process with `kill(pid, SIGKILL)` fallback to prevent driver segmentation faults from crashing the host UI.
 4. **Pure-KMP Document Engine**: Parses 25+ formats (PDF, DOCX, XLSX, PPTX, etc.) offline using pure RFC 1951 Deflate.
-5. **On-Device Diffusion**: 4-step image synthesis on mobile silicon via Bonsai Image Ternary 4B and LiteRT / MLX Metal.
+5. **On-Device Diffusion & Safety Gates**: Curated text-to-image synthesis backed by pre-generation filters, fail-closed dual pixel classifiers, and PNG metadata provenance (expanding to visible `"AI Generated"` corner watermarks).
 
 ### Q: What is VelociHue?
 VelociHue is a high-framerate arcade game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It features a shared deterministic physics loop running at 60-120 FPS, Boost and Overdrive speed surges, zero-allocation hot-path rendering, Cloud Firestore Schema v5 multi-device synchronization with 3-way union merge, and a 29-achievement progression engine.
@@ -74,7 +74,7 @@ A 6-part deep-dive engineering series on deardhruv.com documenting real-world pl
 - **Hidden Brains InfoTech** (Jan 2012 - Dec 2013): Junior Android Developer.
 
 ### Q: Where can I download Dhruv Patel's applications?
-- **AI Playground**: https://play.google.com/store/apps/details?id=com.deardhruv.llmplayground
+- **AI Playground (Status & Mitigation Notice)**: https://deardhruv.com/other/ai-playground/
 - **VelociHue**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Open Store**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Google Play Developer**: https://play.google.com/store/apps/dev?id=5177092407740817842

@@ -16,14 +16,15 @@ Browse application-specific privacy declarations, data handling notices, and ser
 
 ### 1. AI Playground
 
-An offline-first generative AI workstation designed to run large language models, document reasoning pipelines across 25+ formats, and on-device diffusion image synthesis entirely on local hardware using native C++ JNI llama.cpp, Google AI Edge LiteRT, Apple MLX Swift, and stable-diffusion.cpp runtimes.
+An on-device generative AI application designed to run large language models, document reasoning pipelines across 25+ formats, and curated diffusion image synthesis locally on mobile hardware using native C++ JNI `llama.cpp`, Google AI Edge LiteRT, Apple MLX Swift, and `stable-diffusion.cpp` runtimes.  
+**Play Status:** Temporarily suspended / unavailable on Google Play — active mitigation work is in progress to add 18+ age verification, curated-only image restrictions, visible AI-generated watermarks, and stronger multi-script safeguards.
 
+* **[AI Playground Legal & Mitigation Status](/other/ai-playground/)**  
+  Overview of AI Playground's compliance posture, active remediation work, and upcoming **18+** release roadmap.
 * **[AI Playground Privacy Policy](/other/ai-playground/privacy-policy-ai-playground-app/)**  
-  Details our zero-telemetry architecture: prompts, chat logs, embeddings, documents, and generated media remain strictly in local device memory and sandboxed app storage (`INV-OFFLINE-01`). No inference data is ever transmitted to cloud servers.
+  Details what stays in local device memory, off-by-default Firebase telemetry, user-initiated network options, and on-device safety checks.
 * **[AI Playground Terms of Service](/other/ai-playground/terms-ai-playground-app/)**  
-  Outlines software licensing, local compute disclaimers, open model weights usage, and user responsibilities.
-* **[AI Playground Legal Overview](/other/ai-playground/)**  
-  Dedicated hub for AI Playground compliance and legal notices.
+  Outlines software licensing, zero-NSFW/NCII/CSAM Acceptable Use rules, in-app content reporting, and enforcement.
 
 ---
 

@@ -1,13 +1,15 @@
 +++
 title = "Terms & Conditions - AI Playground"
-date = "2026-11-25"
+date = "2026-11-30"
 [ author ]
   name = "Dhruv Patel"
 +++
 
 ## Terms & Conditions
 
-These Terms and Conditions ("Terms") apply to the **AI Playground** mobile application (`com.deardhruv.llmplayground`) for mobile devices, together with any related services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
+> **Service Availability & Mitigation Update (`2026-11-30`):** AI Playground (`com.deardhruv.llmplayground`) is currently suspended and temporarily unavailable for download on Google Play. Active engineering work is in progress to harden safety, age compliance (**18+ / Play Age Signals**), curated-only image generation, and visible `"AI Generated"` output provenance ahead of a compliant new release (`com.deardhruv.aiplayground`). Upcoming releases transition strictly to **18+ Mature Audience** eligibility.
+
+These Terms and Conditions ("Terms") apply to the **AI Playground** mobile application (`com.deardhruv.llmplayground`, and upcoming refreshed releases) for mobile devices, together with any related services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
 
 By downloading, installing, or using the Application, you agree to be bound by these Terms. Please read them carefully before using the Application.
 
@@ -147,7 +149,7 @@ If any provision of these Terms is held invalid, illegal, or unenforceable by a 
 
 The Service Provider may update these Terms from time to time by posting the revised Terms on this page with an updated effective date. Continued use of the Application after updated Terms take effect constitutes acceptance of the revised Terms where permitted by law. Previous versions are available upon request at `dhruv.time@gmail.com`.
 
-These Terms & Conditions are effective and last updated as of **2026-11-25**.
+These Terms & Conditions are effective and last updated as of **2026-11-30**.
 
 ## Contact Us
 
