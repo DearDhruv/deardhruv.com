@@ -17,23 +17,23 @@ Browse application-specific privacy declarations, data handling notices, and ser
 ### 1. AI Playground
 
 An on-device generative AI application designed to run large language models, document reasoning pipelines across 25+ formats, and curated diffusion image synthesis locally on mobile hardware using native C++ JNI `llama.cpp`, Google AI Edge LiteRT, Apple MLX Swift, and `stable-diffusion.cpp` runtimes.  
-**Play Status:** Temporarily suspended / unavailable on Google Play — active mitigation work is in progress to add 18+ age verification, curated-only image restrictions, visible AI-generated watermarks, and stronger multi-script safeguards.
+**Distribution Status:** Managed directly from **deardhruv.com** (`com.deardhruv.aiplayground`, v1.0.0, **18+** only) with **Firebase App Distribution** setup in progress for upcoming Android releases (not currently distributed on Google Play).
 
-* **[AI Playground Legal & Mitigation Status](/other/ai-playground/)**  
-  Overview of AI Playground's compliance posture, active remediation work, and upcoming **18+** release roadmap.
+* **[AI Playground Distribution, Safety & Legal](/other/ai-playground/)**  
+  Distribution status, upcoming Firebase App Distribution plan, implemented **18+** safety safeguards, and legal links.
 * **[AI Playground Privacy Policy](/other/ai-playground/privacy-policy-ai-playground-app/)**  
-  Details what stays in local device memory, off-by-default Firebase telemetry, user-initiated network options, and on-device safety checks.
+  Details `com.deardhruv.aiplayground` (18+ only), Play Age Signals, local-first processing, off-by-default Firebase telemetry and system speech fallback, upcoming Firebase App Distribution, and on-device safety checks.
 * **[AI Playground Terms of Service](/other/ai-playground/terms-ai-playground-app/)**  
-  Outlines software licensing, zero-NSFW/NCII/CSAM Acceptable Use rules, in-app content reporting, and enforcement.
+  Outlines 18+ eligibility, zero-tolerance Acceptable Use rules (CSAM/CSAE, nudity, pornography, NCII/deepfakes, sexual violence, self-harm), visible AI provenance marks, in-app content reporting, and enforcement.
 
 ---
 
 ### 2. Open Store
 
-A clean, privacy-first companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices. Built with Kotlin and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with zero ads and zero telemetry.
+A fast, clean companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices (`v1.0.7` Production, `v1.0.8` in development). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with **no advertisements** and Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out toggle in `v1.0.8`).
 
 * **[Open Store Privacy Policy](/other/open-store-app/privacy-policy-open-store-app/)**  
-  Explains our local-first privacy architecture: zero advertisements, zero background analytics telemetry, and zero tracking SDKs. Installed package queries and storage metrics are evaluated strictly on the local television device.
+  Discloses Firebase Analytics (including `AD_ID`), Firebase Crashlytics, recorded event parameters (launched package names, storage metrics, theme/language choices), the **Share Usage Data** toggle (`v1.0.8`), and Auto Backup scope.
 * **[Open Store Terms of Service](/other/open-store-app/terms-open-store-app/)**  
   Covers application usage terms, system settings shortcut disclaimers, and limitation of liability for Android TV and Google TV devices.
 * **[Open Store Legal Overview](/other/open-store-app/)**  
@@ -43,10 +43,10 @@ A clean, privacy-first companion, smart launcher, and app hub engineered specifi
 
 ### 3. VelociHue
 
-A fast-paced arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60-120 FPS, features Cloud Firestore schema v5 synchronization, Boost and Overdrive speed surges, and a 29-achievement progression engine.
+A fast-paced arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5, Compose Multiplatform 1.13) for Android, Android TV, and iOS (`v0.1.9` Stable, `v0.1.10` prepared). It runs a shared deterministic physics loop at 60-120 FPS, features Cloud Firestore schema v5 synchronization, Boost and Overdrive speed surges, native in-app reviews, and 29 achievements.
 
 * **[VelociHue Privacy Policy](/other/veloci-hue/privacy-policy-veloci-hue-game/)**  
-  Covers Google Play Games integration, anonymous local high scores, AdMob advertising disclosure, and crash telemetry.
+  Covers Google Play Games / Game Center, Cloud Firestore sync, AdMob advertising with UMP consent & Privacy Options (no ads on TV), iOS ATT, Firebase Cloud Messaging, and Crashlytics.
 * **[VelociHue Terms of Service](/other/veloci-hue/terms-veloci-hue/)**  
   Standard gameplay terms, user conduct, intellectual property rights, and fair play provisions.
 * **[VelociHue Legal Overview](/other/veloci-hue/)**  

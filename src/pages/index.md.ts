@@ -53,36 +53,43 @@ export const GET: APIRoute = async () => {
 
 ## Featured Production Systems
 
-### 1. AI Playground - On-Device Multimodal AI Workstation
-- **Status & Legal Notice**: Temporarily unavailable on Google Play while safety, **18+** age-assurance, curated image, and provenance mitigation work is actively in progress — https://deardhruv.com/other/ai-playground/
-- **Stack**: Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX, Vulkan / Metal, SQLDelight (v2.4)
+### 1. AI Playground: On-Device AI (Local Core Rebrand)
+- **Tagline**: "Private AI. Right on device." — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
+- **Brand Assets**: Icon https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic https://deardhruv.com/images/ai-playground-feature.png
+- **Status & Legal Notice**: Managed directly from **deardhruv.com** (\`com.deardhruv.aiplayground\`, v1.0.0, **18+** only) with **Firebase App Distribution** setup in progress for upcoming Android releases (not currently distributed on Google Play) — https://deardhruv.com/other/ai-playground/
+- **Requirements**: Android 7.1+ (\`arm64-v8a\`), recommended RAM 6 GB+ (1–2B), 8 GB+ (3–4B), 12 GB+ (7–8B), 11 languages (RTL supported); iOS 18.2+ in development.
+- **Stack**: Kotlin Multiplatform (CMP 1.13), C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX, Vulkan / Metal, SQLDelight
 - **Key Inventions & Innovations**:
   - **Dual-Model Speculative Turbo Decoding**: Paired draft models (e.g., Qwen 2.5 0.5B + Llama 3.2 1B) with dynamic draft context capping and RAM admission guardrails, doubling decoding throughput without exhausting mobile VRAM.
   - **Defensive Hardware Sandbox**: Crash-resilient \`fork()\` child process sandbox with a 3000ms watchdog loop and \`kill(pid, SIGKILL)\` fallback for native Vulkan driver probing, preventing vendor GPU driver segmentation faults from crashing the host UI.
   - **Pure-KMP Document Engine**: Pure-Kotlin semantic parser extracting structured text across 25+ file formats (PDF, DOCX, XLSX, PPTX, CSV, JSON, Markdown, RTF) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
-  - **On-Device Diffusion & Provenance**: Synthesizes local images using curated diffusion pipelines (Bonsai Image Ternary 4B / \`stable-diffusion.cpp\`) with fail-closed visual safety checks and W3C PNG metadata (mitigation update adding visible AI badges and stricter model restrictions).
+  - **On-Device Diffusion & Provenance**: Synthesizes local images using curated SFW diffusion pipelines (Bonsai Image Ternary 4B / \`stable-diffusion.cpp\`) with an on-device guard classifier, fail-closed dual pixel safety checks, visible \`"AI Generated"\` corner marks, and PNG/IPTC provenance metadata.
   - **On-Device Activity Ledger**: Local SQLDelight usage ledger keeping inference metrics on-device alongside off-by-default opt-in diagnostics.
 
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
-- **Stack**: Kotlin Multiplatform (Kotlin 2.4, CMP 1.12), Target SDK 37 (Android 17), Cloud Firestore (Schema v5), Android TV (Leanback & D-pad)
+- **Icon**: https://deardhruv.com/images/velocihue-icon.png
+- **Status**: v0.1.9 Stable (v0.1.10 prepared)
+- **Stack**: Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Java 25), Target SDK 37 (Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent; no ads on TV), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0)
 - **Key Innovations**:
   - Shared pure-Kotlin deterministic physics loop at 60 to 120 FPS across Android, Android TV, and iOS.
-  - Conflict-free cloud sync engine with 3-way union merge strategy on Cloud Firestore.
-  - 29-achievement multi-tiered engine evaluated by a single pure-function derived unlock engine.
-  - Sensory and accessibility safety suite with reduced-motion mode and haptic intensity tuning.
+  - Conflict-free cloud sync engine with transactional merges on Cloud Firestore and PII-scrubbed Crashlytics error reporting.
+  - Native In-App Review (Play Review API & StoreKit) with TV/quota fallback dialogs, 3 languages (EN/DE/ES), and 29 achievements.
+  - Offline run starts from Home, Google UMP ad consent & Privacy Options on Android, iOS ATT / App Check / encrypted wallet, and sensory accessibility suite.
 
 ### 3. Open Store - TV Apps & Launcher (Android TV / Google TV)
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
-- **Stack**: Kotlin 2.1, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37, Min SDK 24
+- **Icon**: https://deardhruv.com/images/openstore-icon.png
+- **Status**: v1.0.7 Production (Build 14; v1.0.8 / Build 15 in dev)
+- **Stack**: Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37, Min SDK 24
 - **Key Innovations**:
   - Direct 1-click Google Play Store gateway bypassing multi-step television OS menus.
-  - Lean TV Apps Drawer with live remote D-pad search, installed app filtering, and system app discovery.
-  - Pinned Favorites shelf for rapid one-touch launching of daily streaming applications.
+  - Lean TV Apps Drawer with live remote D-pad search, 3-way sorting, and live app change detection (\`PackageChangeObserver\`).
+  - Reorderable 6-slot Pinned Favorites shelf with one-click pinning and Auto Backup (\`openstore_preferences.xml\`).
   - Real-time television storage health gauge with color-coded disk capacity indicators.
-  - Low-RAM adaptive profile engine maintaining under 35 MB resident memory and zero background processes.
+  - Low-RAM adaptive profile engine (57 MB PSS / 167 MB RSS standard; 52 MB PSS / 158 MB RSS low-RAM on 4K TV) and native Compose legal reader (no in-app WebView).
   - 10 OLED dark themes, top 10 languages with native RTL support, and 100% fluid D-pad focus traversal.
-  - Strictly zero ads, zero tracking SDKs, and zero telemetry.
+  - Contains no advertisements; uses Firebase Analytics (including \`AD_ID\`) and Crashlytics with an in-app Share Usage Data opt-out switch (v1.0.8).
 
 ### 4. Enterprise Engineering (IMPACT Commerce, PLANOLY)
 - **Digital Commerce & In-Store Touch Systems**: Custom Android OS research for in-store touch displays, modular Jetpack Compose architecture, offline catalog caching.
@@ -126,16 +133,16 @@ export const GET: APIRoute = async () => {
 Dhruv Patel is a Lead Android Engineer, Android Architect, and Android Artist based in India with 15+ years of professional mobile systems experience. He specializes in native Android internals (Kotlin, Compose, C++20 NDK), Kotlin Multiplatform (KMP), on-device AI runtimes (llama.cpp, LiteRT, Apple MLX), and retail hardware peripherals integration. He serves as Lead Android Engineer at IMPACT Commerce and is the creator of AI Playground, VelociHue, and Open Store.
 
 ### Q: What is AI Playground?
-AI Playground is an on-device multimodal AI workstation for Android and iOS that runs LLMs and curated diffusion models locally by default. It features dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, and an on-device activity ledger. Its previous Google Play listing is temporarily paused while safety, 18+ age verification, curated-only image restrictions, and visible AI provenance mitigation work is underway ahead of a refreshed release.
+AI Playground (\`com.deardhruv.aiplayground\`, v1.0.0, 18+ only) is an on-device multimodal AI workstation for Android and iOS that runs LLMs and curated diffusion models locally by default. It features dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, on-device \`Qwen3Guard-Gen-0.6B\` safety checks, and visible \`"AI Generated"\` provenance marks. After Google suspended the earlier Google Play listing (\`com.deardhruv.llmplayground\`), distribution is managed directly via deardhruv.com with Firebase App Distribution setup in progress for upcoming Android releases.
 
 ### Q: What is VelociHue?
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
 
 ### Q: What is Open Store?
-Open Store: TV Apps & Launcher (com.deardhruv.openstore) is an ultra-lightweight, privacy-first companion and application hub built with Jetpack Compose for TV for Android TV and Google TV devices. It provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a pinned favorites shelf, storage health monitoring, 10 OLED dark themes, and zero ads or telemetry SDKs.
+Open Store: TV Apps & Launcher (com.deardhruv.openstore) is a fast, ad-free companion, smart launcher, and application hub built with Kotlin 2.5 and Jetpack Compose for TV for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev). It provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a reorderable pinned favorites shelf, storage health monitoring, 10 OLED dark themes, a native Compose legal reader (no WebView), and Firebase Analytics/Crashlytics with an in-app Share Usage Data opt-out switch (v1.0.8).
 
 ### Q: Where can I find Dhruv Patel's applications and status notices?
-- AI Playground (Status & Mitigation Notice — Play Store Update in Progress): https://deardhruv.com/other/ai-playground/
+- AI Playground (Direct Distribution & Legal — Firebase App Distribution Setup in Progress): https://deardhruv.com/other/ai-playground/
 - VelociHue: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - Open Store: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - Developer Profile: https://play.google.com/store/apps/dev?id=5177092407740817842

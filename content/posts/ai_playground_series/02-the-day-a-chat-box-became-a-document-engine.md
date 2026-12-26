@@ -729,5 +729,5 @@ And once documents, images and models all started competing for the same phone r
 **Project:** AI Playground  
 **Website:** https://deardhruv.com  
 **Repository:** Private codebase  
-**Availability & Legal:** [AI Playground — Status & Mitigation Notice](/other/ai-playground/)
+**Availability & Legal:** [AI Playground — Direct Distribution & Legal](/other/ai-playground/)
 

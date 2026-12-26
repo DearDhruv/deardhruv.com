@@ -5,7 +5,7 @@ date = "2026-10-21"
 layout = "series"
 +++
 
-A six-part architectural series detailing the engineering challenges of building **[AI Playground](/other/ai-playground/)** - an on-device multimodal AI workstation running local LLMs and diffusion models on consumer Android and iOS devices (currently undergoing an 18+ safety & Play Store update).
+A six-part architectural series detailing the engineering challenges of building **[AI Playground](/other/ai-playground/)** - an on-device multimodal AI workstation running local LLMs and curated diffusion models on consumer Android and iOS devices (managed directly from **deardhruv.com** with **Firebase App Distribution** setup in progress).
 
 ### Articles in this Series
 

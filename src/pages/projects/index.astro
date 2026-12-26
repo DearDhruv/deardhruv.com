@@ -12,10 +12,11 @@ const projectSchemas = [
   {
     '@type': 'SoftwareApplication',
     '@id': 'https://deardhruv.com/projects/#ai-playground',
-    name: 'AI Playground',
-    alternateName: 'LLM Playground',
+    name: 'AI Playground: On-Device AI',
+    alternateName: ['AI Playground', 'LLM Playground'],
     operatingSystem: 'Android, iOS',
     applicationCategory: 'DeveloperApplication',
+    image: 'https://deardhruv.com/images/ai-playground-icon.svg',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -25,7 +26,7 @@ const projectSchemas = [
     },
     installUrl: 'https://deardhruv.com/other/ai-playground/',
     downloadUrl: 'https://deardhruv.com/other/ai-playground/',
-    description: 'On-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and curated diffusion models. Temporarily unavailable on Google Play while safety and 18+ compliance mitigation work is in progress.',
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally; managed directly via deardhruv.com with Firebase App Distribution setup in progress.',
     featureList: [
       'Dual-model Speculative Turbo decoding (2x throughput)',
       'Defensive fork() child process sandbox for Vulkan driver isolation',
@@ -40,6 +41,7 @@ const projectSchemas = [
     name: 'VelociHue',
     operatingSystem: 'Android, Android TV, iOS',
     applicationCategory: 'GameApplication',
+    image: 'https://deardhruv.com/images/velocihue-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -49,7 +51,7 @@ const projectSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
-    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS.',
+    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0) for Android, Android TV, and iOS (v0.1.9 Stable, v0.1.10 prepared).',
     featureList: [
       'Shared pure-Kotlin deterministic physics loop at 60-120 FPS',
       'Cloud Firestore Schema v5 sync with 3-way union merge',
@@ -65,6 +67,7 @@ const projectSchemas = [
     alternateName: 'Open Store',
     operatingSystem: 'Android TV, Google TV',
     applicationCategory: 'UtilitiesApplication',
+    image: 'https://deardhruv.com/images/openstore-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -74,7 +77,7 @@ const projectSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
-    description: 'Lightweight, privacy-first companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices.',
+    description: 'Fast, ad-free companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev).',
     featureList: [
       '1-click Google Play Store gateway for Android TV',
       'My TV Apps Drawer with real-time D-pad remote search and 3-way sorting',
@@ -94,7 +97,7 @@ const projectSchemas = [
         name: 'What architectural innovations power AI Playground?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'AI Playground processes AI inference locally by default, with optional network features and off-by-default diagnostics. Key architecture includes dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan GPU isolation, pure-KMP document ingestion across 25+ formats, and curated on-device diffusion currently undergoing 18+ and safety mitigation updates ahead of a refreshed Google Play release.'
+          text: 'AI Playground processes AI inference locally by default, with optional network features and off-by-default diagnostics. Key architecture includes dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan GPU isolation, pure-KMP document ingestion across 25+ formats, an on-device Qwen3Guard-Gen-0.6B safety classifier, and curated-only diffusion with visible AI provenance marks. It is managed directly via deardhruv.com with Firebase App Distribution setup in progress (18+ only).'
         }
       },
       {
@@ -110,7 +113,7 @@ const projectSchemas = [
         name: 'What problem does Open Store solve on Android TV?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Open Store solves the issue of Google Play Store being hidden or buried on Android TV and Google TV launchers. It delivers a fast 1-click Play Store gateway, an installed TV apps drawer with real-time remote search, a pinned favorites shelf, storage health monitoring, and fluid D-pad navigation with zero ads or tracking.'
+          text: 'Open Store solves the issue of Google Play Store being hidden or buried on Android TV and Google TV launchers. It delivers a fast 1-click Play Store gateway, an installed TV apps drawer with real-time remote search, a reorderable pinned favorites shelf, storage health monitoring, a native Compose legal reader (no WebView), and fluid D-pad navigation with no ads and an in-app Share Usage Data toggle (v1.0.8).'
         }
       },
       {

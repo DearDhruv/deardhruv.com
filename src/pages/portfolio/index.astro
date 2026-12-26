@@ -12,10 +12,11 @@ const portfolioSchemas = [
   {
     '@type': 'SoftwareApplication',
     '@id': 'https://deardhruv.com/portfolio/#ai-playground',
-    name: 'AI Playground',
-    alternateName: 'LLM Playground',
+    name: 'AI Playground: On-Device AI',
+    alternateName: ['AI Playground', 'LLM Playground'],
     operatingSystem: 'Android, iOS',
     applicationCategory: 'DeveloperApplication',
+    image: 'https://deardhruv.com/images/ai-playground-icon.svg',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -25,7 +26,7 @@ const portfolioSchemas = [
     },
     installUrl: 'https://deardhruv.com/other/ai-playground/',
     downloadUrl: 'https://deardhruv.com/other/ai-playground/',
-    description: 'On-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and curated diffusion models. Temporarily unavailable on Google Play while safety and 18+ compliance mitigation updates are in progress.'
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally; managed directly via deardhruv.com with Firebase App Distribution setup in progress.'
   },
   {
     '@type': 'SoftwareApplication',
@@ -33,6 +34,7 @@ const portfolioSchemas = [
     name: 'VelociHue',
     operatingSystem: 'Android, Android TV, iOS',
     applicationCategory: 'GameApplication',
+    image: 'https://deardhruv.com/images/velocihue-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -42,7 +44,7 @@ const portfolioSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
-    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS.'
+    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0) for Android, Android TV, and iOS (v0.1.9 Stable, v0.1.10 prepared).'
   },
   {
     '@type': 'SoftwareApplication',
@@ -51,6 +53,7 @@ const portfolioSchemas = [
     alternateName: 'Open Store',
     operatingSystem: 'Android TV, Google TV',
     applicationCategory: 'UtilitiesApplication',
+    image: 'https://deardhruv.com/images/openstore-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -60,7 +63,7 @@ const portfolioSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
-    description: 'Lightweight, privacy-first companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices.'
+    description: 'Fast, ad-free companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev).'
   },
   {
     '@type': 'FAQPage',
@@ -87,7 +90,7 @@ const portfolioSchemas = [
         name: 'What independent products has Dhruv Patel engineered?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Dhruv is the creator of AI Playground (an on-device multimodal AI workstation currently undergoing safety, 18+ age-assurance, and provenance mitigation ahead of its refreshed Google Play release), VelociHue (a 60-120 FPS arcade action game built with Kotlin Multiplatform and Compose Multiplatform), and Open Store (a privacy-first Android TV companion, launcher, and application hub).'
+          text: 'Dhruv is the creator of AI Playground (an on-device multimodal AI workstation managed directly via deardhruv.com with Firebase App Distribution setup in progress after its earlier Play listing was suspended; 18+ only), VelociHue (a 60-120 FPS arcade action game built with Kotlin Multiplatform and Compose Multiplatform), and Open Store (a privacy-first Android TV companion, launcher, and application hub).'
         }
       },
       {
@@ -95,7 +98,7 @@ const portfolioSchemas = [
         name: 'What is Open Store?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Open Store is a lightweight, privacy-first companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices. Built with Kotlin and Jetpack Compose for TV, it delivers a direct Google Play Store gateway, a lean TV apps drawer with D-pad remote search, a pinned favorites shelf, storage health monitoring, 10 OLED dark themes, and zero ads.'
+          text: 'Open Store is a fast, ad-free companion, smart launcher, and app hub crafted specifically for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev). Built with Kotlin 2.5 and Jetpack Compose for TV, it delivers a direct Google Play Store gateway, a lean TV apps drawer with D-pad remote search, a reorderable pinned favorites shelf, storage health monitoring, 10 OLED dark themes, a native Compose legal reader, and Firebase Analytics/Crashlytics with an in-app Share Usage Data toggle (v1.0.8).'
         }
       }
     ]

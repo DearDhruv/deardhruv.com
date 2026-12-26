@@ -1,20 +1,30 @@
 +++
 title = "Open Store - Legal & Privacy"
-description = "Legal documentation, terms of service, and privacy policies for the Open Store application."
+description = "Legal documentation, terms of service, and privacy policies for Open Store: TV Apps & Launcher."
 +++
 
-This section contains all legal documentation and privacy policies for **Open Store: TV Apps & Launcher**, a lightweight, privacy-first companion and app hub crafted specifically for Android TV and Google TV devices by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
+<div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+  <img src="/images/openstore-icon.png" alt="Open Store app icon" width="64" height="64" style="width: 64px; height: 64px; border-radius: 14px; display: block; flex-shrink: 0;" />
+  <div>
+    <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">Open Store: TV Apps &amp; Launcher</div>
+    <div style="color: var(--color-text-secondary); font-size: 0.95rem;"><code>com.deardhruv.openstore</code> &middot; v1.0.7 Production (v1.0.8 in dev) &middot; Android TV &amp; Google TV</div>
+  </div>
+</div>
 
-Open Store is engineered with an uncompromising **local-first and privacy-by-design architecture**. It provides an instant 1-click gateway to launch the official Google Play Store on TV devices, an installed TV apps drawer with real-time D-pad remote search, quick launch pinned favorites, live storage health monitoring, and quick living-room system settings shortcuts with strictly zero advertisements, zero background analytics telemetry, and zero tracking SDKs.
+This section contains all legal documentation and privacy policies for **Open Store: TV Apps & Launcher**, a fast, clean companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
+
+Open Store provides an instant 1-click gateway to launch the official Google Play Store on TV devices, a full installed TV apps drawer with real-time D-pad remote search and 3-way sorting, a reorderable 6-slot pinned favorites shelf, live storage health monitoring, 10 OLED dark themes, and 10 languages (including Arabic RTL). It contains **no advertisements**. It uses **Firebase Analytics** (including the Android advertising ID, `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics; upcoming `v1.0.8` adds an in-app **Share Usage Data** opt-out toggle in the Home screen footer. Legal pages inside the app render natively in Compose from bundled plain-text snapshots (no in-app WebView).
+
+*Last updated: 2026-12-27*
 
 ---
 
 ## Legal Documents
 
 * **[Privacy Policy for Open Store](/other/open-store-app/privacy-policy-open-store-app/)**  
-  Complete privacy disclosure confirming zero ads, zero telemetry, local package query processing, and transparent living-room permissions.
+  Privacy disclosures covering Firebase Analytics (including `AD_ID`), Firebase Crashlytics, recorded event data (launched package names, storage metrics, theme/language choices), the **Share Usage Data** toggle (`v1.0.8`), Auto Backup scope (`openstore_preferences.xml` only), and no advertisements.
 * **[Terms of Service for Open Store](/other/open-store-app/terms-open-store-app/)**  
-  Terms of use, TV launcher navigation provisions, and limitation of liability for Android TV and Google TV devices.
+  Terms of use, TV launcher navigation provisions, proprietary license notice, and limitation of liability for Android TV and Google TV devices.
 
 ---
 

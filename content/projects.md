@@ -10,13 +10,17 @@ This page documents selected engineering case studies across **independent produ
 
 ## 🚀 Independent Products & Case Studies
 
-### 1. AI Playground - On-Device Multimodal AI Workstation
+### 1. AI Playground: On-Device AI - Local Core Rebrand
 
-**Summary:** A local-first mobile workstation that runs multimodal LLMs and curated diffusion models on phones by default, with optional network features and off-by-default diagnostics.  
-**Role:** Director & Lead Engineer &middot; **Status:** Temporarily Unavailable on Google Play (Mitigation & 18+ Compliance Work in Progress) &middot; iOS in development  
-**Stack:** Kotlin Multiplatform (CMP 1.12), Modern C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+<img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block; margin: 1rem 0;" />
 
-> **Play Store Status Note (`2026-11-30`):** The previous Google Play package (`com.deardhruv.llmplayground`) was suspended and is temporarily unavailable while active engineering work is in progress to strengthen safety filters, restrict Image Studio exclusively to curated SFW models, integrate **18+ / Play Age Signals**, add visible `"AI Generated"` output badges, and prepare a refreshed **18+** release (`com.deardhruv.aiplayground`).
+**Tagline:** *"Private AI. Right on device."* — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.  
+**Summary:** A local-first mobile workstation rebranded with the original **Local Core** visual identity (`#E2E8F0` silver-slate silicon bezel + cobalt isometric prism `#60A5FA` / `#2563EB` / `#1E40AF` on obsidian radial backdrop) that runs multimodal LLMs and curated diffusion models on phones by default, with optional network features and off-by-default diagnostics.  
+**Requirements:** Android 7.1+ (`minSdk 25`, `targetSdk 37`, `arm64-v8a`) · Recommended RAM: 6 GB+ (1–2B), 8 GB+ (3–4B), 12 GB+ (7–8B) · 11 languages (RTL supported) · iOS 18.2+ in development.  
+**Role:** Director & Lead Engineer &middot; **Status:** Direct Management via deardhruv.com &middot; Firebase App Distribution (setup in progress) &middot; **18+** only &middot; iOS in development  
+**Stack:** Kotlin Multiplatform (CMP 1.13), Modern C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+
+> **Distribution Status Note (`2026-12-26`):** Because Google suspended the previous Play package (`com.deardhruv.llmplayground`), I am managing AI Playground (`com.deardhruv.aiplayground`, v1.0.0) directly from **deardhruv.com** and preparing **Firebase App Distribution** for upcoming Android releases (setup in progress). Current builds include the **18+** age gate and Play Age Signals check, on-device `Qwen3Guard-Gen-0.6B` guard classifier, curated-only SFW image studio, SHA-256 import denylist, opt-in system speech fallback, and visible `"AI Generated"` provenance marks.
 
 #### The Problem
 Most AI applications depend entirely on cloud APIs. For users analyzing personal notes, proprietary code, or confidential spreadsheets, sending raw data to remote servers introduces serious privacy concerns, recurring subscription costs, and requires a continuous network connection. I built AI Playground to explore how far consumer phones could be pushed as self-contained, offline-first inference engines.
@@ -61,7 +65,7 @@ flowchart TD
 7. **On-Device Activity Ledger:** Tracks local usage milestones via SQLDelight with no remote telemetry unless diagnostics are explicitly opted into.
 
 #### Links & Artifacts
-- **Availability & Legal Status:** [AI Playground Safety, Privacy & Mitigation Status](/other/ai-playground/)
+- **Distribution & Legal Status:** [AI Playground Direct Distribution, Safety & Legal](/other/ai-playground/)
 - **Technical Series:** [Beyond the Model 6-Part Engineering Series](/posts/ai_playground_series/)
 
 ---
@@ -69,8 +73,8 @@ flowchart TD
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 
 **Summary:** A fast-paced arcade action game engineered to prove that Kotlin Multiplatform and Compose Multiplatform can deliver fluid 60-120 FPS gameplay across phones, tablets, and TVs.  
-**Role:** Director & Lead Engineer &middot; **Status:** Live on Google Play (v0.1.8 Production) &middot; Android TV Live &middot; iOS Playable  
-**Stack:** Kotlin Multiplatform (Kotlin 2.4.21, CMP 1.12.2), Target SDK 37 (Android 17), Cloud Firestore (Schema v5), Android TV (Leanback & D-pad), iOS 18 (SwiftUI & Metal)  
+**Role:** Director & Lead Engineer &middot; **Status:** Live on Google Play (v0.1.9 Stable; v0.1.10 prepared) &middot; Android TV Live &middot; iOS Parity Complete  
+**Stack:** Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Material 3 1.13.0, Java 25, Gradle 9.9.4, AGP 9.5.3), Target SDK 37 (Android 17, Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0, SwiftUI & Metal)  
 
 #### The Problem
 Cross-platform toolkits often struggle with consistent high-framerate rendering and low-latency input handling in timing-sensitive games. The objective of VelociHue was to build a commercial arcade title sharing 100% of game physics and progression logic while maintaining native-quality frame pacing across mobile and 10-foot television screens.
@@ -83,7 +87,9 @@ Cross-platform toolkits often struggle with consistent high-framerate rendering 
 5. **Interactive Pilot Academy & Adaptive Ergonomics:** 6-module interactive training academy reusing real in-game UI components, with posture classification adapting for foldables, flips, tablets, and phones.
 6. **Native Android TV & Living Room Parity:** Dedicated television deployment with Leanback manifest declarations, custom D-pad remote navigation (Down to fire, Up to boost), and living-room TV ad gating.
 7. **29-Achievement Multi-Tiered Engine:** Progression system evaluated by a pure-function derived unlock engine (`AchievementUnlockComputation`) with retroactive upgrade backfill across player levels.
-8. **Instant Compose Share Cards:** Run-summary share cards captured into high-resolution PNGs via Compose `GraphicsLayer.toImageBitmap()` and shared via Android `FileProvider`.
+8. **Instant Compose Share Cards:** Run-summary share cards captured into high-resolution PNGs via Compose `GraphicsLayer.toImageBitmap()` and shared via Android `FileProvider` and iOS share sheets.
+9. **Native In-App Reviews, Multi-Language & Ad Consent:** Google Play In-App Review (`play-review-ktx:2.0.2`) and StoreKit `SKStoreReviewController` with TV/quota fallback dialogs and anti-ad collision protection; localized in **English, German, and Spanish**; Google UMP ad consent & Privacy Options on Android phones/tablets (no ads on TV); iOS ATT, App Check/App Attest, encrypted wallet/unlocks, tilt controls, and push notifications.
+10. **Hardened Sync, Offline Play & Quality Gates:** Transactional cloud merges, PII-scrubbed Crashlytics error reporting, offline run starts from Home, system splash screen (`core-splashscreen:1.2.0`), `:baselineprofile` module, 80 Firestore rules tests, detekt/ktlint/lint, Robolectric screen tests, and Kover 72% coverage gate.
 
 #### Links & Artifacts
 - **Google Play:** [VelociHue on Google Play](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue)
@@ -93,8 +99,8 @@ Cross-platform toolkits often struggle with consistent high-framerate rendering 
 ### 3. Open Store - TV Apps & Launcher for Android TV
 
 **Summary:** A lightweight, privacy-first companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices.  
-**Role:** Author & Lead Engineer &middot; **Status:** Live on Google Play (v1.0.7 Production) &middot; Exclusively for Android TV & Google TV  
-**Stack:** Kotlin 2.1.10, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Android 17), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
+**Role:** Author & Lead Engineer &middot; **Status:** Live on Google Play (v1.0.7 Production, Build 14; v1.0.8 / Build 15 in dev) &middot; Exclusively for Android TV & Google TV  
+**Stack:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Android 17, Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
 
 #### The Problem
 On Android TV and Google TV devices (such as Chromecast with Google TV or smart televisions), the official Google Play Store icon is frequently hidden or buried behind deep system settings submenus or voice search queries. In addition, managing sideloaded TV utilities, decluttering pre-installed bloatware, and monitoring internal flash storage on a 10-foot living-room display with a physical remote control is cumbersome and unoptimized.
@@ -108,7 +114,8 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 6. **10 OLED Dark Themes & Top 10 Languages:** Hand-crafted dark palettes tailored for OLED living-room screens, localized in English, Spanish, Hindi, German, French, Japanese, Portuguese, Russian, Arabic (RTL), and Simplified Chinese with automatic TV system language detection and RTL-aware horizontal traversal (`rtlFocusProperties`).
 7. **100% Fluid D-Pad Navigation & Zero Focus Traps:** Focus memory, 2D traversal, deterministic default active selection on fresh launch, seamless focus preservation on warm resume, smooth press scale damping (`0.98f`), trailing long-press release defusing, and column-proportional hero-to-shelf routing.
 8. **Adaptive Low-RAM Engine & Memory Trimming:** Automatic gradient bypass and zero-scale focus on budget TV hardware; cooperative OS memory pressure trimming (`onTrimMemory`), running at 57 MB PSS standard and 52 MB PSS in low-RAM mode on 4K TV.
-9. **Zero Ads & 100% Privacy:** Strictly zero advertisements, zero background analytics telemetry, zero tracking SDKs, and automatic sanitization of pinned/hidden lists on every scan to eliminate ghost slots.
+9. **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out switch (`v1.0.8`) that disables collection and clears pending queues. In-app `WebView` has been completely removed in favor of a native Compose `LegalScreen` reading bundled snapshots (saving ~35 MB PSS / ~80 MB RSS and 24 Binder IPC channels).
+10. **Live Refresh, Reorderable Shelf & Backup (`v1.0.8`):** Move Left/Right favorite reordering and one-click Pin to Favorites mode, `PackageChangeObserver` (500ms debounce), persisted drawer sort (`DrawerPreferences`), and Auto Backup scoped to `openstore_preferences.xml`. Automatic sanitization of pinned/hidden lists eliminates ghost slots.
 
 #### Links & Artifacts
 - **Google Play:** [Open Store on Google Play](https://play.google.com/store/apps/details?id=com.deardhruv.openstore)

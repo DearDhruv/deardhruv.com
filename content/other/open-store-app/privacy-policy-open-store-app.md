@@ -1,6 +1,6 @@
 +++
 title = "Privacy Policy - Open Store"
-date = "2026-05-29"
+date = "2026-12-27"
 [ author ]
   name = "Dhruv Patel"
 +++
@@ -11,12 +11,19 @@ This privacy policy applies to the Open Store: TV Apps & Launcher app (`com.dear
 
 **Information Collection and Use**
 
-The Application collects information when you download and use it. This information may include information such as
+The Application contains **no advertisements**, but uses **Firebase Analytics** (including the Android advertising ID, `AD_ID`) and **Firebase Crashlytics** to understand app usage and diagnose crashes. This information may include:
 
 *   Your device's Internet Protocol address
 *   The pages of the Application that you visit, the time and date of your visit, the time spent on those pages
 *   The time spent on the Application
-*   your mobile operating system you use
+*   Your Android TV / Google TV operating system version and device performance profile (`low_ram` / `standard`)
+*   In-app events such as launched app package names, storage capacity byte counts, theme and language selections, and store fallback launches
+*   Crash diagnostics, error messages, and exception types
+*   Android advertising ID (`AD_ID`) collected by Firebase Analytics
+
+**In-App Usage Data Toggle (`v1.0.8`+):** Starting with version `1.0.8`, the Home screen footer includes a **Share Usage Data** switch that controls Firebase Analytics and Crashlytics collection. When turned off, collection is disabled and any queued cold-start events are cleared without sending.
+
+**Auto Backup (`v1.0.8`+):** Android Auto Backup is limited to `openstore_preferences.xml` (app preferences such as theme, language, favorites, hidden apps, and sort order).
 
 **Cookies and tracking technologies**
 
@@ -96,7 +103,7 @@ The Service Provider may update this Privacy Policy from time to time. The Servi
 
 Previous versions of this Privacy Policy will be maintained and made available upon request by contacting the Service Provider at dhruv.time@gmail.com.
 
-This privacy policy is effective as of 2026-05-29
+This privacy policy is effective as of 2026-12-27
 
 **Your Consent**
 

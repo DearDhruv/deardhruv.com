@@ -793,5 +793,5 @@ I tried to generate images locally.
 **Project:** AI Playground  
 **Website:** https://deardhruv.com  
 **Repository:** Private codebase  
-**Availability & Legal:** [AI Playground — Status & Mitigation Notice](/other/ai-playground/)
+**Availability & Legal:** [AI Playground — Direct Distribution & Legal](/other/ai-playground/)
 

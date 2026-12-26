@@ -32,28 +32,30 @@ This portfolio separates my **independent engineering products** from **selected
 
 ## 🚀 Independent Products
 
-### 1. AI Playground - On-Device Multimodal AI Workstation
+### 1. AI Playground: On-Device AI - Local Core Rebrand
 **Role:** Director & Lead Engineer  
-**Tech:** Kotlin Multiplatform (CMP 1.12), C++20 / NDK (JNI), llama.cpp, Google AI Edge LiteRT, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
-**Status:** Temporarily Unavailable on Google Play (Safety, 18+ & Compliance Mitigation in Progress) &middot; iOS in development
+**Tagline:** *"Private AI. Right on device."*  
+**Brand Identity:** Original **Local Core** mark (cool silver-slate silicon enclosure `#E2E8F0`/`#1E293B` + 3-faceted cobalt core `#60A5FA` / `#2563EB` / `#1E40AF` on deep obsidian radial backdrop)  
+**Tech:** Kotlin Multiplatform (CMP 1.13), C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight  
+**Status:** Managed directly via deardhruv.com &middot; Firebase App Distribution (setup in progress) &middot; **18+** only &middot; iOS 18.2+ in development
 
-An on-device-first multimodal AI workstation that runs local LLMs and curated diffusion models directly on mobile silicon, keeping user conversations, documents, and generated images private by default while supporting optional network features and off-by-default diagnostics. **Google Play availability is currently paused** while I complete comprehensive safety, **18+** age verification (Play Age Signals), curated-only image restrictions, and visible `"AI Generated"` output provenance updates ahead of a fresh release (`com.deardhruv.aiplayground`).
+An on-device-first multimodal AI workstation (`com.deardhruv.aiplayground`, v1.0.0) that runs open LLMs (`Llama 3.2`, `Gemma 3`, `Qwen2.5`, `DeepSeek R1 Distill`, `Mistral`, `Phi-4 Mini`, `OLMoE`, `SmolVLM2 500M`) and curated diffusion models (`SD-Turbo`, `SD3 Medium`, `Bonsai Image Ternary 4B`) directly on mobile silicon (recommended RAM: 6 GB+ for 1–2B, 8 GB+ for 3–4B, 12 GB+ for 7–8B). Because Google suspended the earlier Google Play listing (`com.deardhruv.llmplayground`), distribution is moving directly to **deardhruv.com** and **Firebase App Distribution** (setup in progress) with **18+** age assurance, an on-device guard classifier (`Qwen3Guard-Gen-0.6B`), curated-only image models, and visible `"AI Generated"` output provenance.
 
 - **Multi-Engine On-Device Runtimes:** Runs GGUF models via high-performance `llama.cpp` JNI bindings with dynamic multi-binary `LlamaEngineLoader` (OpenCL/Vulkan GPU routing on Android and native Metal GPU on iOS), Safetensors models via Apple MLX Swift on iOS, and MediaPipe `.task` models.
 - **Dual-Model Speculative Turbo Decoding:** Couples compact companion draft models (e.g. Qwen 2.5 0.5B) with target models (e.g. Llama 3.2 1B). Dynamic draft context capping and KV cache session pre-warming double decoding throughput on local mobile silicon without VRAM exhaustion.
 - **Defensive Hardware Sandbox:** Designed a crash-resilient `fork()` child process watchdog sandbox with a 3000ms loop and `kill(pid, SIGKILL)` fallback for native Vulkan driver probing, preventing vendor GPU driver segmentation faults from crashing the application UI.
-- **On-Device Diffusion & Visual Safety Gate:** Local text-to-image synthesis via LiteRT multi-graph pipelines (`Bonsai Image Ternary 4B`) and `stable-diffusion.cpp` protected by pre-gen prompt filters, dual fail-closed pixel safety classifiers, and W3C PNG `tEXt` chunk attribution metadata (expanding in the current update to curated-only models and visible `"AI Generated"` corner watermarks).
+- **On-Device Diffusion & Visual Safety Gate:** Local text-to-image synthesis via LiteRT multi-graph pipelines (`Bonsai Image Ternary 4B`) and `stable-diffusion.cpp` using curated SFW models only, protected by pre-gen prompt filters, an on-device guard classifier, fail-closed dual pixel safety classifiers, visible `"AI Generated"` corner marks, and PNG/IPTC provenance metadata (`DigitalSourceType`).
 - **Pure-KMP Document Parsing Engine:** Offline semantic extraction across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
 - **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device speech-to-text, and 11 localized languages with native RTL support.
 
-👉 **Artifacts & Links:** [Play Status & Mitigation Notice](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
+👉 **Artifacts & Links:** [Distribution, Safety & Legal](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
 
 ---
 
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 **Role:** Director & Lead Engineer  
-**Tech:** Kotlin Multiplatform (Kotlin 2.4.21, CMP 1.12.2), Target SDK 37 (Android 17), Cloud Firestore (Schema v5), Android TV (Leanback & D-pad), iOS 18 (SwiftUI & Metal)  
-**Status:** Live on Google Play (v0.1.8 Production) &middot; Android TV Live &middot; iOS Playable
+**Tech:** Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Material 3 1.13.0, Java 25, AGP 9.5.3), Target SDK 37 (Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0, SwiftUI & Metal)  
+**Status:** Live on Google Play (v0.1.9 Stable; v0.1.10 prepared) &middot; Android TV Live &middot; iOS Parity Complete
 
 A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose Multiplatform, shipping natively on Android and Android TV with shared physics and deterministic progression logic across platforms.
 
@@ -65,6 +67,8 @@ A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose
 - **Native Android TV & Living Room Parity:** Dedicated television deployment with Leanback manifest declarations, D-pad remote navigation (Down to fire, Up to boost), and living-room TV ad gating.
 - **29-Achievement Multi-Tiered Engine:** Progression system evaluated by a pure-function derived unlock engine (`AchievementUnlockComputation`) with retroactive upgrade backfill across player levels.
 - **Sensory & Accessibility Suite:** Built-in photo-sensitive and reduced-motion safety mode, granular SFX/music volume controls, and dynamic haptic feedback scaling.
+- **Native In-App Reviews & Localization:** Google Play In-App Review (`play-review-ktx:2.0.2`) and StoreKit `SKStoreReviewController` with TV/quota fallback dialogs and anti-ad collision protection; localized in **English, German, and Spanish**.
+- **Consent, Offline Play & Quality (`v0.1.10`):** Google UMP ad consent & Privacy Options on Android phones/tablets (no ads on TV), offline run starts from Home, transactional cloud merges, PII-scrubbed Crashlytics error reporting, iOS ATT / App Check / encrypted wallet, system splash screen, `:baselineprofile` module, 80 Firestore rules tests, detekt/ktlint/lint, and Kover 72% coverage gate.
 
 👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue) &middot; [Technical Project Deep-Dive](/projects/)
 
@@ -72,10 +76,10 @@ A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose
 
 ### 3. Open Store - TV Apps & Launcher for Android TV
 **Role:** Author & Lead Engineer  
-**Tech:** Kotlin 2.1.10, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Android 17), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
-**Status:** Live on Google Play (v1.0.7 Production) &middot; Exclusively for Android TV & Google TV
+**Tech:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
+**Status:** Live on Google Play (v1.0.7 Production, Build 14; v1.0.8 / Build 15 in dev) &middot; Exclusively for Android TV & Google TV
 
-A lightweight, privacy-first companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices, providing an instant gateway to open the Google Play Store, manage installed apps, monitor storage health, and navigate living-room settings with zero ads and zero telemetry.
+A fast, clean companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices, providing an instant gateway to open the Google Play Store, manage installed apps, monitor storage health, and navigate living-room settings with **no advertisements** and transparent Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out switch in `v1.0.8`).
 
 - **Google Play Store Gateway:** Instant 1-click shortcut to launch the official Google Play Store on Android TV and Google TV devices where the store icon is hidden or buried by the system launcher.
 - **My TV Apps Drawer & Instant Remote Search:** High-resolution 2D grid displaying all installed TV and system applications with real-time D-pad remote search, 3-way smart sorting (A-Z/Z-A, Recently Installed, Recently Updated), and bloatware app hiding.
@@ -85,7 +89,7 @@ A lightweight, privacy-first companion, smart launcher, and app hub engineered s
 - **10 OLED Dark Themes & Top 10 Languages:** Hand-crafted dark palettes tailored for OLED living-room screens, localized in English, Spanish, Hindi, German, French, Japanese, Portuguese, Russian, Arabic (RTL), and Simplified Chinese with automatic TV system language detection and RTL-aware horizontal traversal (`rtlFocusProperties`).
 - **100% Fluid D-Pad Navigation & Zero Focus Traps:** Engineered strictly for remote controls with focus memory, 2D traversal, deterministic default active selection on fresh launch, seamless focus preservation on warm resume, smooth press scale damping (`0.98f`), trailing long-press release defusing, and column-proportional hero-to-shelf routing.
 - **Adaptive Low-RAM Engine & Memory Trimming:** Automatic gradient bypass and zero-scale focus on budget TV hardware; cooperative OS memory pressure trimming (`onTrimMemory`), running at 57 MB PSS standard and 52 MB PSS in low-RAM mode on 4K TV.
-- **Zero Ads & 100% Privacy:** No advertisements, no background telemetry, no tracking SDKs, and automatic sanitization of pinned/hidden lists on every scan to eliminate ghost slots.
+- **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out toggle (`v1.0.8`). In-app `WebView` has been replaced by a native Compose `LegalScreen` (saving ~35 MB PSS / ~80 MB RSS), alongside reorderable favorites, live `PackageChangeObserver` refresh, persisted drawer sort, and Auto Backup scoped to `openstore_preferences.xml`.
 
 👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore) &middot; [Open Store Legal & Privacy](/other/open-store-app/)
 

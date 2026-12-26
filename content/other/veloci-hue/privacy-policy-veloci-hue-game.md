@@ -1,6 +1,6 @@
 +++
 title = "Privacy Policy - Veloci Hue"
-date = "2026-04-19"
+date = "2026-12-27"
 [ author ]
   name = "Dhruv Patel"
 +++
@@ -32,9 +32,16 @@ Only aggregated, anonymized data is periodically transmitted to external service
 Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:
 
 *   [Google Play Services](https://www.google.com/policies/privacy/)
-*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en)
+*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en) (mobile phones and tablets only; Android TV displays no ads)
 *   [Google Analytics for Firebase](https://firebase.google.com/support/privacy)
 *   [Firebase Crashlytics](https://firebase.google.com/support/privacy/)
+*   [Firebase Cloud Firestore & App Check](https://firebase.google.com/support/privacy/) (cloud save sync and integrity verification via Play Integrity / App Attest)
+*   [Firebase Cloud Messaging](https://firebase.google.com/support/privacy/) (optional push notifications, toggleable in Settings)
+*   [Apple Game Center](https://www.apple.com/legal/privacy/) (sign-in and cloud sync on iOS)
+
+**Ad Consent & Privacy Options:** Where required by law on Android phones and tablets, the Application asks for advertising consent using Google's User Messaging Platform (UMP) before initializing AdMob or loading ads. You can update your choice anytime under **Settings → About → Privacy Options**. On iOS, the Application uses Apple's App Tracking Transparency (ATT) prompt where applicable. Android TV builds do not show ads and do not request ad consent.
+
+**Crash Diagnostics & Logging:** Production builds report crashes and handled errors to Firebase Crashlytics with player names, user/player IDs, email addresses, photo URLs, and tokens stripped from logs.
 
 The Service Provider may disclose User Provided and Automatically Collected Information:
 
@@ -64,7 +71,7 @@ The Service Provider is concerned about safeguarding the confidentiality of your
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 2026-04-19
+This privacy policy is effective as of 2026-12-27
 
 **Your Consent**
 

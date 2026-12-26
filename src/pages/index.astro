@@ -7,10 +7,11 @@ const homeSchemas = [
   {
     '@type': 'SoftwareApplication',
     '@id': 'https://deardhruv.com/#app-ai-playground',
-    name: 'AI Playground',
-    alternateName: 'LLM Playground',
+    name: 'AI Playground: On-Device AI',
+    alternateName: ['AI Playground', 'LLM Playground'],
     operatingSystem: 'Android, iOS',
     applicationCategory: 'DeveloperApplication',
+    image: 'https://deardhruv.com/images/ai-playground-icon.svg',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -20,7 +21,7 @@ const homeSchemas = [
     },
     installUrl: 'https://deardhruv.com/other/ai-playground/',
     downloadUrl: 'https://deardhruv.com/other/ai-playground/',
-    description: 'On-device multimodal AI workstation for Android and iOS running local LLMs, speculative decoding, and curated diffusion models. Temporarily unavailable on Google Play while 18+ age compliance and safety mitigation updates are in progress.'
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs (Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, SmolVLM2) and curated diffusion models locally; managed directly via deardhruv.com with Firebase App Distribution setup in progress.'
   },
   {
     '@type': 'SoftwareApplication',
@@ -28,6 +29,7 @@ const homeSchemas = [
     name: 'VelociHue',
     operatingSystem: 'Android, Android TV, iOS',
     applicationCategory: 'GameApplication',
+    image: 'https://deardhruv.com/images/velocihue-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -37,7 +39,7 @@ const homeSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.velocihue',
-    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS.'
+    description: 'High-framerate arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0) for Android, Android TV, and iOS (v0.1.9 Stable, v0.1.10 prepared).'
   },
   {
     '@type': 'SoftwareApplication',
@@ -46,6 +48,7 @@ const homeSchemas = [
     alternateName: 'Open Store',
     operatingSystem: 'Android TV, Google TV',
     applicationCategory: 'UtilitiesApplication',
+    image: 'https://deardhruv.com/images/openstore-icon.png',
     author: { '@id': 'https://deardhruv.com/#person' },
     creator: { '@id': 'https://deardhruv.com/#person' },
     offers: {
@@ -55,7 +58,7 @@ const homeSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
-    description: 'Lightweight, privacy-first companion and app hub for Android TV and Google TV devices featuring a Google Play Store gateway, TV apps drawer, storage monitoring, and D-pad ergonomics.'
+    description: 'Fast, ad-free companion, smart launcher, and app hub for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev) featuring a Play Store gateway, TV apps drawer, reorderable favorites, storage monitoring, and D-pad ergonomics.'
   }
 ];
 ---
@@ -230,21 +233,23 @@ const homeSchemas = [
           <div style="margin-bottom: var(--space-3);">
             <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
               <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 01</span>
-              <span class="badge">Play Update in Progress</span>
+              <span class="badge">Direct Distribution &middot; 18+</span>
             </div>
-            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">
+            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
+              <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
               <a href="/posts/ai_playground_series/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 AI Playground
               </a>
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            An on-device multimodal AI workstation running local LLMs and diffusion models on mobile silicon (<code>llama.cpp</code> JNI, LiteRT, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation and pure-KMP document parsing. <strong>Google Play availability is temporarily paused</strong> while mitigation work is underway for <strong>18+</strong> age verification, curated-only image models, visible AI provenance badges, and tighter safety filters.
+            <em>Private AI. Right on device.</em> Rebranded with the original <strong>Local Core</strong> identity (<code>com.deardhruv.aiplayground</code>, v1.0.0, <strong>18+</strong>), running open LLMs and curated diffusion models locally (<code>llama.cpp</code> v1.2.0, LiteRT-LM, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation and pure-KMP document parsing. Managed directly via <strong>deardhruv.com</strong> with <strong>Firebase App Distribution</strong> setup in progress.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
             <span class="chip">Compose MP</span>
-            <span class="chip">18+ Safety Work</span>
+            <span class="chip">18+ Only</span>
+            <span class="chip">Firebase Dist. (Soon)</span>
             <span class="chip">llama.cpp</span>
             <span class="chip">LiteRT</span>
             <span class="chip">MLX/Metal</span>
@@ -256,7 +261,7 @@ const homeSchemas = [
                 <line x1="12" y1="8" x2="12" y2="12"></line>
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              <span>Status &amp; Legal</span>
+              <span>Distribution &amp; Legal</span>
             </a>
             <a href="/posts/ai_playground_series/" class="btn btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -272,14 +277,15 @@ const homeSchemas = [
               <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 02</span>
               <span class="badge">Flagship &middot; Multiplatform Game</span>
             </div>
-            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">
+            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
+              <img src="/images/velocihue-icon.png" alt="VelociHue app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
               <a href="/projects/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 VelociHue
               </a>
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            A high-framerate arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. Runs at 60-120 FPS using a shared deterministic physics loop, Boost and Overdrive speed surges, zero-allocation hot-path rendering, conflict-free Cloud Firestore schema v5 sync, and 29 progressive achievements.
+            A high-framerate arcade action game (<code>v0.1.9</code> Stable, <code>v0.1.10</code> prepared) in Kotlin Multiplatform (Kotlin 2.5, CMP 1.13) for Android, Android TV, and iOS. Runs at 60–120 FPS with Boost &amp; Overdrive, Cloud Firestore v5 sync, native in-app reviews, UMP ad consent (no ads on TV), offline run starts, 3 languages (EN/DE/ES), and 29 achievements.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
@@ -311,14 +317,15 @@ const homeSchemas = [
               <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 03</span>
               <span class="badge">Utility &middot; Android TV App Hub</span>
             </div>
-            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">
+            <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
+              <img src="/images/openstore-icon.png" alt="Open Store app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
               <a href="/projects/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 Open Store
               </a>
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            A lightweight, privacy-first companion and app hub crafted specifically for Android TV and Google TV devices. Built with Kotlin and Jetpack Compose for TV, providing an instant 1-click gateway to launch the Google Play Store, an installed TV apps drawer with real-time remote search, storage health monitoring, 10 OLED dark themes, and 100% fluid D-pad navigation with zero ads.
+            A fast, ad-free companion, smart launcher, and app hub for Android TV and Google TV (<code>v1.0.7</code> Production, <code>v1.0.8</code> in dev) built with Kotlin 2.5 and Jetpack Compose for TV. Features a 1-click Play Store gateway, TV apps drawer with search, reorderable 6-slot favorites, storage health monitor, 10 OLED themes, 10 languages (RTL), native legal reader (no WebView), and a <strong>Share Usage Data</strong> toggle (<code>v1.0.8</code>).
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">Android TV</span>
