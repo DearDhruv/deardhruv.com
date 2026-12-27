@@ -1,13 +1,13 @@
 +++
 title = "Privacy Policy - AI Playground"
-date = "2026-12-26"
+date = "2026-12-27"
 [author]
 name = "Dhruv Patel"
 +++
 
 ## Privacy Policy
 
-> **Distribution Update (`2026-12-26`):** AI Playground (`com.deardhruv.aiplayground`, v1.0.0) is managed directly via **deardhruv.com** and is preparing **Firebase App Distribution** for upcoming Android releases (setup in progress). It is not currently distributed on Google Play. This policy governs `com.deardhruv.aiplayground` (Android and iOS builds).
+> **Distribution Update (`2026-12-27`):** AI Playground (`com.deardhruv.aiplayground`, v1.0.0 released; v1.0.1 in development) is distributed directly via **deardhruv.com** and **Firebase App Distribution** (`ai-playground-deardhruv`). It is not distributed on Google Play. This policy governs `com.deardhruv.aiplayground` (Android and iOS builds).
 
 This privacy policy applies to the **AI Playground** mobile application (`com.deardhruv.aiplayground`) for mobile devices, together with any related distribution or support services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
 
@@ -63,9 +63,9 @@ Google Firebase processes opt-in telemetry under Google's privacy policies:
 * [Google Privacy Policy](https://policies.google.com/privacy)
 * [Privacy and Security in Firebase](https://firebase.google.com/support/privacy)
 
-## Upcoming Android Distribution (Firebase App Distribution)
+## Android Distribution (Firebase App Distribution)
 
-Because the Application is being managed directly outside Google Play, upcoming Android tester and release builds are planned to be distributed through **Firebase App Distribution** (setup in progress). When you accept an invite and install builds via Firebase App Distribution, Google Firebase processes the email address you use for testing, invite acceptance status, and basic device/install details needed to deliver builds and release notes. That processing is governed by the [Google Privacy Policy](https://policies.google.com/privacy) and [Firebase Privacy and Security](https://firebase.google.com/support/privacy). You may opt out of tester emails or request removal from the tester list at any time by emailing `dhruv.time@gmail.com`.
+Because the Application is distributed directly outside Google Play, Android tester and release builds are delivered through **Firebase App Distribution** (`ai-playground-deardhruv`). When you accept an invite and install builds via Firebase App Distribution, Google Firebase processes the email address you use for testing, invite acceptance status, and basic device/install details needed to deliver builds and release notes. That processing is governed by the [Google Privacy Policy](https://policies.google.com/privacy) and [Firebase Privacy and Security](https://firebase.google.com/support/privacy). You may opt out of tester emails or request removal from the tester list at any time by emailing `dhruv.time@gmail.com`.
 
 ## Optional Network Features & Device Permissions
 
@@ -79,7 +79,7 @@ If you choose to use optional online features, your device connects to external 
 
 ## On-Device Safety Checks & In-App Content Reporting
 
-* **On-Device Content Safety Filtering:** Prompt and output text safety rules, the `Qwen3Guard-Gen-0.6B` on-device guard classifier, import screening (name, GGUF metadata, chat-template checks, and SHA-256 denylist), and the fail-closed dual image safety classifier run **locally on your device**. Your prompts and generated images are never sent to an external moderation server.
+* **On-Device Content Safety Filtering & Diagnostics:** Prompt and output text safety rules, the `Qwen3Guard-Gen-0.6B` on-device guard classifier (Policy A3), import screening (name, GGUF metadata, chat-template checks, and 5,026-hash / 322-repo SHA-256 denylist), the fail-closed dual image safety classifier, local block-mistake feedback counts, and local `SafetyDiagnosticsCard` counters run and stay **locally on your device**. Your prompts, feedback counts, and generated images are never sent to an external moderation server. If you turn off **Content safety** in Settings → Privacy & Consent, the minors floor (`CsaeFloor`), 18+ age gate, reporting, and model-file integrity checks remain active.
 * **In-App Content Reports (Stored On-Device Only):** You can tap **Report** on generated images (in Image Studio), saved images (in Image Gallery details), AI chat replies, and the system-wide text-selection (**Process Text**) sheet. Reports (surface, selected reason category, model identifier/name, local item identifier, optional notes you write, and a timestamp) are stored **only on your device** in local SQLite storage and are not automatically uploaded anywhere.
 * **Immediate Local Removal:** Submitting a report immediately deletes a reported image from your device and hides a reported chat or text-selection output locally (and excludes it from future chat context).
 * **Optional Support Email Copy:** Inside the report sheet, you may optionally choose to tap **"Send Copy to Developer Support"**. That action opens your device's email app with a pre-filled draft to `dhruv.time@gmail.com` containing **only** the report reason, surface, model ID, and any optional notes you entered (never raw images, prompts, or chat transcripts). Sending the email is completely voluntary; if you send it, the Service Provider receives your email address and the details you chose to send solely to review the safety issue and improve the Application. Safety reports sent to `dhruv.time@gmail.com` receive a response within **24–48 hours**.
@@ -104,7 +104,7 @@ If you opt into Firebase telemetry, join Firebase App Distribution, or voluntari
 
 * **On-Device Data:** Chats, prompts, generated images, downloaded or imported models, preferences, encrypted Hugging Face tokens, and local in-app content reports remain on your device until you delete them in the Application, clear the Application's data in your device settings, or uninstall the Application.
 * **Firebase Telemetry Data (If Opted In):** Retained by Google Firebase under Google's standard retention schedules (typically up to 90 days for Crashlytics crash reports and up to 2 to 14 months for Google Analytics event data, depending on project settings; aggregated statistics may be retained in anonymized form). You can disable telemetry anytime in Settings.
-* **Firebase App Distribution Tester Records (Once Enabled):** Your tester email and install history are kept only while you participate in testing and are removed promptly upon request to `dhruv.time@gmail.com`.
+* **Firebase App Distribution Tester Records:** Your tester email and install history are kept only while you participate in testing and are removed promptly upon request to `dhruv.time@gmail.com`.
 * **Support & Report Emails:** Emails you voluntarily send to `dhruv.time@gmail.com` are retained only as long as necessary to resolve your inquiry or safety report (typically up to 12 months, unless longer retention is required by law).
 
 You may request access to, correction of, or deletion of any personal data held by the Service Provider (such as support emails or tester emails) by contacting `dhruv.time@gmail.com`. Data stored locally on your device is under your direct control and can be deleted inside the Application, by clearing app storage, or by uninstalling the Application.
@@ -140,7 +140,7 @@ If a security breach occurs that affects personal data held or controlled by the
 
 The Service Provider may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date. Where required by applicable law, the Service Provider will obtain consent before material changes take effect. Previous versions are available upon request at `dhruv.time@gmail.com`.
 
-This Privacy Policy is effective and last updated as of **2026-12-26**.
+This Privacy Policy is effective and last updated as of **2026-12-27**.
 
 ## Contact Us
 

@@ -1,13 +1,13 @@
 +++
 title = "Terms & Conditions - AI Playground"
-date = "2026-12-26"
+date = "2026-12-27"
 [ author ]
   name = "Dhruv Patel"
 +++
 
 ## Terms & Conditions
 
-> **Distribution Update (`2026-12-26`):** AI Playground (`com.deardhruv.aiplayground`, v1.0.0) is managed directly via **deardhruv.com** and is preparing **Firebase App Distribution** for upcoming Android builds (setup in progress). It is not currently distributed on Google Play. All builds require **18+ Mature Audience** eligibility.
+> **Distribution Update (`2026-12-27`):** AI Playground (`com.deardhruv.aiplayground`, v1.0.0 released; v1.0.1 in development) is distributed directly via **deardhruv.com** and **Firebase App Distribution** (`ai-playground-deardhruv`). It is not distributed on Google Play. All builds require **18+ Mature Audience** eligibility.
 
 These Terms and Conditions ("Terms") apply to the **AI Playground** mobile application (`com.deardhruv.aiplayground`) for mobile devices, together with any related distribution or support services operated by Dhruv Patel (collectively, the "Application"). Dhruv Patel is referred to here as the "Service Provider".
 
@@ -46,11 +46,12 @@ AI Playground runs inference locally on your device and does not publish or host
 
 To help prevent prohibited content, the Application applies layered **on-device safety safeguards** without sending your prompts or generated images to external moderation servers:
 
-* **On-Device Guard Classifier (`Qwen3Guard-Gen-0.6B`):** Under Policy A2, the on-device guard classifier (downloaded on first use from pinned sources and SHA-256 verified) screens prompts with recent conversation turns, finished replies, chat titles, personas, attachments, and image prompts. Replies that cannot be checked immediately are held as pending and re-checked once the guard is ready.
-* **Multilingual Prompt & Output Rules:** Rules across 11 locales screen chat, custom personas/system prompts, negative prompts (for anti-coverage bypass attempts), attachments/OCR/RAG chunks, optional web search queries, system text-selection inputs, and streamed/completed chat outputs, including a strict minors-safety floor that remains active in every build.
+* **On-Device Guard Classifier (`Qwen3Guard-Gen-0.6B`, Policy A3):** Under **Policy A3** (`ADR-231`), the on-device guard classifier (downloaded on first use from pinned sources and SHA-256 verified) screens prompts with recent conversation turns, finished replies, chat titles, personas, attachments, and image prompts using proximity-aware minor-scope checks (`NONE` / `EARLIER` / `NEAR`) and surface-specific image policy (`CHAT` / `IMAGE_PROMPT`). Replies that cannot be checked immediately are held as pending and re-checked once the guard is ready.
+* **Runtime Content Safety Toggle (`ADR-232`):** In Firebase App Distribution builds, **Content safety** defaults ON (**`STRICT`**) and may be toggled in **Settings → Privacy & Consent** behind a destructive confirmation dialog. Turning it off never disables the hard floor: the minors floor (`CsaeFloor`), the 18+ age gate, in-app reporting, and model-file integrity checks always remain active.
+* **Multilingual Prompt & Output Rules:** Rules across 11 locales screen chat, custom personas/system prompts, negative prompts (for anti-coverage bypass attempts), attachments/OCR/RAG chunks, optional web search queries, system text-selection inputs, and streamed/completed chat outputs, including the strict minors-safety floor active in every mode and build.
 * **Hidden Safety Negative Prompts:** For image generation models that support negative prompts, the Application automatically applies an internal, non-editable safety negative prompt in addition to any negative prompt you enter.
 * **Fail-Closed Dual Image Safety Classifiers:** Every generated image and chat vision attachment is checked locally on-device before it can be shown, saved to the gallery, or exported. Unverified intermediate denoising previews are disabled, and any image that triggers the safety check or fails verification is blocked and discarded.
-* **SFW-Only Curated Catalog & Import Denylist:** The curated image model catalog includes only SFW-oriented models (`SD-Turbo`, `SD3 Medium`, and `Bonsai Image Ternary 4B / FLUX.2-klein`). Hugging Face Hub search, direct model URLs, and local model imports screen for adult, NSFW, or uncensored models using filenames, GGUF metadata, chat-template checks, and a SHA-256 denylist (1,833 known builds). Blocked local models are refused without deleting your files.
+* **SFW-Only Curated Catalog & Import Denylist:** The curated image model catalog includes only SFW-oriented models (`SD-Turbo`, `SD3 Medium`, and `Bonsai Image Ternary 4B / FLUX.2-klein`). Hugging Face Hub search, direct model URLs, and local model imports screen for adult, NSFW, or uncensored models using filenames, GGUF metadata, chat-template checks, and a SHA-256 denylist (**5,026 hashes / 322 repos**). Blocked local models are refused without deleting your files.
 * **Visible `"AI Generated"` Mark & Provenance Metadata:** Every generated image includes a visible **`"AI Generated"`** corner mark along with embedded PNG and IPTC provenance metadata (`DigitalSourceType`) identifying it as synthetically generated. You must not strip or obscure this attribution to deceive others about an image's origin.
 
 **Limitations of Automated Checks:** Automated prompt filters, guard classifiers, negative prompts, and image safety classifiers are probabilistic tools and may occasionally miss ambiguous or adversarial content (false negatives) or block benign inputs (false positives). Automated safeguards support—but do not replace—your obligation to comply with the Acceptable Use Policy.
@@ -102,7 +103,7 @@ While core AI inference runs offline, optional features connect to external serv
 * **Optional Live Web Search (Off by Default):** If you explicitly enable live web search in chat after acknowledging the disclosure, search queries (after local safety checks) are sent to external providers (**DuckDuckGo**, **Wikipedia**, and **Google News**).
 * **Optional Cloud / System Speech Fallback (Off by Default):** Voice input prioritizes on-device speech recognition. Cloud/system speech fallback (using your device's configured system speech provider such as Google Speech Services) is **OFF by default** and is only used if you explicitly opt in. Audio sent when opted in is governed by your OS speech provider's terms and privacy policy.
 * **Opt-In Diagnostics (Off by Default):** [Google Analytics for Firebase](https://www.google.com/analytics/terms/) and [Firebase Crashlytics & Performance Monitoring](https://firebase.google.com/terms/crashlytics) run only if you explicitly enable **"Usage & Crash Reports"** in Settings.
-* **Upcoming Distribution (Firebase App Distribution):** Once configured for Android distribution, tester access and build downloads are delivered through [Firebase App Distribution](https://firebase.google.com/terms).
+* **Distribution (Firebase App Distribution):** Android tester access and build downloads are delivered through [Firebase App Distribution](https://firebase.google.com/terms) (`ai-playground-deardhruv`).
 
 ## Device Security, Connectivity, and Updates
 
@@ -148,7 +149,7 @@ If any provision of these Terms is held invalid, illegal, or unenforceable by a 
 
 The Service Provider may update these Terms from time to time by posting the revised Terms on this page with an updated effective date. Continued use of the Application after updated Terms take effect constitutes acceptance of the revised Terms where permitted by law. Previous versions are available upon request at `dhruv.time@gmail.com`.
 
-These Terms & Conditions are effective and last updated as of **2026-12-26**.
+These Terms & Conditions are effective and last updated as of **2026-12-27**.
 
 ## Contact Us
 

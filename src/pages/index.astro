@@ -21,7 +21,7 @@ const homeSchemas = [
     },
     installUrl: 'https://deardhruv.com/other/ai-playground/',
     downloadUrl: 'https://deardhruv.com/other/ai-playground/',
-    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs (Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, SmolVLM2) and curated diffusion models locally; managed directly via deardhruv.com with Firebase App Distribution setup in progress.'
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0 released on Firebase App Distribution; v1.0.1 in dev, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally with Policy A3 guard checks and runtime Content safety toggle.'
   },
   {
     '@type': 'SoftwareApplication',
@@ -233,7 +233,7 @@ const homeSchemas = [
           <div style="margin-bottom: var(--space-3);">
             <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
               <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 01</span>
-              <span class="badge">Direct Distribution &middot; 18+</span>
+              <span class="badge">v1.0.0 &middot; Firebase Dist. &middot; 18+</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
               <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
@@ -243,13 +243,13 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            <em>Private AI. Right on device.</em> Rebranded with the original <strong>Local Core</strong> identity (<code>com.deardhruv.aiplayground</code>, v1.0.0, <strong>18+</strong>), running open LLMs and curated diffusion models locally (<code>llama.cpp</code> v1.2.0, LiteRT-LM, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation and pure-KMP document parsing. Managed directly via <strong>deardhruv.com</strong> with <strong>Firebase App Distribution</strong> setup in progress.
+            <em>Private AI. Right on device.</em> <strong>v1.0.0</strong> (<code>com.deardhruv.aiplayground</code>, <strong>18+</strong>) is live on <strong>Firebase App Distribution</strong> (<code>v1.0.1</code> in dev), running open LLMs and curated diffusion models locally (<code>llama.cpp</code> v1.2.0, LiteRT-LM, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation, Policy A3 guard checks, a runtime Content safety toggle (hard floor always on), and pure-KMP document parsing.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
             <span class="chip">Compose MP</span>
             <span class="chip">18+ Only</span>
-            <span class="chip">Firebase Dist. (Soon)</span>
+            <span class="chip">Firebase Dist.</span>
             <span class="chip">llama.cpp</span>
             <span class="chip">LiteRT</span>
             <span class="chip">MLX/Metal</span>

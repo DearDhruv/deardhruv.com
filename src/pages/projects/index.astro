@@ -26,7 +26,7 @@ const projectSchemas = [
     },
     installUrl: 'https://deardhruv.com/other/ai-playground/',
     downloadUrl: 'https://deardhruv.com/other/ai-playground/',
-    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally; managed directly via deardhruv.com with Firebase App Distribution setup in progress.',
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0 released on Firebase App Distribution; v1.0.1 in dev, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally with Policy A3 guard checks and runtime Content safety toggle.',
     featureList: [
       'Dual-model Speculative Turbo decoding (2x throughput)',
       'Defensive fork() child process sandbox for Vulkan driver isolation',
@@ -97,7 +97,7 @@ const projectSchemas = [
         name: 'What architectural innovations power AI Playground?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'AI Playground processes AI inference locally by default, with optional network features and off-by-default diagnostics. Key architecture includes dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan GPU isolation, pure-KMP document ingestion across 25+ formats, an on-device Qwen3Guard-Gen-0.6B safety classifier, and curated-only diffusion with visible AI provenance marks. It is managed directly via deardhruv.com with Firebase App Distribution setup in progress (18+ only).'
+          text: 'AI Playground processes AI inference locally by default, with optional network features and off-by-default diagnostics. Key architecture includes dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan GPU isolation, pure-KMP document ingestion across 25+ formats, Policy A3 Qwen3Guard-Gen-0.6B safety checks (ADR-231), a runtime Content safety toggle (ADR-232, default STRICT, hard floor always on), and curated-only diffusion with visible AI provenance marks. v1.0.0 is released via Firebase App Distribution (v1.0.1 in dev, 18+ only).'
         }
       },
       {

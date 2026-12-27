@@ -17,12 +17,12 @@ Browse application-specific privacy declarations, data handling notices, and ser
 ### 1. AI Playground
 
 An on-device generative AI application designed to run large language models, document reasoning pipelines across 25+ formats, and curated diffusion image synthesis locally on mobile hardware using native C++ JNI `llama.cpp`, Google AI Edge LiteRT, Apple MLX Swift, and `stable-diffusion.cpp` runtimes.  
-**Distribution Status:** Managed directly from **deardhruv.com** (`com.deardhruv.aiplayground`, v1.0.0, **18+** only) with **Firebase App Distribution** setup in progress for upcoming Android releases (not currently distributed on Google Play).
+**Distribution Status:** Managed directly from **deardhruv.com** (`com.deardhruv.aiplayground`, **v1.0.0** released, **v1.0.1** in dev, **18+** only) and distributed on Android via **Firebase App Distribution** (not currently distributed on Google Play).
 
 * **[AI Playground Distribution, Safety & Legal](/other/ai-playground/)**  
-  Distribution status, upcoming Firebase App Distribution plan, implemented **18+** safety safeguards, and legal links.
+  Distribution status, Firebase App Distribution details, implemented **18+** safety safeguards (`ADR-231` / `ADR-232`), and legal links.
 * **[AI Playground Privacy Policy](/other/ai-playground/privacy-policy-ai-playground-app/)**  
-  Details `com.deardhruv.aiplayground` (18+ only), Play Age Signals, local-first processing, off-by-default Firebase telemetry and system speech fallback, upcoming Firebase App Distribution, and on-device safety checks.
+  Details `com.deardhruv.aiplayground` (18+ only), Play Age Signals, local-first processing, off-by-default Firebase telemetry and system speech fallback, Firebase App Distribution, local feedback counts, and on-device safety checks.
 * **[AI Playground Terms of Service](/other/ai-playground/terms-ai-playground-app/)**  
   Outlines 18+ eligibility, zero-tolerance Acceptable Use rules (CSAM/CSAE, nudity, pornography, NCII/deepfakes, sexual violence, self-harm), visible AI provenance marks, in-app content reporting, and enforcement.
 

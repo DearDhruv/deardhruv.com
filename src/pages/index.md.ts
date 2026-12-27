@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
 
 - **Languages**: Kotlin, Modern C++20 (Android NDK), Java, Swift (interop)
 - **Multiplatform & UI**: Compose Multiplatform, Jetpack Compose, Adaptive Layouts, Window Size Classes, Android TV (Leanback & D-pad), iOS (SwiftUI host)
-- **On-Device AI & Compute**: \`llama.cpp\`, Google AI Edge LiteRT (v2.3), LiteRT-LM, Apple MLX, Speculative Decoding (dual-model drafting), On-Device Diffusion (Bonsai 4B), Vulkan / OpenCL / Metal compute shaders, ARM NEON & KleidiAI vector acceleration
+- **On-Device AI & Compute**: \`llama.cpp\` v1.2.0, Google AI Edge LiteRT 2.5.0, LiteRT-LM 0.21.0, Apple MLX, Speculative Decoding (dual-model drafting), On-Device Diffusion (Bonsai 4B), Vulkan / OpenCL / Metal compute shaders, ARM NEON & KleidiAI vector acceleration
 - **Systems & Architecture**: Clean Architecture, MVI (Model-View-Intent), POSIX \`fork()\` child process sandboxing, Android Low Memory Killer (LMK) defense, SQLDelight & SQLite, Cloud Firestore (Schema v5), Hardware Abstraction Layers (HAL)
 
 ## Featured Production Systems
@@ -56,8 +56,8 @@ export const GET: APIRoute = async () => {
 ### 1. AI Playground: On-Device AI (Local Core Rebrand)
 - **Tagline**: "Private AI. Right on device." — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
 - **Brand Assets**: Icon https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic https://deardhruv.com/images/ai-playground-feature.png
-- **Status & Legal Notice**: Managed directly from **deardhruv.com** (\`com.deardhruv.aiplayground\`, v1.0.0, **18+** only) with **Firebase App Distribution** setup in progress for upcoming Android releases (not currently distributed on Google Play) — https://deardhruv.com/other/ai-playground/
-- **Requirements**: Android 7.1+ (\`arm64-v8a\`), recommended RAM 6 GB+ (1–2B), 8 GB+ (3–4B), 12 GB+ (7–8B), 11 languages (RTL supported); iOS 18.2+ in development.
+- **Status & Legal Notice**: **v1.0.0 (\`261227002\`)** released via **Firebase App Distribution** (\`ai-playground-deardhruv\`, R8-minified APK, **18+** only; \`v1.0.1\` in dev; not on Google Play) — https://deardhruv.com/other/ai-playground/
+- **Requirements**: Android 7.1+ (\`arm64-v8a\`), recommended RAM 4 GB+ (lightweight text), 6–8 GB+ (1B–3B text & SD-Turbo), 8–12 GB+ (4B–8B text & Bonsai 4B), 3–6 GB free storage (APK ~102 MB), 11 languages (RTL supported); iOS 18.2+ in development.
 - **Stack**: Kotlin Multiplatform (CMP 1.13), C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX, Vulkan / Metal, SQLDelight
 - **Key Inventions & Innovations**:
   - **Dual-Model Speculative Turbo Decoding**: Paired draft models (e.g., Qwen 2.5 0.5B + Llama 3.2 1B) with dynamic draft context capping and RAM admission guardrails, doubling decoding throughput without exhausting mobile VRAM.
@@ -133,7 +133,7 @@ export const GET: APIRoute = async () => {
 Dhruv Patel is a Lead Android Engineer, Android Architect, and Android Artist based in India with 15+ years of professional mobile systems experience. He specializes in native Android internals (Kotlin, Compose, C++20 NDK), Kotlin Multiplatform (KMP), on-device AI runtimes (llama.cpp, LiteRT, Apple MLX), and retail hardware peripherals integration. He serves as Lead Android Engineer at IMPACT Commerce and is the creator of AI Playground, VelociHue, and Open Store.
 
 ### Q: What is AI Playground?
-AI Playground (\`com.deardhruv.aiplayground\`, v1.0.0, 18+ only) is an on-device multimodal AI workstation for Android and iOS that runs LLMs and curated diffusion models locally by default. It features dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, on-device \`Qwen3Guard-Gen-0.6B\` safety checks, and visible \`"AI Generated"\` provenance marks. After Google suspended the earlier Google Play listing (\`com.deardhruv.llmplayground\`), distribution is managed directly via deardhruv.com with Firebase App Distribution setup in progress for upcoming Android releases.
+AI Playground (\`com.deardhruv.aiplayground\`, v1.0.0 released on Firebase App Distribution; v1.0.1 in dev, 18+ only) is an on-device multimodal AI workstation for Android and iOS that runs LLMs and curated diffusion models locally by default. It features dual-model Speculative Turbo decoding, a defensive fork() child process sandbox for Vulkan driver crash isolation, a pure-KMP document parser for 25+ formats, Policy A3 \`Qwen3Guard-Gen-0.6B\` safety checks (\`ADR-231\`), a runtime Content safety toggle (\`ADR-232\`, default \`STRICT\`, hard floor always on), a 5,026-hash / 322-repo import denylist, and visible \`"AI Generated"\` provenance marks. Distributed directly via deardhruv.com and Firebase App Distribution (\`ai-playground-deardhruv\`).
 
 ### Q: What is VelociHue?
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
@@ -142,7 +142,7 @@ VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform
 Open Store: TV Apps & Launcher (com.deardhruv.openstore) is a fast, ad-free companion, smart launcher, and application hub built with Kotlin 2.5 and Jetpack Compose for TV for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev). It provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a reorderable pinned favorites shelf, storage health monitoring, 10 OLED dark themes, a native Compose legal reader (no WebView), and Firebase Analytics/Crashlytics with an in-app Share Usage Data opt-out switch (v1.0.8).
 
 ### Q: Where can I find Dhruv Patel's applications and status notices?
-- AI Playground (Direct Distribution & Legal — Firebase App Distribution Setup in Progress): https://deardhruv.com/other/ai-playground/
+- AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal): https://deardhruv.com/other/ai-playground/
 - VelociHue: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - Open Store: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - Developer Profile: https://play.google.com/store/apps/dev?id=5177092407740817842
