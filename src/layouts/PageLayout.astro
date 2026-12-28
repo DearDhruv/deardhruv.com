@@ -7,6 +7,7 @@ interface Props {
   lead?: string;
   containerClass?: string;
   noindex?: boolean;
+  includeMermaid?: boolean;
   ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
   ogImageAlt?: string;
@@ -24,6 +25,7 @@ const {
   lead,
   containerClass = "layout-container-wide",
   noindex = false,
+  includeMermaid = false,
   ogType,
   ogImage,
   ogImageAlt,
@@ -40,6 +42,7 @@ const {
   title={title}
   description={description}
   noindex={noindex}
+  includeMermaid={includeMermaid}
   ogType={ogType}
   ogImage={ogImage}
   ogImageAlt={ogImageAlt}

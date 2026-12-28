@@ -12,7 +12,10 @@ This page documents selected engineering case studies across **independent produ
 
 ### 1. AI Playground: On-Device AI - Local Core Rebrand
 
-<img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block; margin: 1rem 0;" />
+<picture style="display: block; margin: 1rem 0;">
+  <source srcset="/images/ai-playground-feature.webp" type="image/webp" />
+  <img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" loading="lazy" decoding="async" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block;" />
+</picture>
 
 **Tagline:** *"Private AI. Right on device."*: 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.  
 **Summary:** A local-first mobile workstation rebranded with the original **Local Core** visual identity (`#E2E8F0` silver-slate silicon bezel + cobalt isometric prism `#60A5FA` / `#2563EB` / `#1E40AF` on obsidian radial backdrop) that runs multimodal LLMs and curated diffusion models on phones by default, with optional network features and off-by-default diagnostics.  

@@ -17,6 +17,7 @@ interface Props {
   readingTime?: string;
   wordCount?: number;
   noindex?: boolean;
+  includeMermaid?: boolean;
   breadcrumbs?: Array<{ name: string; url: string }>;
   schema?: Record<string, any> | Record<string, any>[];
 }
@@ -35,6 +36,7 @@ const {
   readingTime,
   wordCount,
   noindex = false,
+  includeMermaid = false,
   breadcrumbs,
   schema
 } = Astro.props;
@@ -50,6 +52,14 @@ const markdownUrl = !noindex && !isHtmlFile
 const formattedTitle = title.includes('Dhruv Patel') ? title : `${title} :: Dhruv Patel`;
 const defaultOgImage = `${siteOrigin}/images/pro_pic_small.jpg`;
 const resolvedOgImage = ogImage || defaultOgImage;
+const isDefaultOgImage = resolvedOgImage === defaultOgImage;
+const resolvedOgImageType = resolvedOgImage.endsWith('.png')
+  ? 'image/png'
+  : resolvedOgImage.endsWith('.webp')
+    ? 'image/webp'
+    : resolvedOgImage.endsWith('.svg')
+      ? 'image/svg+xml'
+      : 'image/jpeg';
 const resolvedOgImageAlt = ogImageAlt || `${formattedTitle} - Dhruv Patel`;
 
 // Construct Breadcrumbs
@@ -415,9 +425,13 @@ const jsonLdGraph = {
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={resolvedOgImage}>
   <meta property="og:image:secure_url" content={resolvedOgImage}>
-  <meta property="og:image:width" content="800">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:type" content="image/jpeg">
+  {isDefaultOgImage && (
+    <>
+      <meta property="og:image:width" content="800">
+      <meta property="og:image:height" content="800">
+    </>
+  )}
+  <meta property="og:image:type" content={resolvedOgImageType}>
   <meta property="og:image:alt" content={resolvedOgImageAlt}>
   <meta property="profile:username" content="DearDhruv">
 
@@ -474,14 +488,19 @@ const jsonLdGraph = {
   <meta name="ai-agent" content="enabled=true; policy=/llms.txt; format=markdown">
 
   <!-- Structured Data / JSON-LD Knowledge Graph -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph, null, 2)} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
 
   <!-- Design System Token Sheets -->
-  <link rel="stylesheet" href="/css/design-system.css?v=2.3.2" fetchpriority="high">
-  <link rel="stylesheet" href="/css/typography.css?v=2.3.2" fetchpriority="high">
-  <link rel="stylesheet" href="/css/layout.css?v=2.3.2" fetchpriority="high">
-  <link rel="stylesheet" href="/css/components.css?v=2.3.2" fetchpriority="high">
-  <link rel="stylesheet" href="/css/nav.css?v=2.3.2" fetchpriority="high">
+  <link rel="stylesheet" href="/css/design-system.css?v=2.3.3" fetchpriority="high">
+  <link rel="stylesheet" href="/css/typography.css?v=2.3.3" fetchpriority="high">
+  <link rel="stylesheet" href="/css/layout.css?v=2.3.3" fetchpriority="high">
+  <link rel="stylesheet" href="/css/components.css?v=2.3.3" fetchpriority="high">
+  <link rel="stylesheet" href="/css/nav.css?v=2.3.3" fetchpriority="high">
+
+  <!-- Progressive enhancement: instant MPA navigation on hover in Chromium -->
+  <script is:inline type="speculationrules">
+    {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume.pdf"}},{"not":{"href_matches":"/*.xml"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}}]},"eagerness":"moderate"}]}
+  </script>
 
   <!-- Zero-flash synchronous theme and palette initialization -->
   <script is:inline>
@@ -493,7 +512,6 @@ const jsonLdGraph = {
         const doc = document.documentElement;
         const t = q.get('theme'), p = q.get('palette'), sw = q.get('palette-switcher');
         const v = ['cyan', 'emerald', 'amber', 'indigo'];
-        const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         doc.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : (ls.getItem('theme') || 'dark'));
         const validP = v.includes(p) ? p : null;
         const hasChoice = ls.getItem('palette_user_selected') === 'true';
@@ -526,7 +544,7 @@ const jsonLdGraph = {
 
   <PaletteSwitcher />
 
-  <script is:inline src="/js/theme-toggle.js?v=2.3.2" defer></script>
+  <script is:inline src="/js/theme-toggle.js?v=2.3.3" defer></script>
   <script is:inline>
     (() => {
       const menuBtn = document.getElementById('menu-toggle');
@@ -640,130 +658,134 @@ const jsonLdGraph = {
     })();
   </script>
 
-  <style is:inline>
-    .mermaid-chart-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      overflow-x: auto;
-      margin: var(--space-6, 1.5rem) 0;
-      padding: var(--space-4, 1rem);
-      background-color: var(--color-bg-surface-elevated, #18181b);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-lg, 12px);
-      box-sizing: border-box;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    }
-    .mermaid-chart-container svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-  </style>
-
-  <script is:inline>
-    (() => {
-      let mermaidInstance = null;
-      let rendering = false;
-
-      function getMermaidConfig(isLight) {
-        const docStyle = window.getComputedStyle(document.documentElement);
-        const accent = docStyle.getPropertyValue('--color-accent').trim() || (isLight ? '#b45309' : '#fbbf24');
-        return {
-          startOnLoad: false,
-          securityLevel: 'loose',
-          theme: isLight ? 'neutral' : 'dark',
-          themeVariables: isLight ? {
-            primaryColor: '#f1f5f9',
-            primaryTextColor: '#0f172a',
-            primaryBorderColor: accent,
-            lineColor: accent,
-            secondaryColor: '#ffffff',
-            tertiaryColor: '#f8fafc',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-          } : {
-            darkMode: true,
-            background: '#0f172a',
-            primaryColor: '#1e293b',
-            primaryTextColor: '#f8fafc',
-            primaryBorderColor: accent,
-            lineColor: accent,
-            secondaryColor: '#18181b',
-            tertiaryColor: '#09090b',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-          }
-        };
-      }
-
-      async function renderMermaidCharts() {
-        const pres = document.querySelectorAll('pre[data-language="mermaid"]');
-        const containers = document.querySelectorAll('.mermaid-chart-container[data-mermaid-code]');
-        if (!pres.length && !containers.length) return;
-        if (rendering) return;
-        rendering = true;
-
-        try {
-          if (!mermaidInstance) {
-            const m = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
-            mermaidInstance = m.default;
-          }
-
-          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          mermaidInstance.initialize(getMermaidConfig(isLight));
-
-          for (let i = 0; i < pres.length; i++) {
-            const pre = pres[i];
-            const rawCode = pre.textContent.trim();
-            const chartId = 'mermaid-chart-' + i + '-' + Math.random().toString(36).substring(2, 8);
-            try {
-              const { svg } = await mermaidInstance.render(chartId, rawCode);
-              const wrapper = document.createElement('div');
-              wrapper.className = 'mermaid-chart-container';
-              wrapper.setAttribute('data-mermaid-code', encodeURIComponent(rawCode));
-              wrapper.innerHTML = svg;
-              pre.parentNode.replaceChild(wrapper, pre);
-            } catch (err) {
-              console.warn('Mermaid render error for chart ' + i, err);
-            }
-          }
-
-          for (let i = 0; i < containers.length; i++) {
-            const c = containers[i];
-            const rawCode = decodeURIComponent(c.getAttribute('data-mermaid-code') || '');
-            if (!rawCode) continue;
-            const chartId = 'mermaid-rechart-' + i + '-' + Math.random().toString(36).substring(2, 8);
-            try {
-              const { svg } = await mermaidInstance.render(chartId, rawCode);
-              c.innerHTML = svg;
-            } catch (err) {
-              console.warn('Mermaid re-render error for chart ' + i, err);
-            }
-          }
-        } catch (e) {
-          console.warn('Failed to load Mermaid:', e);
-        } finally {
-          rendering = false;
+  {includeMermaid && (
+    <>
+      <style is:inline>
+        .mermaid-chart-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          overflow-x: auto;
+          margin: var(--space-6, 1.5rem) 0;
+          padding: var(--space-4, 1rem);
+          background-color: var(--color-bg-surface-elevated, #18181b);
+          border: 1px solid var(--color-border-subtle);
+          border-radius: var(--radius-lg, 12px);
+          box-sizing: border-box;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
         }
-      }
+        .mermaid-chart-container svg {
+          max-width: 100%;
+          height: auto;
+          display: block;
+          margin: 0 auto;
+        }
+      </style>
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderMermaidCharts);
-      } else {
-        renderMermaidCharts();
-      }
+      <script is:inline>
+        (() => {
+          let mermaidInstance = null;
+          let rendering = false;
 
-      const observer = new MutationObserver((mutations) => {
-        for (const m of mutations) {
-          if (m.type === 'attributes' && (m.attributeName === 'data-theme' || m.attributeName === 'data-palette')) {
+          function getMermaidConfig(isLight) {
+            const docStyle = window.getComputedStyle(document.documentElement);
+            const accent = docStyle.getPropertyValue('--color-accent').trim() || (isLight ? '#b45309' : '#fbbf24');
+            return {
+              startOnLoad: false,
+              securityLevel: 'loose',
+              theme: isLight ? 'neutral' : 'dark',
+              themeVariables: isLight ? {
+                primaryColor: '#f1f5f9',
+                primaryTextColor: '#0f172a',
+                primaryBorderColor: accent,
+                lineColor: accent,
+                secondaryColor: '#ffffff',
+                tertiaryColor: '#f8fafc',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+              } : {
+                darkMode: true,
+                background: '#0f172a',
+                primaryColor: '#1e293b',
+                primaryTextColor: '#f8fafc',
+                primaryBorderColor: accent,
+                lineColor: accent,
+                secondaryColor: '#18181b',
+                tertiaryColor: '#09090b',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+              }
+            };
+          }
+
+          async function renderMermaidCharts() {
+            const pres = document.querySelectorAll('pre[data-language="mermaid"]');
+            const containers = document.querySelectorAll('.mermaid-chart-container[data-mermaid-code]');
+            if (!pres.length && !containers.length) return;
+            if (rendering) return;
+            rendering = true;
+
+            try {
+              if (!mermaidInstance) {
+                const m = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+                mermaidInstance = m.default;
+              }
+
+              const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+              mermaidInstance.initialize(getMermaidConfig(isLight));
+
+              for (let i = 0; i < pres.length; i++) {
+                const pre = pres[i];
+                const rawCode = pre.textContent.trim();
+                const chartId = 'mermaid-chart-' + i + '-' + Math.random().toString(36).substring(2, 8);
+                try {
+                  const { svg } = await mermaidInstance.render(chartId, rawCode);
+                  const wrapper = document.createElement('div');
+                  wrapper.className = 'mermaid-chart-container';
+                  wrapper.setAttribute('data-mermaid-code', encodeURIComponent(rawCode));
+                  wrapper.innerHTML = svg;
+                  pre.parentNode.replaceChild(wrapper, pre);
+                } catch (err) {
+                  console.warn('Mermaid render error for chart ' + i, err);
+                }
+              }
+
+              for (let i = 0; i < containers.length; i++) {
+                const c = containers[i];
+                const rawCode = decodeURIComponent(c.getAttribute('data-mermaid-code') || '');
+                if (!rawCode) continue;
+                const chartId = 'mermaid-rechart-' + i + '-' + Math.random().toString(36).substring(2, 8);
+                try {
+                  const { svg } = await mermaidInstance.render(chartId, rawCode);
+                  c.innerHTML = svg;
+                } catch (err) {
+                  console.warn('Mermaid re-render error for chart ' + i, err);
+                }
+              }
+            } catch (e) {
+              console.warn('Failed to load Mermaid:', e);
+            } finally {
+              rendering = false;
+            }
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderMermaidCharts);
+          } else {
             renderMermaidCharts();
-            break;
           }
-        }
-      });
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
-    })();
-  </script>
+
+          const observer = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+              if (m.type === 'attributes' && (m.attributeName === 'data-theme' || m.attributeName === 'data-palette')) {
+                renderMermaidCharts();
+                break;
+              }
+            }
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
+        })();
+      </script>
+    </>
+  )}
 </body>
 </html>

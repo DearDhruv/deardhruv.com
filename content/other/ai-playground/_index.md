@@ -12,7 +12,10 @@ description = "AI Playground: On-Device AI (Local Core rebrand). v1.0.0 released
   </div>
 </div>
 
-<img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block; margin: 1.25rem 0;" />
+<picture style="display: block; margin: 1.25rem 0;">
+  <source srcset="/images/ai-playground-feature.webp" type="image/webp" />
+  <img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" loading="lazy" decoding="async" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block;" />
+</picture>
 
 This section is the central home for distribution status, the **Local Core** visual rebrand, safety practices, acceptable use rules, and legal documentation for **AI Playground: On-Device AI** (`com.deardhruv.aiplayground`, v1.0.0), an on-device generative AI application developed by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
 

@@ -54,7 +54,8 @@ NODE_VERSION = "24"
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
+    X-XSS-Protection = "0"
+    X-DNS-Prefetch-Control = "off"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
@@ -65,7 +66,7 @@ NODE_VERSION = "24"
     X-Permitted-Cross-Domain-Policies = "none"
     Content-Signal = "search=yes, ai-train=yes, ai-inference=yes"
     Vary = "Accept"
-    Link = "</llms.txt>; rel=\"describedby\", </llms-full.txt>; rel=\"help\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/mcp.json>; rel=\"mcp\", </sitemap.xml>; rel=\"sitemap\", </about/>; rel=\"service-doc\", </auth.md>; rel=\"service-doc\", </css/design-system.css?v=2.3.2>; rel=\"preload\"; as=\"style\", </css/typography.css?v=2.3.2>; rel=\"preload\"; as=\"style\", </css/layout.css?v=2.3.2>; rel=\"preload\"; as=\"style\", </css/components.css?v=2.3.2>; rel=\"preload\"; as=\"style\", </css/nav.css?v=2.3.2>; rel=\"preload\"; as=\"style\""
+    Link = "</llms.txt>; rel=\"describedby\", </llms-full.txt>; rel=\"help\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/mcp.json>; rel=\"mcp\", </sitemap.xml>; rel=\"sitemap\", </about/>; rel=\"service-doc\", </auth.md>; rel=\"service-doc\", </css/design-system.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/typography.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/layout.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/components.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/nav.css?v=2.3.3>; rel=\"preload\"; as=\"style\""
 
 [[headers]]
   for = "/.well-known/api-catalog"
@@ -105,12 +106,12 @@ NODE_VERSION = "24"
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 [[headers]]
   for = "/_astro/*"

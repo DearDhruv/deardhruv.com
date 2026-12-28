@@ -4,7 +4,10 @@ description = "Legal documentation, terms of service, and privacy policies for O
 +++
 
 <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
-  <img src="/images/openstore-icon.png" alt="Open Store app icon" width="64" height="64" style="width: 64px; height: 64px; border-radius: 14px; display: block; flex-shrink: 0;" />
+  <picture style="display: block; flex-shrink: 0;">
+    <source srcset="/images/openstore-icon-128.webp" type="image/webp" />
+    <img src="/images/openstore-icon.png" alt="Open Store app icon" width="64" height="64" decoding="async" style="width: 64px; height: 64px; border-radius: 14px; display: block;" />
+  </picture>
   <div>
     <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">Open Store: TV Apps &amp; Launcher</div>
     <div style="color: var(--color-text-secondary); font-size: 0.95rem;"><code>com.deardhruv.openstore</code> &middot; v1.0.8 (Build 15, v1.0.9 in dev) &middot; Android TV &amp; Google TV</div>

@@ -6,7 +6,7 @@ Built with **Astro** (zero-client hydration framework, < 5 KB JavaScript runtime
 
 ## ✨ Architecture Highlights
 
-- **Static Architecture**: Fast static site generation using Astro (`dist/`: 26 canonical routes, 31 HTML files, 27 Markdown mirrors, 99 total artifacts).
+- **Static Architecture**: Fast static site generation using Astro (`dist/`: 26 canonical routes, 31 HTML files, 27 Markdown mirrors, 102 total artifacts).
 - **Zero-Framework Client Footprint**: No client hydration framework bundles. Clean native JS with theme persistence and mobile drawer handling (< 5 KB total).
 - **Design System Tokens**: Fluid typography clamp scales, system-ui zero-layout-shift stacks, and accessible semantic palettes.
 - **AI Crawling & Agent Protocols**: Full `/llms.txt`, `/llms-full.txt`, `/.well-known/mcp.json`, `/.well-known/api-catalog`, twin `index.md` mirrors on every canonical route, and JSON-LD schema knowledge graphs.

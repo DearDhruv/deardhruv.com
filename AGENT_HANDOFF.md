@@ -48,7 +48,7 @@
 ---
 
 ## Known environment notes
-- **CSS Budget Headroom:** Total uncompressed CSS is **44.94 KB** out of the **45.0 KB** budget (65 bytes headroom). Any future styling additions require consolidating existing rules first.
+- **CSS Budget Headroom:** Total minified `dist/css/` is **43.00 KB** raw (**7.82 KB** gzip) out of the **45.0 KB** budget (~2.0 KB headroom). Source files in `static/css/` stay readable and are minified automatically in `astro.config.mjs`.
 - **`static/robots.txt`:** Keeps AI-discovery metadata lines (`llms`, `Content-Signal`, etc.) at the bottom for crawler compatibility while passing `scripts/audit.js`.
 - **External Repo Note:** `OpenStore/app/src/main/assets/legal/privacy_policy.txt` still reflects `2026-05-29` inside the `OpenStore` repository (outside this repo's scope).
 - **Frozen Historical Baselines:** `docs/audits/2026-11-01-baseline/`, `docs/audit/baseline-2026-11-01/`, `docs/performance/baseline/`, and `docs/performance/runs/2026-11-02/` are intentionally preserved as point-in-time records.

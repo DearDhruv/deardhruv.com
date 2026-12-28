@@ -101,6 +101,24 @@ function markdownOutputsIntegration() {
             }
           }
         }
+
+        // 3. Safe build-time CSS minification in dist/css/ (strips comments and newlines while keeping rule syntax compatible with audits)
+        const distCssDir = path.join(outDir, 'css');
+        if (fs.existsSync(distCssDir)) {
+          for (const entry of fs.readdirSync(distCssDir)) {
+            if (!entry.endsWith('.css')) continue;
+            const cssPath = path.join(distCssDir, entry);
+            const raw = fs.readFileSync(cssPath, 'utf-8');
+            const minified = raw
+              .replace(/\/\*[\s\S]*?\*\//g, '')
+              .replace(/\r?\n\s*/g, ' ')
+              .replace(/\s{2,}/g, ' ')
+              .replace(/\{\s+/g, '{ ')
+              .replace(/\s+\}/g, ' }')
+              .trim();
+            fs.writeFileSync(cssPath, minified, 'utf-8');
+          }
+        }
       }
     }
   };

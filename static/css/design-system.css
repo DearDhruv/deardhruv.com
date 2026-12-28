@@ -244,6 +244,19 @@ body {
   max-width: 100%;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+:target,
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -256,4 +269,36 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
+  scroll-margin-top: 5.5rem;
+  scroll-margin-bottom: 1.5rem;
+}
+
+@media print {
+  .skip-link,
+  .site-header-actions,
+  .menu-toggle-btn,
+  .palette-switcher-bar,
+  .site-nav-backdrop,
+  .site-nav-mobile-footer {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .site-header {
+    position: static !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+  .card,
+  pre,
+  blockquote,
+  table {
+    break-inside: avoid;
+  }
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
 }

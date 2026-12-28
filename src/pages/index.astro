@@ -77,6 +77,7 @@ const homeSchemas = [
         width={180}
         height={180}
         loading="eager"
+        fetchpriority="high"
         decoding="async"
         class="hero-avatar"
       />
@@ -236,7 +237,7 @@ const homeSchemas = [
               <span class="badge">v1.0.0 &middot; 18+</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
-              <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
+              <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core icon" width="28" height="28" loading="lazy" decoding="async" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
               <a href="/posts/ai_playground_series/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 AI Playground
               </a>
@@ -285,7 +286,10 @@ const homeSchemas = [
               <span class="badge">Multiplatform Game</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
-              <img src="/images/velocihue-icon.png" alt="VelociHue app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
+              <picture style="display: inline-flex; flex-shrink: 0;">
+                <source srcset="/images/velocihue-icon-128.webp" type="image/webp" />
+                <img src="/images/velocihue-icon.png" alt="VelociHue app icon" width="28" height="28" loading="lazy" decoding="async" style="width: 28px; height: 28px; border-radius: 6px; display: block;" />
+              </picture>
               <a href="/projects/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 VelociHue
               </a>
@@ -325,7 +329,10 @@ const homeSchemas = [
               <span class="badge">Android TV Hub</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
-              <img src="/images/openstore-icon.png" alt="Open Store app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
+              <picture style="display: inline-flex; flex-shrink: 0;">
+                <source srcset="/images/openstore-icon-128.webp" type="image/webp" />
+                <img src="/images/openstore-icon.png" alt="Open Store app icon" width="28" height="28" loading="lazy" decoding="async" style="width: 28px; height: 28px; border-radius: 6px; display: block;" />
+              </picture>
               <a href="/projects/" class="card-stretched-link" style="text-decoration: none; color: inherit;">
                 Open Store
               </a>

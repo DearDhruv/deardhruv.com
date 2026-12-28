@@ -747,9 +747,9 @@ function generateMarkdownReport(durationMs) {
 | **Machine Discovery Endpoints** | 13 endpoints | 7 \`.well-known/*\` + \`llms.txt\`, \`llms-full.txt\`, \`ai.txt\`, \`robots.txt\`, \`ads.txt\`, \`app-ads.txt\` |
 | **Syndication & Feeds** | 4 endpoints | \`/sitemap.xml\`, \`/index.xml\`, \`/index.json\`, \`/feed.json\` (Netlify 200 rewrite) |
 | **Static Downloadable Documents** | 1 file | \`/resume.pdf\` |
-| **Static UI & Media Assets** | 24 files | Icons, manifests, avatars, product artwork, CSS stylesheets, JS utilities |
-| **Total Published Artifacts in \`dist/\`** | 99 files | \`find dist -type f\` |
-| **Total Tracked Inventory Items** | 100 items | 99 \`dist/\` files + \`/feed.json\` Netlify rewrite |
+| **Static UI & Media Assets** | 27 files | Icons, manifests, avatars, product artwork (incl. WebP), CSS stylesheets, JS utilities |
+| **Total Published Artifacts in \`dist/\`** | 102 files | \`find dist -type f\` |
+| **Total Tracked Inventory Items** | 103 items | 102 \`dist/\` files + \`/feed.json\` Netlify rewrite |
 
 ---
 
