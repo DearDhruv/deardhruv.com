@@ -48,7 +48,7 @@ An on-device-first multimodal AI workstation (`com.deardhruv.aiplayground`, v1.0
 - **Pure-KMP Document Parsing Engine:** Offline semantic extraction across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
 - **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device speech-to-text, and 11 localized languages with native RTL support.
 
-👉 **Artifacts & Links:** [Distribution, Safety & Legal](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
+👉 **Artifacts & Links:** [Join Android Testing (Firebase)](https://appdistribution.firebase.dev/i/a2446262425ddbc3) &middot; [Distribution, Safety & Legal](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
 
 ---
 

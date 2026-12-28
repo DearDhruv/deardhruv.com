@@ -144,7 +144,7 @@
 - **Brand Assets**: Icon https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic https://deardhruv.com/images/ai-playground-feature.png
 - **Requirements**: Android 7.1+ (`minSdk 25`, `targetSdk 37`, `arm64-v8a`); recommended RAM 4 GB+ (lightweight text), 6–8 GB+ (1B–3B text & SD-Turbo), 8–12 GB+ (4B–8B text & Bonsai 4B); 3–6 GB free storage (APK ~102 MB); 11 locales (RTL supported); iOS 18.2+ in development.
 - **Status**: **v1.0.0 (`261227002`)** released via **Firebase App Distribution** (`ai-playground-deardhruv`, R8-minified APK, SHA-256 `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da`, **18+** only); **v1.0.1** in active development; not distributed on Google Play; iOS 18.2+ in development
-- **Distribution & Legal Link**: https://deardhruv.com/other/ai-playground/
+- **Distribution & Legal Link**: https://deardhruv.com/other/ai-playground/ | **Android Testing Invite (Firebase App Distribution, 18+)**: https://appdistribution.firebase.dev/i/a2446262425ddbc3
 - **Architecture Role**: Director & Lead Engineer
 - **Tech Stack**: Kotlin Multiplatform (CMP 1.13), Modern C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift / Metal GPU, stable-diffusion.cpp, SQLDelight
 - **Invention 1: Multi-Engine On-Device Runtimes**:
@@ -317,7 +317,7 @@ Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free co
 - **Hidden Brains InfoTech** (Jan 2012 - Dec 2013): Junior Android Developer (Native apps & 2D games).
 
 ### Q: Where can I find Dhruv Patel's applications and status notices?
-- **AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/
+- **AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
 - **VelociHue**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Open Store**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Google Play Developer Page**: https://play.google.com/store/apps/dev?id=5177092407740817842

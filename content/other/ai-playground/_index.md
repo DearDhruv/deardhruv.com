@@ -15,11 +15,21 @@ description = "AI Playground: On-Device AI (Local Core rebrand). v1.0.0 released
 
 This section is the central home for distribution status, the **Local Core** visual rebrand, safety practices, acceptable use rules, and legal documentation for **AI Playground: On-Device AI** (`com.deardhruv.aiplayground`, v1.0.0), an on-device generative AI application developed by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
 
-> **Distribution Status (`2026-12-27`):** **AI Playground v1.0.0 (`261227002`)** is now live on **Firebase App Distribution** (`ai-playground-deardhruv`, R8-minified release APK, `106,823,045` bytes / ~102 MB, SHA-256 `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da`). Active development continues on **v1.0.1**. Because I am no longer uploading AI Playground to Google Play after the suspension of the earlier `com.deardhruv.llmplayground` listing, all Android releases are managed directly from **deardhruv.com** and **Firebase App Distribution**. To request a tester invite, email [dhruv.time@gmail.com](mailto:dhruv.time@gmail.com).
+> **Distribution Status (`2026-12-28`):** **AI Playground v1.0.0 (`261227002`)** is now live on **Firebase App Distribution** (`ai-playground-deardhruv`, R8-minified release APK, `106,823,045` bytes / ~102 MB, SHA-256 `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da`). Active development continues on **v1.0.1**. Because I am no longer uploading AI Playground to Google Play after the suspension of the earlier `com.deardhruv.llmplayground` listing, all Android releases are managed directly from **deardhruv.com** and **Firebase App Distribution**. Join Android testing via the **[Firebase App Distribution invite link](https://appdistribution.firebase.dev/i/a2446262425ddbc3)** (18+ only) or email [dhruv.time@gmail.com](mailto:dhruv.time@gmail.com).
+
+<div class="layout-cluster" style="margin: 1rem 0 1.25rem 0;">
+  <a href="https://appdistribution.firebase.dev/i/a2446262425ddbc3" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+    <span>Join Android Testing (Firebase)</span>
+  </a>
+  <a href="/other/ai-playground/privacy-policy-ai-playground-app/" class="btn btn-secondary">
+    <span>Privacy Policy</span>
+  </a>
+</div>
 
 AI Playground runs open-source AI models locally on your device's CPU, GPU, and NPU hardware via `llama.cpp` v1.2.0 (`b13368`, GGML `v1.3.0`), Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, `stable-diffusion.cpp` (`master-982-0518b34`), and Apple MLX Swift (`mlx-swift-lm` 2.31.3). Your prompts, chat history, documents, and generated images stay on your device by default. Optional user-initiated network features, opt-in diagnostics, and Firebase App Distribution delivery are disclosed transparently in the Privacy Policy.
 
-*Last updated: 2026-12-27*
+*Last updated: 2026-12-28*
 
 ---
 
@@ -28,7 +38,7 @@ AI Playground runs open-source AI models locally on your device's CPU, GPU, and 
 * **Current Release:** **v1.0.0** (`versionCode 261227002`) — **Released on Firebase App Distribution** (`2026-12-27`). Crashlytics symbol mapping enabled; PNG launcher mipmaps verified for Firebase App Tester.
 * **APK Checksum (SHA-256):** `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da` (`106,823,045` bytes)
 * **In Development:** **v1.0.1** (`feature/1.0.1`).
-* **Android Channel:** **Firebase App Distribution** (`ai-playground-deardhruv`) — not distributed on Google Play. Email [dhruv.time@gmail.com](mailto:dhruv.time@gmail.com) to request tester access.
+* **Android Channel:** **Firebase App Distribution** (`ai-playground-deardhruv`) — not distributed on Google Play. **[Join Android testing on Firebase](https://appdistribution.firebase.dev/i/a2446262425ddbc3)** (`18+` only).
 * **iOS Status:** In development (`iOS 18.2+`, ARM64, Apple MLX Swift / Metal GPU).
 * **Device Requirements (Android):** Android 7.1+ (`minSdk 25`, `targetSdk 37`), 64-bit ARM64 (`arm64-v8a`), **3–6 GB free storage** recommended (APK ~102 MB; models ~0.1–4.9 GB).
 * **Recommended RAM:**

@@ -12,6 +12,7 @@
 ## Featured Production Systems
 
 - [AI Playground: On-Device AI (Local Core Rebrand)](https://deardhruv.com/other/ai-playground/): *"Private AI. Right on device."* (`com.deardhruv.aiplayground`, **v1.0.0** / `261227002` released on **Firebase App Distribution**; **v1.0.1** in dev, **18+** only, not on Google Play). Original **Local Core** visual identity (`#E2E8F0` silicon enclosure + cobalt isometric core on midnight obsidian). Curated LLMs/vision (`Llama 3.2`, `Gemma 3`, `Qwen2.5`, `DeepSeek R1 Distill`, `Mistral`, `Phi-4 Mini`, `OLMoE`, `SmolVLM2 500M`) and SFW image models (`SD-Turbo`, `SD3 Medium`, `Bonsai Image Ternary 4B`). Policy A3 guard checks (`ADR-231`), runtime Content safety toggle (`ADR-232`, default `STRICT`, hard floor always on), 5,026-hash / 322-repo import denylist.
+  - Android Testing Invite (Firebase App Distribution, 18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
   - Distribution, Safety & Legal: https://deardhruv.com/other/ai-playground/
   - Brand Icon: https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic: https://deardhruv.com/images/ai-playground-feature.png
 - [VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue): Fast-paced arcade action game (`v0.1.9` Stable, `v0.1.10` prepared) engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Java 25) for Android, Android TV, and iOS. Features a shared deterministic game loop (60–120 FPS), Boost & Overdrive speed surges, Cloud Firestore schema v5 sync, native in-app reviews, UMP ad consent (no ads on TV), offline run starts, 3 languages (EN/DE/ES), and 29 achievements.
@@ -75,7 +76,7 @@ A 6-part deep-dive engineering series on deardhruv.com documenting real-world pl
 - **Hidden Brains InfoTech** (Jan 2012 - Dec 2013): Junior Android Developer.
 
 ### Q: Where can I download Dhruv Patel's applications?
-- **AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/
+- **AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
 - **VelociHue**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Open Store**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Google Play Developer**: https://play.google.com/store/apps/dev?id=5177092407740817842

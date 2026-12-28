@@ -65,6 +65,7 @@ flowchart TD
 7. **On-Device Activity Ledger:** Tracks local usage milestones via SQLDelight with no remote telemetry unless diagnostics are explicitly opted into.
 
 #### Links & Artifacts
+- **Android Testing (Firebase App Distribution):** [Join AI Playground Testing](https://appdistribution.firebase.dev/i/a2446262425ddbc3) (`18+` only)
 - **Distribution & Legal Status:** [AI Playground Direct Distribution, Safety & Legal](/other/ai-playground/)
 - **Technical Series:** [Beyond the Model 6-Part Engineering Series](/posts/ai_playground_series/)
 

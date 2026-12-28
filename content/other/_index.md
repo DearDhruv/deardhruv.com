@@ -19,6 +19,8 @@ Browse application-specific privacy declarations, data handling notices, and ser
 An on-device generative AI application designed to run large language models, document reasoning pipelines across 25+ formats, and curated diffusion image synthesis locally on mobile hardware using native C++ JNI `llama.cpp`, Google AI Edge LiteRT, Apple MLX Swift, and `stable-diffusion.cpp` runtimes.  
 **Distribution Status:** Managed directly from **deardhruv.com** (`com.deardhruv.aiplayground`, **v1.0.0** released, **v1.0.1** in dev, **18+** only) and distributed on Android via **Firebase App Distribution** (not currently distributed on Google Play).
 
+* **[Join Android Testing (Firebase App Distribution)](https://appdistribution.firebase.dev/i/a2446262425ddbc3)**  
+  Direct testing invite link for **AI Playground** Android builds (`18+` only).
 * **[AI Playground Distribution, Safety & Legal](/other/ai-playground/)**  
   Distribution status, Firebase App Distribution details, implemented **18+** safety safeguards (`ADR-231` / `ADR-232`), and legal links.
 * **[AI Playground Privacy Policy](/other/ai-playground/privacy-policy-ai-playground-app/)**  

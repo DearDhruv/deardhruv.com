@@ -3,9 +3,9 @@ import type { APIRoute } from 'astro';
 const SITE_URL = 'https://deardhruv.com';
 
 const routes = [
-  { path: '/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'weekly', priority: '1.0' },
-  { path: '/portfolio/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'weekly', priority: '0.9' },
-  { path: '/projects/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'weekly', priority: '0.9' },
+  { path: '/', lastmod: '2026-12-28T14:21:00+05:30', changefreq: 'weekly', priority: '1.0' },
+  { path: '/portfolio/', lastmod: '2026-12-28T14:21:00+05:30', changefreq: 'weekly', priority: '0.9' },
+  { path: '/projects/', lastmod: '2026-12-28T14:21:00+05:30', changefreq: 'weekly', priority: '0.9' },
   { path: '/posts/', lastmod: '2026-11-01T14:00:00+05:30', changefreq: 'weekly', priority: '0.9' },
   { path: '/posts/ai_playground_series/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'weekly', priority: '0.85' },
   { path: '/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/', lastmod: '2026-10-05T10:00:00+05:30', changefreq: 'monthly', priority: '0.8' },
@@ -16,8 +16,8 @@ const routes = [
   { path: '/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/', lastmod: '2026-10-21T15:30:00+05:30', changefreq: 'monthly', priority: '0.8' },
   { path: '/about/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'monthly', priority: '0.8' },
   { path: '/sitemap/', lastmod: '2026-11-11T18:30:00+05:30', changefreq: 'monthly', priority: '0.5' },
-  { path: '/other/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'yearly', priority: '0.4' },
-  { path: '/other/ai-playground/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'yearly', priority: '0.4' },
+  { path: '/other/', lastmod: '2026-12-28T14:21:00+05:30', changefreq: 'yearly', priority: '0.4' },
+  { path: '/other/ai-playground/', lastmod: '2026-12-28T14:21:00+05:30', changefreq: 'yearly', priority: '0.4' },
   { path: '/other/ai-playground/privacy-policy-ai-playground-app/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'yearly', priority: '0.3' },
   { path: '/other/ai-playground/terms-ai-playground-app/', lastmod: '2026-12-27T17:50:00+05:30', changefreq: 'yearly', priority: '0.3' },
   { path: '/other/open-store-app/', lastmod: '2026-11-11T18:30:00+05:30', changefreq: 'yearly', priority: '0.4' },
