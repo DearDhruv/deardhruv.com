@@ -67,16 +67,11 @@ draft = false
 
 ## 3. Creating a New Post
 
-You can use the automated helper script to scaffold a new article safely without overwriting existing files:
+Use the automated helper script to scaffold a new article safely without overwriting existing files:
 
 ```bash
 # Interactive or parameterized post creation
 node scripts/new-post.js "My New Post Title"
-```
-
-Or manually use the Hugo archetype:
-```bash
-hugo new posts/my-new-article.md
 ```
 
 ---
@@ -91,7 +86,7 @@ val runtime = LlamaCppRuntime(context)
 runtime.initialize()
 ```
 ````
-Hugo Chroma automatically formats the code, and our client-side script attaches an accessible keyboard-navigable copy button.
+Astro's Shiki integration formats the code using semantic CSS variables that adapt instantly to light/dark themes and palettes.
 
 ### 2. Mermaid Architecture Diagrams
 To insert interactive diagrams that automatically adapt to light/dark mode:

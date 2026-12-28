@@ -6,7 +6,7 @@ This document establishes the official authoring, metadata, frontmatter, and pub
 
 ## 1. Architecture Overview
 
-The site uses **Astro v5** with static output (`output: 'static'`, `build: { format: 'directory' }`).
+The site uses **Astro v7** with static output (`output: 'static'`, `build: { format: 'directory' }`).
 Content is authored in Markdown within the `content/` directory and loaded via Astro's Content Layer (`glob({ pattern: '**/*.md', base: './content/...' })`).
 
 - **Article Content:** `content/posts/`
@@ -37,7 +37,10 @@ content/posts/ai_playground_series/
 ├── 03-the-model-was-fine-the-phone-wasnt.md
 ├── 04-i-put-an-image-generator-inside-the-phone.md
 ├── 05-at-some-point-i-stopped-building-a-chat-app.md
-└── 06-pushing-mobile-hardware-to-the-edge.md
+├── 06-pushing-mobile-hardware-to-the-edge.md
+├── 07-the-suspension-and-the-relaunch-as-local-core.md
+├── 08-layered-on-device-content-safety-and-guard-policy-a3.md
+└── 09-testing-benchmarks-and-shipping-outside-the-store.md
 ```
 
 File naming convention: lowercase kebab-case, prefixed with two-digit sequence numbers for series (`01-`, `02-`, etc.).
@@ -118,7 +121,7 @@ Before opening a pull request or committing:
 # 1. Build Astro static distribution
 npm run build:astro
 
-# 2. Verify all 38 routes, assets, links, and edge functions against dist/
+# 2. Verify all 39 legacy routes, assets, links, and edge functions against dist/
 npm run test:dist
 
 # 3. Verify control test suites

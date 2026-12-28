@@ -275,7 +275,7 @@ function auditSeo() {
     const sm = fs.readFileSync(sitemapPath, 'utf-8');
     check('seo', sm.includes('<urlset') && sm.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'sitemap.xml has valid XML schema');
     check('seo', sm.includes('<loc>https://deardhruv.com/</loc>') && sm.includes('<priority>1.0</priority>'), 'sitemap.xml prioritizes homepage with 1.0');
-    check('seo', (sm.match(/<url>/g) || []).length === 23, 'sitemap.xml contains exactly 23 canonical routes');
+    check('seo', (sm.match(/<url>/g) || []).length === 26, 'sitemap.xml contains exactly 26 canonical routes');
     check('seo', !sm.includes('/design-preview/') && !sm.includes('/404.html'), 'sitemap.xml excludes internal preview and error pages');
   }
 
@@ -638,6 +638,9 @@ function auditAi() {
     '/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/',
     '/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/',
     '/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/',
+    '/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/',
+    '/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/',
+    '/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/',
     '/sitemap/',
     '/other/',
     '/other/ai-playground/',
@@ -659,7 +662,7 @@ function auditAi() {
       missingMd++;
     }
   }
-  check('ai', missingMd === 0, `All 23 canonical routes have corresponding index.md mirrors (${missingMd} missing)`);
+  check('ai', missingMd === 0, `All ${canonicalRoutes.length} canonical routes have corresponding index.md mirrors (${missingMd} missing)`);
 }
 
 // ==========================================
@@ -735,19 +738,18 @@ function generateMarkdownReport(durationMs) {
 
 | Metric | Measured Count | Source Reference |
 |---|---|---|
-| **Repository Content Source Files** | 22 Markdown files | \`content/**/*.md\` (4 root + 8 posts + 10 policies) |
-| **Astro Page Source Templates** | 24 pages/endpoints | \`src/pages/**/*.{astro,ts}\` |
-| **Canonical Content Routes** | 23 routes | 22 Markdown-backed + 1 Homepage (\`/\`) |
-| **XML Sitemap Published Routes** | 23 routes | \`dist/sitemap.xml\` (100% parity with canonical routes) |
-| **Generated HTML Documents** | 28 files | 23 canonical + 3 aliases + 1 error (\`404.html\`) + 1 preview (\`design-preview/\`) |
-| **Live Crawl Hyperlink Validations** | 28 HTML files, 903 internal links | Verified in \`tests/verify-links.js\` (0 broken links, 100% resolution) |
-| **Negotiated Markdown Mirrors** | 24 files | 23 content \`index.md\` mirrors + 1 static \`/auth.md\` |
-| **Machine Discovery Endpoints** | 13 endpoints | \`llms.txt\`, \`llms-full.txt\`, \`ai.txt\`, \`robots.txt\`, \`.well-known/*\` |
-| **Syndication & Feeds** | 4 endpoints | \`/sitemap.xml\`, \`/index.xml\`, \`/index.json\`, \`/feed.json\` |
+| **Repository Content Source Files** | 25 Markdown files | \`content/**/*.md\` (4 root + 11 posts + 10 policies) |
+| **Astro Page Source Templates** | 26 pages/endpoints | \`src/pages/**/*.{astro,ts}\` |
+| **Canonical Content Routes** | 26 routes | 25 Markdown-backed + 1 Homepage (\`/\`) |
+| **XML Sitemap Published Routes** | 26 routes | \`dist/sitemap.xml\` (100% parity with canonical routes) |
+| **Generated HTML Documents** | 31 files | 26 canonical + 3 aliases + 1 error (\`404.html\`) + 1 preview (\`design-preview/\`) |
+| **Negotiated Markdown Mirrors** | 27 files | 26 content \`index.md\` mirrors + 1 static \`/auth.md\` |
+| **Machine Discovery Endpoints** | 13 endpoints | 7 \`.well-known/*\` + \`llms.txt\`, \`llms-full.txt\`, \`ai.txt\`, \`robots.txt\`, \`ads.txt\`, \`app-ads.txt\` |
+| **Syndication & Feeds** | 4 endpoints | \`/sitemap.xml\`, \`/index.xml\`, \`/index.json\`, \`/feed.json\` (Netlify 200 rewrite) |
 | **Static Downloadable Documents** | 1 file | \`/resume.pdf\` |
-| **Static UI Assets** | 17 files | Favicons, manifests, avatars, CSS bundles, JS utilities |
-| **Total Published Artifacts in \`dist/\`** | 86 files | \`find dist -type f\` |
-| **Total Tracked Inventory Items** | 87 items | Verified in \`website-inventory.csv\` (includes Netlify redirect) |
+| **Static UI & Media Assets** | 24 files | Icons, manifests, avatars, product artwork, CSS stylesheets, JS utilities |
+| **Total Published Artifacts in \`dist/\`** | 99 files | \`find dist -type f\` |
+| **Total Tracked Inventory Items** | 100 items | 99 \`dist/\` files + \`/feed.json\` Netlify rewrite |
 
 ---
 

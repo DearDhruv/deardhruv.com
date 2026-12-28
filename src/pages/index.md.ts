@@ -54,9 +54,9 @@ export const GET: APIRoute = async () => {
 ## Featured Production Systems
 
 ### 1. AI Playground: On-Device AI (Local Core Rebrand)
-- **Tagline**: "Private AI. Right on device." — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
+- **Tagline**: "Private AI. Right on device.": 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
 - **Brand Assets**: Icon https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic https://deardhruv.com/images/ai-playground-feature.png
-- **Status & Legal Notice**: **v1.0.0 (\`261227002\`)** released via **Firebase App Distribution** (\`ai-playground-deardhruv\`, R8-minified APK, **18+** only; \`v1.0.1\` in dev; not on Google Play) — Testing invite: https://appdistribution.firebase.dev/i/a2446262425ddbc3 | Hub: https://deardhruv.com/other/ai-playground/
+- **Status & Legal Notice**: **v1.0.0 (\`261227002\`)** released via **Firebase App Distribution** (\`ai-playground-deardhruv\`, R8-minified APK, **18+** only; \`v1.0.1\` in dev; not on Google Play). Testing invite: https://appdistribution.firebase.dev/i/a2446262425ddbc3 | Hub: https://deardhruv.com/other/ai-playground/
 - **Requirements**: Android 7.1+ (\`arm64-v8a\`), recommended RAM 4 GB+ (lightweight text), 6–8 GB+ (1B–3B text & SD-Turbo), 8–12 GB+ (4B–8B text & Bonsai 4B), 3–6 GB free storage (APK ~102 MB), 11 languages (RTL supported); iOS 18.2+ in development.
 - **Stack**: Kotlin Multiplatform (CMP 1.13), C++20 / NDK (JNI), llama.cpp v1.2.0, Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX, Vulkan / Metal, SQLDelight
 - **Key Inventions & Innovations**:
@@ -80,7 +80,7 @@ export const GET: APIRoute = async () => {
 ### 3. Open Store - TV Apps & Launcher (Android TV / Google TV)
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Icon**: https://deardhruv.com/images/openstore-icon.png
-- **Status**: v1.0.7 Production (Build 14; v1.0.8 / Build 15 in dev)
+- **Status**: v1.0.8 (Build 15, tagged on \`main\` / \`tv:internal\`, moving to production; v1.0.9 in dev)
 - **Stack**: Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37, Min SDK 24
 - **Key Innovations**:
   - Direct 1-click Google Play Store gateway bypassing multi-step television OS menus.
@@ -89,7 +89,7 @@ export const GET: APIRoute = async () => {
   - Real-time television storage health gauge with color-coded disk capacity indicators.
   - Low-RAM adaptive profile engine (57 MB PSS / 167 MB RSS standard; 52 MB PSS / 158 MB RSS low-RAM on 4K TV) and native Compose legal reader (no in-app WebView).
   - 10 OLED dark themes, top 10 languages with native RTL support, and 100% fluid D-pad focus traversal.
-  - Contains no advertisements; uses Firebase Analytics (including \`AD_ID\`) and Crashlytics with an in-app Share Usage Data opt-out switch (v1.0.8).
+  - Contains no advertisements; uses Firebase Analytics (including \`AD_ID\`) and Crashlytics with an in-app Share Usage Data opt-out switch.
 
 ### 4. Enterprise Engineering (IMPACT Commerce, PLANOLY)
 - **Digital Commerce & In-Store Touch Systems**: Custom Android OS research for in-store touch displays, modular Jetpack Compose architecture, offline catalog caching.
@@ -139,22 +139,25 @@ AI Playground (\`com.deardhruv.aiplayground\`, v1.0.0 released on Firebase App D
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
 
 ### Q: What is Open Store?
-Open Store: TV Apps & Launcher (com.deardhruv.openstore) is a fast, ad-free companion, smart launcher, and application hub built with Kotlin 2.5 and Jetpack Compose for TV for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev). It provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a reorderable pinned favorites shelf, storage health monitoring, 10 OLED dark themes, a native Compose legal reader (no WebView), and Firebase Analytics/Crashlytics with an in-app Share Usage Data opt-out switch (v1.0.8).
+Open Store: TV Apps & Launcher (com.deardhruv.openstore) is a fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (v1.0.8 Build 15, v1.0.9 in dev). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant Google Play Store launch gateway, an installed TV apps drawer with D-pad search, a reorderable pinned favorites shelf, storage health monitoring, 10 OLED dark themes, a native Compose legal reader (no WebView), and Firebase Analytics/Crashlytics with an in-app Share Usage Data opt-out switch.
 
 ### Q: Where can I find Dhruv Patel's applications and status notices?
-- AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal): https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
+- AI Playground (v1.0.0 Live on Firebase App Distribution, Direct Distribution & Legal): https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
 - VelociHue: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - Open Store: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - Developer Profile: https://play.google.com/store/apps/dev?id=5177092407740817842
 
-## "Beyond the Model" 6-Part Architectural Series
+## "Beyond the Model" 9-Part Engineering Series
 
-1. [Part 1 - I Wanted the Model to Stay on the Phone](https://deardhruv.com/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/): Why running language models locally matters for privacy, exploring llama.cpp and ARM NEON acceleration.
-2. [Part 2 - The Day a Chat Box Became a Document Engine](https://deardhruv.com/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/): Ingesting 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks.
-3. [Part 3 - The Model Was Fine. The Phone Wasn't.](https://deardhruv.com/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/): Taming Android Low Memory Killer (LMK) evictions and vendor GPU driver crashes on Vulkan.
-4. [Part 4 - I Put an Image Generator Inside the Phone](https://deardhruv.com/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/): Integrating on-device diffusion models with Google LiteRT and Bonsai Image Ternary 4B.
-5. [Part 5 - At Some Point I Stopped Building a Chat App](https://deardhruv.com/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/): Refactoring into a multi-module MVI platform with clean offline boundaries.
-6. [Part 6 - Pushing Mobile Hardware to the Edge](https://deardhruv.com/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/): Dual-model speculative drafting for 2x decoding speed, native fork() sandbox, and streaming SQLite fault tolerance.
+1. [Part 1 - Architecture, Local-First Philosophy & Multi-Engine Stack](https://deardhruv.com/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/): 10 active Gradle modules, \`llama.cpp v1.2.0\`, LiteRT \`2.5.0\` / LiteRT-LM \`0.21.0\`, Apple MLX Swift \`2.31.3\`, and 50 curated models.
+2. [Part 2 - Pure-KMP Document Ingestion, Local OCR & Hybrid Vision](https://deardhruv.com/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/): Pure RFC 1951 Deflate across 25+ formats, ML Kit / Apple Vision OCR fusion, and RAG guard checks (\`GR-31\`).
+3. [Part 3 - Memory Guardrails, Thermal Ceilings & Native Crash Isolation](https://deardhruv.com/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/): \`fork()\` Vulkan sandboxing, banning \`Q4_0\` KV caches (\`Q8_0\` floor), \`ForegroundInferenceService\`, and \`794.6 MB\` guard RAM measurements.
+4. [Part 4 - On-Device Image Studio, Provenance & Retiring Unvetted Models](https://deardhruv.com/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/): LiteRT \`2.5.0\` Bonsai 4B, retiring DreamShaper/Realistic Vision, dual pixel safety, guard unloading on 6 GB phones, and visible AI provenance.
+5. [Part 5 - Multi-Module Clean Architecture, MVI & Platform UX](https://deardhruv.com/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/): MVI stores, \`INV-UI-REUSE-01\`, \`ACTION_PROCESS_TEXT\`, smart clipboard, 11-locale RTL, and \`ADR-216..220\` crash fixes.
+6. [Part 6 - Speculative Turbo, On-Demand GPU Backends & Local Persistence](https://deardhruv.com/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/): Speculative Turbo bounds, Vulkan/OpenCL/CPU fallback with KleidiAI, streaming SQLDelight recovery, and opt-in Firebase defaults.
+7. [Part 7 - Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](https://deardhruv.com/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/): November 2026 Play suspension, reset to \`com.deardhruv.aiplayground\` \`v1.0.0\`, fail-closed signing, Local Core rebrand, and \`distribute_firebase.sh\`.
+8. [Part 8 - Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232](https://deardhruv.com/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/): \`Qwen3Guard-Gen-0.6B\`, Policy A3 (\`MinorScope\` + \`GuardSurface\`), \`F1–F20\` audit fixes, crisis help dialogs, 5,026-hash denylist, and runtime toggle.
+9. [Part 9 - Verification, Device Benchmarks, Log Privacy & Release Engineering](https://deardhruv.com/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/): JDK 25 (\`ADR-230\`), CI gate (\`GR-52\`), 1,511-probe benchmark, OnePlus 7 Pro \`GR-42\` / B12 / \`GR-34\`, and rule-based \`LogPrivacyRegistryTest\`.
 
 ## All Published Articles
 

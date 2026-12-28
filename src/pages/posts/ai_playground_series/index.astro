@@ -4,63 +4,87 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 const parts = [
   {
     part: 1,
-    title: "I Wanted the Model to Stay on the Phone",
+    title: "Architecture, Local-First Philosophy & Multi-Engine Stack",
     slug: "01-i-wanted-the-model-to-stay-on-the-phone",
-    desc: "Why running language models locally matters for privacy, exploring llama.cpp and ARM NEON acceleration, and the realities of moving beyond toy chat boxes.",
-    topics: "Offline runtime architecture &middot; llama.cpp &middot; ARM NEON vectorization",
-    readingTime: "10 min read"
+    desc: "10 active Gradle modules connecting llama.cpp v1.2.0, LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift 2.31.3, and stable-diffusion.cpp, plus 50 curated models and explicit opt-in network boundaries.",
+    topics: "KMP &middot; llama.cpp v1.2.0 &middot; LiteRT 2.5.0 &middot; MLX",
+    readingTime: "8 min read"
   },
   {
     part: 2,
-    title: "The Day a Chat Box Became a Document Engine",
+    title: "Pure-KMP Document Ingestion, Local OCR & Hybrid Vision",
     slug: "02-the-day-a-chat-box-became-a-document-engine",
-    desc: "How a simple 'attach file' button turned into an offline ingestion pipeline for 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks.",
-    topics: "Pure-KMP Deflate &middot; 25+ file formats &middot; Zero-allocation chunking",
-    readingTime: "9 min read"
+    desc: "Pure RFC 1951 Deflate parsing across 25+ formats, offline ML Kit / Apple Vision OCR fusion, RAM-tier decode bounds, and closing the RAG/web safety gap (GR-31).",
+    topics: "Pure-KMP Deflate &middot; Hybrid OCR &middot; RAG Safety",
+    readingTime: "7 min read"
   },
   {
     part: 3,
-    title: "The Model Was Fine. The Phone Wasn't.",
+    title: "Memory Guardrails, Thermal Ceilings & Native Crash Isolation",
     slug: "03-the-model-was-fine-the-phone-wasnt",
-    desc: "Handling the hardest bugs: Android Low Memory Killer (LMK) evictions, vendor GPU driver crashes on Vulkan, thermal throttling, and native lifecycle management.",
-    topics: "Android LMK &middot; Vulkan driver crash isolation &middot; Watchdog loop",
-    readingTime: "10 min read"
+    desc: "POSIX fork() Vulkan crash sandboxing, GGUF magic-byte validation, banning Q4_0 KV caches in favor of a Q8_0 floor, ForegroundInferenceService, and real 794.6 MB guard RAM measurements.",
+    topics: "fork() Sandbox &middot; Q8_0 KV Floor &middot; LMK Defense",
+    readingTime: "8 min read"
   },
   {
     part: 4,
-    title: "I Put an Image Generator Inside the Phone",
+    title: "On-Device Image Studio, Provenance & Retiring Unvetted Models",
     slug: "04-i-put-an-image-generator-inside-the-phone",
-    desc: "Integrating on-device diffusion models with Google LiteRT and Bonsai Image Ternary 4B, managing dynamic feature delivery, and preventing mobile GPU overheating.",
-    topics: "Google LiteRT &middot; Bonsai Ternary 4B &middot; Dynamic Feature Delivery",
-    readingTime: "11 min read"
+    desc: "LiteRT 2.5.0 Bonsai 4B multi-graph and stable-diffusion.cpp, retiring DreamShaper and Realistic Vision, fail-closed dual pixel checks, guard unloading on 6 GB phones, and visible AI provenance.",
+    topics: "Bonsai 4B &middot; Dual Pixel Safety &middot; PNG/IPTC Provenance",
+    readingTime: "8 min read"
   },
   {
     part: 5,
-    title: "At Some Point I Stopped Building a Chat App",
+    title: "Multi-Module Clean Architecture, MVI & Platform UX",
     slug: "05-at-some-point-i-stopped-building-a-chat-app",
-    desc: "Refactoring a monolithic mobile app into a multi-module MVI platform with clean offline boundaries, strict state stores, and zero cloud leaks.",
-    topics: "Clean Architecture &middot; Multiplatform MVI &middot; Offline Activity Ledger",
-    readingTime: "12 min read"
+    desc: "MVI state stores, INV-UI-REUSE-01 primitives, ACTION_PROCESS_TEXT, smart clipboard, 11-locale RTL parity, Markdown/syntax streaming crash fixes (ADR-216–218), and OEM ROM intent safety.",
+    topics: "MVI &middot; ProcessText &middot; 11 Locales &middot; Crash Fixes",
+    readingTime: "8 min read"
   },
   {
     part: 6,
-    title: "Pushing Mobile Hardware to the Edge",
+    title: "Speculative Turbo, On-Demand GPU Backends & Local Persistence",
     slug: "06-pushing-mobile-hardware-to-the-edge",
-    desc: "Engineering dual-model speculative drafting for 2x decoding speed, isolating GPU driver segmentation faults in a native fork() sandbox, and streaming fault tolerance.",
-    topics: "Speculative Turbo &middot; fork() sandbox &middot; KV Cache Pre-warming",
-    readingTime: "11 min read"
+    desc: "Dual-model Speculative Turbo bounds (INV-TURBO-01), Vulkan → OpenCL → CPU fallback with ARM KleidiAI, streaming SQLDelight recovery, and the accurate opt-in Firebase privacy model.",
+    topics: "Speculative Turbo &middot; KleidiAI &middot; Opt-In Telemetry",
+    readingTime: "8 min read"
+  },
+  {
+    part: 7,
+    title: "Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution",
+    slug: "07-the-suspension-and-the-relaunch-as-local-core",
+    desc: "Root cause of the November 2026 Play suspension, resetting to com.deardhruv.aiplayground v1.0.0, fail-closed signing, Local Core rebrand, 18+ age gate, and Firebase App Distribution publishing.",
+    topics: "Post-Mortem &middot; Local Core &middot; Firebase Dist.",
+    readingTime: "7 min read"
+  },
+  {
+    part: 8,
+    title: "Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232",
+    slug: "08-layered-on-device-content-safety-and-guard-policy-a3",
+    desc: "Pinned Qwen3Guard-Gen-0.6B, Policy A3 (MinorScope + GuardSurface), 2026-12-22 audit incidents (F1–F20), crisis help dialogs, 5,026-hash / 322-repo denylist, and the runtime Content safety toggle.",
+    topics: "Policy A3 &middot; Qwen3Guard &middot; Crisis Help &middot; ADR-232",
+    readingTime: "9 min read"
+  },
+  {
+    part: 9,
+    title: "Verification, Device Benchmarks, Log Privacy & Release Engineering",
+    slug: "09-testing-benchmarks-and-shipping-outside-the-store",
+    desc: "Unified JDK 25 (ADR-230), CI gate (GR-52), 1,511-probe benchmark (GR-40), OnePlus 7 Pro GR-42 / B12 / GR-34 device runs, rule-based LogPrivacyRegistryTest, and 29/32 guardrail progress.",
+    topics: "JDK 25 &middot; Device Tests &middot; Log Privacy &middot; CI",
+    readingTime: "7 min read"
   }
 ];
 ---
 
 <PageLayout
   title="Beyond the Model: AI Playground Engineering Series"
-  lead="Building a Private AI Playground for Android & iOS - A 6-part architectural deep dive into on-device AI runtimes, memory guardrails, and hardware acceleration."
+  lead="A 9-part featurewise engineering series covering AI Playground v1.0.0 (v1.0.1 in dev): multi-engine runtimes, memory guardrails, safety incidents, Policy A3, and direct release engineering."
   containerClass="layout-container-wide"
 >
   <div class="prose" style="margin-bottom: var(--space-8);">
     <p>
-      A 6-part engineering series exploring what it really takes to build <a href="/other/ai-playground/">AI Playground</a> &mdash; an on-device multimodal AI platform for Android and iOS (<code>v1.0.0</code> released via Firebase App Distribution; <code>v1.0.1</code> in development).
+      A 9-part technical series documenting the real architecture, production incidents, and trade-offs behind <a href="/other/ai-playground/">AI Playground</a> (<code>com.deardhruv.aiplayground</code>, <strong>v1.0.0</strong> released via <a href="https://appdistribution.firebase.dev/i/a2446262425ddbc3" target="_blank" rel="noopener noreferrer">Firebase App Distribution</a>; <strong>v1.0.1</strong> in development, <strong>18+</strong> only).
     </p>
   </div>
 
@@ -69,7 +93,7 @@ const parts = [
       <article class="card card-interactive" style="padding: var(--space-6);">
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2); flex-wrap: wrap; gap: var(--space-2);">
           <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">
-            Part {p.part} of 6
+            Part {p.part} of 9
           </span>
           <span style="font-family: var(--font-mono); font-size: var(--font-small); color: var(--color-text-secondary);">
             {p.readingTime}

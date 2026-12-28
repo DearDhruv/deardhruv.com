@@ -1,10 +1,10 @@
 # Continuous Site Audit & Health Report
 
-**Audit Timestamp:** 2026-12-28T09:06:23.675Z (12/28/2026, 2:36:23 PM GMT+5:30)  
+**Audit Timestamp:** 2026-12-28T11:27:51.724Z (12/28/2026, 4:57:51 PM GMT+5:30)  
 **Environment:** Static Output (`dist/`)  
 **Target:** [deardhruv.com](https://deardhruv.com)  
 **Auditor Engine:** Built-in Continuous Audit Engine (`scripts/audit.js`)  
-**Execution Duration:** 26.4ms  
+**Execution Duration:** 42.8ms  
 **Overall Status:** **HEALTHY (100% PASS)** (178/178 checks passed - 100.0%)
 
 ---
@@ -73,8 +73,8 @@
 - ✅ Apple Touch Icon exists and valid
 - ✅ Favicon 32x32 PNG exists and valid
 - ✅ Author avatar (pro_pic_small.jpg) exists and exceeds 5KB
-- ✅ HTML document count meets threshold (28 files found)
-- ✅ Internal link integrity (0 broken links out of 890 crawled)
+- ✅ HTML document count meets threshold (31 files found)
+- ✅ Internal link integrity (0 broken links out of 1009 crawled)
 - ✅ Custom 404 error page exists and valid
 
 ### 2. SEO, Structured Data & Feeds
@@ -91,7 +91,7 @@
 - ✅ sitemap.xml exists in dist/
 - ✅ sitemap.xml has valid XML schema
 - ✅ sitemap.xml prioritizes homepage with 1.0
-- ✅ sitemap.xml contains exactly 23 canonical routes
+- ✅ sitemap.xml contains exactly 26 canonical routes
 - ✅ sitemap.xml excludes internal preview and error pages
 - ✅ RSS 2.0 feed (index.xml) exists and valid
 - ✅ JSON Feed 1.1 (index.json) exists, valid syntax, and contains items
@@ -188,7 +188,7 @@
 - ✅ Total uncompressed CSS is within budget (44.94 KB < 45.0 KB)
 - ✅ Total uncompressed Client JS is within budget (4.67 KB < 5.0 KB)
 - ✅ Zero runtime client hydration bundles generated (0 found)
-- ✅ Maximum HTML page size within budget (99.10 KB for posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/index.html < 100 KB)
+- ✅ Maximum HTML page size within budget (69.46 KB for index.html < 100 KB)
 - ✅ Static assets configured with 1-year immutable caching in netlify.toml
 - ✅ Icons configured with 30-day caching in netlify.toml
 
@@ -231,7 +231,7 @@
 - ✅ HTML declares content-signal meta tag
 - ✅ HTML links /llms.txt via rel="describedby"
 - ✅ HTML links MCP descriptor via rel="mcp"
-- ✅ All 23 canonical routes have corresponding index.md mirrors (0 missing)
+- ✅ All 26 canonical routes have corresponding index.md mirrors (0 missing)
 
 ---
 
@@ -239,19 +239,18 @@
 
 | Metric | Measured Count | Source Reference |
 |---|---|---|
-| **Repository Content Source Files** | 22 Markdown files | `content/**/*.md` (4 root + 8 posts + 10 policies) |
-| **Astro Page Source Templates** | 24 pages/endpoints | `src/pages/**/*.{astro,ts}` |
-| **Canonical Content Routes** | 23 routes | 22 Markdown-backed + 1 Homepage (`/`) |
-| **XML Sitemap Published Routes** | 23 routes | `dist/sitemap.xml` (100% parity with canonical routes) |
-| **Generated HTML Documents** | 28 files | 23 canonical + 3 aliases + 1 error (`404.html`) + 1 preview (`design-preview/`) |
-| **Live Crawl Hyperlink Validations** | 28 HTML files, 903 internal links | Verified in `tests/verify-links.js` (0 broken links, 100% resolution) |
-| **Negotiated Markdown Mirrors** | 24 files | 23 content `index.md` mirrors + 1 static `/auth.md` |
-| **Machine Discovery Endpoints** | 13 endpoints | `llms.txt`, `llms-full.txt`, `ai.txt`, `robots.txt`, `.well-known/*` |
-| **Syndication & Feeds** | 4 endpoints | `/sitemap.xml`, `/index.xml`, `/index.json`, `/feed.json` |
+| **Repository Content Source Files** | 25 Markdown files | `content/**/*.md` (4 root + 11 posts + 10 policies) |
+| **Astro Page Source Templates** | 26 pages/endpoints | `src/pages/**/*.{astro,ts}` |
+| **Canonical Content Routes** | 26 routes | 25 Markdown-backed + 1 Homepage (`/`) |
+| **XML Sitemap Published Routes** | 26 routes | `dist/sitemap.xml` (100% parity with canonical routes) |
+| **Generated HTML Documents** | 31 files | 26 canonical + 3 aliases + 1 error (`404.html`) + 1 preview (`design-preview/`) |
+| **Negotiated Markdown Mirrors** | 27 files | 26 content `index.md` mirrors + 1 static `/auth.md` |
+| **Machine Discovery Endpoints** | 13 endpoints | 7 `.well-known/*` + `llms.txt`, `llms-full.txt`, `ai.txt`, `robots.txt`, `ads.txt`, `app-ads.txt` |
+| **Syndication & Feeds** | 4 endpoints | `/sitemap.xml`, `/index.xml`, `/index.json`, `/feed.json` (Netlify 200 rewrite) |
 | **Static Downloadable Documents** | 1 file | `/resume.pdf` |
-| **Static UI Assets** | 17 files | Favicons, manifests, avatars, CSS bundles, JS utilities |
-| **Total Published Artifacts in `dist/`** | 86 files | `find dist -type f` |
-| **Total Tracked Inventory Items** | 87 items | Verified in `website-inventory.csv` (includes Netlify redirect) |
+| **Static UI & Media Assets** | 24 files | Icons, manifests, avatars, product artwork, CSS stylesheets, JS utilities |
+| **Total Published Artifacts in `dist/`** | 99 files | `find dist -type f` |
+| **Total Tracked Inventory Items** | 100 items | 99 `dist/` files + `/feed.json` Netlify rewrite |
 
 ---
 

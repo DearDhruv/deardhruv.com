@@ -1,28 +1,37 @@
 +++
 title = "Beyond the Model: AI Playground Engineering Series"
-description = "A 6-part architectural deep dive into on-device AI runtimes, memory guardrails, and hardware acceleration on consumer mobile phones."
-date = "2026-10-21"
+description = "A 9-part featurewise engineering series covering AI Playground v1.0.0: multi-engine runtimes, document ingestion, memory guardrails, Image Studio, MVI architecture, speculative decoding, the Play suspension post-mortem, Policy A3 content safety, and release verification."
+date = "2026-12-28"
 layout = "series"
 +++
 
-A six-part architectural series detailing the engineering challenges of building **[AI Playground](/other/ai-playground/)** - an on-device multimodal AI workstation running local LLMs and curated diffusion models on consumer Android and iOS devices (`v1.0.0` released via **Firebase App Distribution**, `v1.0.1` in development).
+A nine-part featurewise architectural series documenting the engineering, incidents, and trade-offs behind **[AI Playground](/other/ai-playground/)** (`com.deardhruv.aiplayground`, **v1.0.0** released on **Firebase App Distribution**, **v1.0.1** in development, **18+** only).
 
 ### Articles in this Series
 
-1. **[Part 1: I Wanted the Model to Stay on the Phone](./01-i-wanted-the-model-to-stay-on-the-phone.md)**  
-   *Why running models locally matters for privacy, exploring llama.cpp and ARM NEON acceleration, and the realities of moving beyond toy chat boxes.*
+1. **[Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack](./01-i-wanted-the-model-to-stay-on-the-phone.md)**  
+   *10 active Gradle modules, `llama.cpp v1.2.0`, LiteRT `2.5.0` / LiteRT-LM `0.21.0`, Apple MLX Swift `2.31.3`, 50 curated models, and explicit opt-in network boundaries.*
 
-2. **[Part 2: The Day a Chat Box Became a Document Engine](./02-the-day-a-chat-box-became-a-document-engine.md)**  
-   *How a simple "attach file" button turned into an offline ingestion pipeline for 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks.*
+2. **[Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision](./02-the-day-a-chat-box-became-a-document-engine.md)**  
+   *Pure RFC 1951 Deflate parsing across 25+ formats, ML Kit / Apple Vision OCR fusion, RAM-tier bitmap bounds, and guard-checking RAG chunks (`GR-31`).*
 
-3. **[Part 3: The Model Was Fine. The Phone Wasn't.](./03-the-model-was-fine-the-phone-wasnt.md)**  
-   *Handling the hardest bugs: Android Low Memory Killer (LMK) evictions, vendor GPU driver crashes on Vulkan, thermal throttling, and native lifecycle management.*
+3. **[Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation](./03-the-model-was-fine-the-phone-wasnt.md)**  
+   *`fork()` Vulkan sandboxing (`INV-VULKAN-01`), GGUF `0x46554747` validation, banning `Q4_0` KV caches (`Q8_0` floor), `ForegroundInferenceService`, and OnePlus 7 Pro guard RAM measurements (`794.6 MB`).*
 
-4. **[Part 4: I Put an Image Generator Inside the Phone](./04-i-put-an-image-generator-inside-the-phone.md)**  
-   *Integrating on-device diffusion models with Google LiteRT and Bonsai Image Ternary 4B, managing dynamic feature delivery, and preventing mobile GPU overheating.*
+4. **[Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models](./04-i-put-an-image-generator-inside-the-phone.md)**  
+   *LiteRT `2.5.0` Bonsai 4B multi-graph, `stable-diffusion.cpp`, retiring DreamShaper and Realistic Vision, fail-closed dual pixel safety, guard unloading on 6 GB phones, and visible `"AI Generated"` PNG/IPTC provenance.*
 
-5. **[Part 5: At Some Point I Stopped Building a Chat App](./05-at-some-point-i-stopped-building-a-chat-app.md)**  
-   *Refactoring a monolithic mobile app into a multi-module MVI platform with clean offline boundaries, strict state stores, and zero cloud leaks.*
+5. **[Part 5: Multi-Module Clean Architecture, MVI & Platform UX](./05-at-some-point-i-stopped-building-a-chat-app.md)**  
+   *MVI state stores, `INV-UI-REUSE-01` primitives, `ACTION_PROCESS_TEXT`, smart clipboard, 11-locale RTL parity, Markdown/syntax streaming crash fixes (`ADR-216..218`), and OEM ROM intent isolation (`ADR-220`).*
 
-6. **[Part 6: Pushing Mobile Hardware to the Edge](./06-pushing-mobile-hardware-to-the-edge.md)**  
-   *Engineering dual-model speculative drafting for 2x decoding speed, isolating GPU driver segmentation faults in a native fork() sandbox, and streaming fault tolerance.*
+6. **[Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence](./06-pushing-mobile-hardware-to-the-edge.md)**  
+   *Dual-model Speculative Turbo bounds (`INV-TURBO-01`), Vulkan → OpenCL → CPU fallback with ARM KleidiAI, streaming SQLDelight recovery, and the accurate opt-in Firebase privacy model.*
+
+7. **[Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](./07-the-suspension-and-the-relaunch-as-local-core.md)**  
+   *The November 2026 suspension of `com.deardhruv.llmplayground`, resetting to `com.deardhruv.aiplayground` `v1.0.0`, fail-closed signing, Local Core rebrand, 18+ age gate, and `distribute_firebase.sh`.*
+
+8. **[Part 8: Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232](./08-layered-on-device-content-safety-and-guard-policy-a3.md)**  
+   *Pinned `Qwen3Guard-Gen-0.6B`, Policy A3 (`MinorScope` + `GuardSurface`), 2026-12-22 audit incidents (`F1–F20`), crisis help dialogs, 5,026-hash / 322-repo denylist, 21-file split, and runtime Content safety toggle.*
+
+9. **[Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering](./09-testing-benchmarks-and-shipping-outside-the-store.md)**  
+   *Unified JDK 25 (`ADR-230`), CI quality gate (`GR-52`), 1,511-probe benchmark (`GR-40`), OnePlus 7 Pro `GR-42` / B12 / `GR-34` results, rule-based `LogPrivacyRegistryTest`, and `29/32` guardrail status.*

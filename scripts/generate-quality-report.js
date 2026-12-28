@@ -259,7 +259,7 @@ const auditStatusContent = `# Quality Audit Status
 ## Current repository state
 - Framework/version: Astro 7.4.4 (\`astro\`), TypeScript 7.0.2 (\`typescript\`)
 - Node/package manager: Node 24, npm
-- Build command/output: \`npm run build:astro\` -> \`dist/\` (27 pages + 6 data/markdown mirrors)
+- Build command/output: \`npm run build:astro\` -> \`dist/\` (31 HTML documents, 27 Markdown mirrors, 99 total artifacts)
 - Deployment provider/environment: Netlify Global Edge CDN
 - Current branch/commit: \`${branchName}\` (\`${commitHash.slice(0, 7)}\`)
 - Last Audit Timestamp: ${timestamp}
@@ -276,7 +276,7 @@ const auditStatusContent = `# Quality Audit Status
 - [x] **Phase 8: Low-end device and resource-use validation** - Pure static HTML pre-rendered on disk; 0 KB client runtime bundles; DOM elements < 600 per page
 - [x] **Phase 9: Network, caching and resilience** - 1-year immutable caching on assets; RFC 9110 content negotiation via Netlify Edge Functions
 - [x] **Phase 10: Security and privacy checks** - CSP, HSTS preload, X-Frame-Options DENY, zero credentials/private leaks, \`rel="noopener noreferrer"\` on external links (\`npm run quality:security\`)
-- [x] **Phase 11: SEO, feeds and discovery regression** - Sitemap 23 canonical routes, robots.txt AI agents, Schema.org Person/WebSite/TechArticle, llms.txt, MCP descriptors
+- [x] **Phase 11: SEO, feeds and discovery regression** - Sitemap 26 canonical routes, robots.txt AI agents, Schema.org Person/WebSite/TechArticle, llms.txt, MCP descriptors
 - [x] **Phase 12: Reporting, dashboards and scheduled audits** - Generated \`reports/quality/latest/summary.json\`, \`quality-audit-report.md\`, and \`QUALITY_AUDIT_STATUS.md\` (\`npm run quality:report\`)
 - [x] **Phase 13: Release gates and rollback readiness** - Comprehensive release candidate gate (\`npm run quality:release\`); rollback documentation in \`docs/release/quality-release-and-rollback-checklist.md\`
 
@@ -298,7 +298,7 @@ const auditStatusContent = `# Quality Audit Status
 - Owner/review date: Core Engineering / Release 2.1.0
 
 ## Next exact task
-- Maintain continuous audit monitoring on feature/portfolio branch.
+- Maintain continuous audit monitoring on \`master\` branch.
 `;
 
 fs.writeFileSync(STATUS_ROOT, auditStatusContent, 'utf-8');

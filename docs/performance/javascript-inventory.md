@@ -2,7 +2,7 @@
 
 **Date:** November 2, 2026  
 **Document:** `docs/performance/javascript-inventory.md`  
-**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` — Phase 3, Task 3.1  
+**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` (Phase 3, Task 3.1)  
 
 ---
 
@@ -21,7 +21,7 @@ DearDhruv.com enforces a strict **Zero-Framework Client Hydration** policy:
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | `js/theme-init.js` | 0.98 KB (1,003 B) | ~0.4 KB | `<head>` inline | Reads `localStorage` / `prefers-color-scheme` and sets `data-theme` and `data-palette` before first paint, completely eliminating theme flashing (FOUC). | None (Vanilla) |
 | `js/theme-toggle.js` | 3.53 KB (3,615 B) | ~1.1 KB | Deferred in `<body>` | Binds click and keyboard events for theme switching (light/dark), mobile navigation drawer toggle, and palette selection bar. | None (Vanilla) |
-| **Total Client JS** | **4.51 KB** | **~1.5 KB** | — | **Budget: < 5.0 KB uncompressed** | **None** |
+| **Total Client JS** | **4.51 KB** | **~1.5 KB** | n/a | **Budget: < 5.0 KB uncompressed** | **None** |
 
 ---
 

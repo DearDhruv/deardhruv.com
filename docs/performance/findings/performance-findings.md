@@ -2,7 +2,7 @@
 
 **Document:** `docs/performance/findings/performance-findings.md`  
 **Date:** November 2, 2026  
-**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` — Phase 1, Task 1.1  
+**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` (Phase 1, Task 1.1)  
 
 ---
 

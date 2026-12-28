@@ -1,733 +1,84 @@
 +++
-title = "Part 2 - The Day a Chat Box Became a Document Engine"
-date = "2026-10-05T11:00:00+05:30"
-description = "How a simple 'attach file' button turned into an offline ingestion pipeline for 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks."
-tags = ["Android", "iOS", "Kotlin Multiplatform", "RAG", "On-Device AI", "Document Ingestion"]
-series = ["Beyond the Model"]
-[author]
-  name = "Dhruv Patel"
+title = "Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision"
+date = "2026-10-05"
+description = "How :features:attachment parses 25+ document formats in pure Kotlin Multiplatform using RFC 1951 Deflate, fuses offline OCR with vision models, and guard-checks extracted chunks before they reach an LLM."
+tags = ["Kotlin Multiplatform", "Document Parsing", "RAG", "OCR", "Vision", "On-Device AI"]
 +++
 
-# The Day a Chat Box Became a Document Engine
+The moment you add an "Attach file" button to a local chat app, it stops being a chat client and becomes an ingestion engine. Mobile users expect to attach spreadsheets, Word files, slide decks, logs, CSVs, screenshots, and receipts without uploading anything to a parser API.
 
-## Part 2 - I thought “attach a PDF” would be a UI feature. It became an ingestion pipeline.
+In **AI Playground v1.0.0**, document ingestion and visual extraction live in `:features:attachment` and shared vision utilities, implemented cleanly for offline execution on Android and iOS, and now wired directly into `ContentSafetyGateway` so untrusted text hidden inside a file cannot bypass safety screening.
 
-Once local chat was reliable enough, I wanted the next capability that makes a local assistant genuinely useful:
+## Pure-KMP Document Parsing (`:features:attachment`)
 
-> **Let me ask questions about my own files without uploading them.**
+Rather than pulling heavy native office libraries or cloud document APIs into the APK, I built a non-destructive pure-Kotlin Multiplatform pipeline supporting **25+ format capabilities** across **16 format processors**:
 
-That sounds like:
+- **Plain text & markup:** `TXT`, `LOG`, `MD`, `CSV`, `TSV`, `JSON`, `XML`, `YAML`
+- **Office & OpenDocument:** `DOCX`, `DOC`, `XLSX`, `XLS`, `PPTX`, `PPT`, `ODT`, `ODS`, `ODP`, `RTF`
 
-```text
-paperclip icon
-+
-file picker
-```
-
-It is not.
-
-A PDF is a container. A Word document is structured data. An Excel workbook is a workbook model. A scanned document may have no text layer at all. An image may contain words, diagrams, tables and visual context simultaneously.
-
-And a mobile language model should not receive an entire 300-page document just because the user asked one question.
-
-That is the point where the application changed from a chat client into a **local document-processing system**.
-
----
-
-# 1. The simplest version is also the wrong one
-
-The obvious implementation is:
+### Core Pipeline Stages
 
 ```mermaid
-flowchart TD
-    File["file"] --> Extract["extract everything"]
-    Extract --> Huge["huge string"]
-    Huge --> Prompt["prompt"]
-    Prompt --> LLM["LLM"]
+flowchart LR
+    File["User File / Uri"] --> Magic["Magic-Byte & Identity Hash"]
+    Magic --> Gate["Intake & Size Guard"]
+    Gate --> Unzip["Pure RFC 1951 Deflate / ZIP"]
+    Unzip --> Parse["16 Format Processors (Semantic Blocks)"]
+    Parse --> Chunk["Budgeted Context Chunks"]
+    Chunk --> Safety["ContentSafetyGateway (Rules + Guard)"]
+    Safety --> Prompt["Prompt Builder"]
 ```
 
-For a tiny file, this works.
+1. **Magic-byte inspection & identity hashing:** Extensions lie. The parser inspects headers before committing to a format processor and hashes files so duplicate attachments stay traceable without logging raw filenames in release builds (`GR-13`).
+2. **Pure RFC 1951 Deflate decompression:** Modern Office (`.docx`, `.xlsx`, `.pptx`) and OpenDocument (`.odt`, `.ods`, `.odp`) files are ZIP archives. A pure-KMP inflater handles decompression identically on Android and iOS with zero platform binary bloat.
+3. **Structured semantic block extraction:** Instead of dumping raw XML tags into a small 1B–3B model's context window, processors emit clean headings, paragraphs, table rows, and slide text.
+4. **Defensive error isolation:** Corrupted, encrypted, or oversized files fail gracefully with localized reasons rather than crashing the chat session or spiking heap usage.
 
-For anything serious, it creates three problems at once:
+## On-Device Hybrid OCR & Vision Understanding
 
-```text
-too much context
-too much memory
-too much irrelevant information
-```
+Vision on phones is expensive. Not every device has enough RAM for a multimodal VLM like `SmolVLM2 500M` or `SmolVLM2 2.2B`, and not every loaded model even supports image tokens.
 
-So the application needs an intermediate representation.
+AI Playground combines offline OCR with native vision routing:
 
----
+- **Android OCR:** Google ML Kit text recognition (on-device).
+- **iOS OCR:** Apple Vision (`VNRecognizeTextRequest`).
+- **Deterministic routing (`ImageIntentRouter`):** Decides whether an attached image needs OCR text extraction, direct multimodal vision tokens, or both.
+- **2D reading-order clustering (`OcrTextNormalizer`):** Groups bounding boxes into spatial bands so receipts, invoices, and multi-column screenshots read naturally instead of jumbling lines across columns.
+- **Non-duplicative fusion (`OcrVisionHybridSynthesizer`):** Merges OCR text and vision understanding without stuffing duplicate copies into limited mobile context budgets.
+- **Zero-vision leakage isolation:** Text-only models never receive raw image-token placeholders, preventing crashes or hallucinated references.
+- **RAM-tier decode bounds (`ImageProcessingMemoryBounds`):** Scales bitmap decode dimensions to available memory before allocating pixel buffers.
+- **Visual safety check on attachments:** Chat vision attachments also pass the fail-closed on-device image safety classifier before being sent (`ChatSendValidator` rejects flagged attachments with `RESTRICTED_CONTENT`).
 
-# 2. I gave attachments their own architecture
+## Closing the Document & Web RAG Safety Gap (`GR-31`)
 
-The repository separates attachment processing into a dedicated feature module.
+During the **2026-12-22 guardrail audit**, finding **F5** and **F12** exposed two subtle risks in document handling:
 
-The pipeline is:
+1. Document chunks and optional live web search snippets were previously checked by word rules only, and document chunks ran against the weaker `validateText` tier instead of the chat tier.
+2. Text longer than ~28,400 characters skipped middle windows in the guard classifier, meaning harmful content buried at offset `10,000–30,000` in a `66,000`-character attachment could be retrieved into the prompt unseen.
 
-```mermaid
-flowchart TD
-    A["selected file"] --> B["file identity"]
-    B --> C["capability validation"]
-    C --> D["format processor"]
-    D --> E["semantic document blocks"]
-    E --> F["chunking"]
-    F --> G["local index"]
-    G --> H["retrieval"]
-    H --> I["context budget"]
-    I --> J["local model"]
-```
+In **v1.0.0**, I fixed both:
 
-This is deliberately different from chat.
+- **Full-coverage guard checks:** Attachments, RAG chunks, and web search snippets that actually reach the model now pass through `ContentSafetyGateway` (`INV-SAFETY-04`).
+- **Graceful exclusion on guard failure:** If the guard fails while checking an attached document, that document is left out of the prompt while the user's safe message still proceeds.
+- **Log privacy (`GR-13`):** Attachment filenames and full paths are stripped from release logs across `ChatSendValidator`, `ChatAttachmentManager`, and rejection notices in `ChatStore`.
 
-The chat feature should not know how to parse a DOCX package.
+## Practical Engineering Takeaways
 
-The document feature should not know how a Composable renders a message bubble.
+- Keep parsing pure and stateless whenever possible: sharing `:features:attachment` across Android and iOS eliminates a whole class of parity bugs.
+- Treat attached files and web snippets as **untrusted prompt inputs**, not passive data.
+- Bound bitmap decoding and XML expansion *before* allocating memory; Android's Low Memory Killer does not wait for `OutOfMemoryError`.
 
-That separation kept the scope under control.
+## Series Navigation
 
----
+- [Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack](./01-i-wanted-the-model-to-stay-on-the-phone.md)
+- **Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision**
+- [Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation](./03-the-model-was-fine-the-phone-wasnt.md)
+- [Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models](./04-i-put-an-image-generator-inside-the-phone.md)
+- [Part 5: Multi-Module Clean Architecture, MVI & Platform UX](./05-at-some-point-i-stopped-building-a-chat-app.md)
+- [Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence](./06-pushing-mobile-hardware-to-the-edge.md)
+- [Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](./07-the-suspension-and-the-relaunch-as-local-core.md)
+- [Part 8: Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232](./08-layered-on-device-content-safety-and-guard-policy-a3.md)
+- [Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering](./09-testing-benchmarks-and-shipping-outside-the-store.md)
 
-# 3. I stopped trusting file extensions
-
-A filename can say:
-
-```text
-report.pdf
-```
-
-while the bytes are not actually a PDF.
-
-So the attachment pipeline uses **magic-byte inspection** and file identity checks before handing content to a processor.
-
-Conceptually:
-
-```kotlin
-fun detectType(bytes: ByteArray): FileType =
-    when {
-        startsWith(bytes, "%PDF-") ->
-            FileType.PDF
-
-        looksLikePng(bytes) ->
-            FileType.PNG
-
-        looksLikeZipContainer(bytes) ->
-            detectOfficeOrOpenDocument(bytes)
-
-        else ->
-            FileType.UNKNOWN
-    }
-```
-
-The principle is:
-
-> **The extension tells me what the user called the file. The content tells me what it is.**
-
-That distinction is useful for correctness and for avoiding parser confusion.
-
----
-
-# 4. The KMP decision mattered here
-
-The document engine supports a broad family of text and structured formats through shared code, including formats represented in the project as:
-
-```text
-TXT
-LOG
-MD
-CSV
-TSV
-JSON
-XML
-YAML
-
-DOCX
-DOC
-XLSX
-XLS
-PPTX
-PPT
-
-RTF
-ODT
-ODS
-ODP
-```
-
-The important architectural choice was to keep the core ingestion path **pure Kotlin Multiplatform** where practical.
-
-I did not want:
-
-```text
-Android parser
-```
-
-and:
-
-```text
-iOS parser
-```
-
-to slowly diverge.
-
-Instead:
-
-```mermaid
-flowchart TD
-    Contracts["shared parser contracts"] --> Repr["shared semantic representation"]
-    Repr --> Android["Android UI"]
-    Repr --> iOS["iOS UI"]
-```
-
-That is exactly the kind of work KMP is good at.
-
----
-
-# 5. Container formats are where things stop looking like “documents”
-
-Several office formats are effectively package containers.
-
-Inside a single user-visible file I may have:
-
-```text
-XML
-relationships
-media
-styles
-metadata
-embedded objects
-```
-
-That pushed the document subsystem toward a bounded ZIP/Deflate implementation.
-
-The key word is **bounded**.
-
-I do not want a parser to blindly inflate an archive into memory.
-
-The conceptual path is:
-
-```mermaid
-flowchart TD
-    A["archive entry"] --> B["validate entry"]
-    B --> C["enforce output limit"]
-    C --> D["bounded decompression"]
-    D --> E["parse required content"]
-```
-
-That is normal systems engineering.
-
-It just happens to be sitting underneath an AI feature.
-
----
-
-# 6. I needed a semantic representation
-
-A giant `String` loses structure.
-
-Suppose the document contains:
-
-```text
-Chapter 4
-4.1 Introduction
-paragraph...
-table...
-image...
-```
-
-I want the retrieval layer to understand that `4.1 Introduction` is not just another sentence.
-
-A simplified representation looks like:
-
-```kotlin
-sealed interface DocumentBlock
-
-data class Heading(
-    val level: Int,
-    val text: String
-) : DocumentBlock
-
-data class Paragraph(
-    val text: String
-) : DocumentBlock
-
-data class Table(
-    val rows: List<List<String>>
-) : DocumentBlock
-
-data class ImageReference(
-    val id: String
-) : DocumentBlock
-```
-
-This gives later stages enough structure to carry provenance.
-
----
-
-# 7. Retrieval is where local RAG becomes useful
-
-A large document can be indexed once and queried many times.
-
-The flow becomes:
-
-```mermaid
-flowchart TD
-    Doc["document"] --> Parse["parse"] --> Chunks["chunks"] --> Index["local index"]
-```
-
-Then:
-
-```mermaid
-flowchart TD
-    Q["user question"] --> R["retrieve relevant chunks"] --> Rank["rank"] --> Budget["budget"] --> LLM["LLM"]
-```
-
-This is not only about quality.
-
-On a phone, it is also about **resource control**.
-
----
-
-# 8. Why context budgeting matters on a phone
-
-Suppose my retrieved document text is:
-
-```text
-25,000 tokens
-```
-
-Even if the model accepts that context, sending all of it means more:
-
-```text
-prefill work
-KV cache
-latency
-memory
-battery
-```
-
-So the retrieval layer is deliberately followed by a strict context budget.
-
-The architecture is:
-
-```mermaid
-flowchart TD
-    A["retrieve generously"] --> B["rank carefully"] --> C["budget aggressively"] --> D["generate"]
-```
-
-A simplified version:
-
-```kotlin
-var used = 0
-
-for (result in rankedResults) {
-
-    val snippet = formatForContext(result)
-
-    if (used + estimateTokens(snippet) > budget) {
-        break
-    }
-
-    context.append(snippet)
-    used += estimateTokens(snippet)
-}
-```
-
-The exact estimator can vary.
-
-The policy should not.
-
----
-
-# 9. Why I prefer hybrid retrieval
-
-Keyword search is excellent at exact identifiers:
-
-```text
-API-1847
-SKU-42
-Section 9.2
-```
-
-Semantic retrieval is better when the user asks:
-
-```text
-How does the company verify customer identity?
-```
-
-but the document says:
-
-```text
-Identity verification is performed during onboarding...
-```
-
-So I want both signals:
-
-```text
-             query
-               |
-       +-------+-------+
-       |               |
-       v               v
- lexical search   semantic search
-       |               |
-       +-------+-------+
-               |
-               v
-         merge + rank
-               |
-               v
-          top chunks
-```
-
-The project exposes a hybrid retrieval coordinator so this logic stays in the domain layer.
-
----
-
-# 10. Provenance matters
-
-A local document assistant should not just produce:
-
-```text
-The contract allows termination after 30 days.
-```
-
-I want it to be possible to say:
-
-```text
-Source:
-contract.pdf
-Page 17
-Section 8.2
-```
-
-The retrieval result therefore carries citation information.
-
-Conceptually:
-
-```kotlin
-data class ChunkCitation(
-    val chunkId: String,
-    val documentId: String,
-    val fileName: String,
-    val section: String?,
-    val pageNumber: Int?,
-    val score: Float
-)
-```
-
-This is one of the places where I think product trust and systems design meet.
-
-The answer is only as useful as the user's ability to verify it.
-
----
-
-# 11. Then I had to handle images
-
-Documents are often visual.
-
-A scanned PDF may contain:
-
-```text
-image of page
-```
-
-with no usable text layer.
-
-A screenshot may contain:
-
-```text
-UI
-buttons
-text
-icons
-charts
-```
-
-A photo may contain:
-
-```text
-objects
-people
-text
-spatial relationships
-```
-
-That means there are two different tools:
-
-```text
-OCR
-```
-
-and:
-
-```text
-vision understanding
-```
-
----
-
-# 12. OCR and vision are not the same feature
-
-OCR asks:
-
-> **What text is visible?**
-
-Vision asks broader questions:
-
-```text
-What is this?
-What is happening?
-How are these objects related?
-What does this chart appear to show?
-```
-
-A screenshot might produce:
-
-```text
-OCR
-----
-Settings
-Account
-Privacy
-Notifications
-```
-
-while a vision-capable model can reason:
-
-```text
-This is the Settings screen.
-The Privacy option appears below Account.
-```
-
-I do not want to choose one permanently.
-
-The application can use:
-
-```mermaid
-flowchart TD
-    Img["image"] --> OCR["OCR"]
-    Img --> Vision["vision"]
-    OCR --> Combined["combined context"]
-    Vision --> Combined
-```
-
-depending on the model and the task.
-
----
-
-# 13. Vision is another capability check
-
-This is where the model capability system proved useful again.
-
-A user picks a text-only model.
-
-Then attaches a photo.
-
-The worst UX is:
-
-```text
-Send
-  |
-  v
-native runtime exception
-```
-
-The better UX is:
-
-```mermaid
-flowchart TD
-    Model["selected model"] --> Resolver["capability resolver"]
-    Resolver -->|image input supported| Enable["enable"]
-    Resolver -->|not supported| Disable["explain limitation &<br/>disable incompatible action"]
-```
-
-This is a direct consequence of treating model support as **data**.
-
----
-
-# 14. Image dimensions are part of the resource policy
-
-A camera photo might be:
-
-```text
-4032 × 3024
-```
-
-That does not mean the vision model should receive those exact dimensions.
-
-A mobile image path needs something like:
-
-```mermaid
-flowchart TD
-    A["original image"] --> B["orientation correction"] --> C["model-aware resize"] --> D["bounded pixel representation"] --> E["vision runtime"]
-```
-
-Otherwise a simple attachment can create an unnecessary memory spike.
-
-Again:
-
-> **Input preprocessing is part of the runtime contract.**
-
----
-
-# 15. The hard cases are the real feature
-
-A parser demo with one clean PDF is not enough.
-
-The test matrix I care about looks more like:
-
-```text
-empty file
-truncated file
-corrupt PDF
-corrupt ZIP
-large archive
-wrong extension
-invalid text encoding
-image-only PDF
-scanned PDF
-very long document
-duplicate attachment
-unsupported type
-unsupported model modality
-missing runtime companion artifact
-```
-
-The project contains dedicated attachment and capability tests because this is exactly where regressions appear.
-
-A good document system is not the one that parses one beautiful document.
-
-It is the one that fails **predictably** when the input is ugly.
-
----
-
-# 16. The final local document loop
-
-The whole workflow now looks like:
-
-```mermaid
-flowchart TD
-    Q["'Find the termination clause in my contract.'"] --> Index["local document index"]
-    Index --> Retrieval["hybrid retrieval"]
-    Retrieval --> Chunks["relevant chunks"]
-    Chunks --> Budget["context budget"]
-    Budget --> LLM["local LLM"]
-    LLM --> Ans["answer + source"]
-```
-
-The contract never needed to become an upload.
-
-That was the original reason for doing this locally.
-
----
-
-# 17. Build this yourself
-
-## Project 1 - Offline PDF Q&A
-
-Start simple:
-
-```mermaid
-flowchart TD
-    PDF["PDF"] --> Extract["text extraction"] --> Chunk["chunking"] --> Keyword["keyword retrieval"] --> Model["local model"]
-```
-
-Then add:
-
-```text
-embeddings
-+
-keyword search
-```
-
-Then add citations.
-
-Do not start with an agent.
-
-Learn retrieval first.
-
----
-
-## Project 2 - A vision/OCR laboratory
-
-Build an app with:
-
-```mermaid
-flowchart TD
-    Source["gallery / camera"] --> Check["capability check"] --> Resize["image resize"]
-    Resize --> OCR["OCR"]
-    Resize --> Vision["vision"]
-    OCR --> Answer["answer"]
-    Vision --> Answer
-```
-
-Test it on:
-
-```text
-receipt
-chart
-screenshot
-scanned form
-street photo
-product label
-```
-
-The interesting results will not all be successful.
-
-That is the point.
-
----
-
-## Project 3 - File capability matrix
-
-Build a matrix like:
-
-```text
-                    Model A     Model B
-TXT                    ✓           ✓
-PDF                    ✓           ✓
-DOCX                   ✓           ✓
-IMAGE                  ✗           ✓
-```
-
-Make the UI derive attachment availability from it.
-
-Now your UI is no longer guessing.
-
----
-
-# What changed because of documents
-
-Before attachments, the core question was:
-
-> “How do I run a model locally?”
-
-After attachments, the real question became:
-
-> **“What should the model see?”**
-
-That is a more interesting product problem.
-
-And once documents, images and models all started competing for the same phone resources, another question became unavoidable:
-
-**What happens when the phone itself says no?**
-
----
-
-## The Complete Series
-
-- [Part 1 - I Wanted the Model to Stay on the Phone](./01-i-wanted-the-model-to-stay-on-the-phone.md)
-- **Part 2 - The Day a Chat Box Became a Document Engine**
-- [Part 3 - The Model Was Fine. The Phone Wasn't.](./03-the-model-was-fine-the-phone-wasnt.md)
-- [Part 4 - I Put an Image Generator Inside the Phone](./04-i-put-an-image-generator-inside-the-phone.md)
-- [Part 5 - At Some Point I Stopped Building a Chat App](./05-at-some-point-i-stopped-building-a-chat-app.md)
-- [Part 6 - Pushing Mobile Hardware to the Edge](./06-pushing-mobile-hardware-to-the-edge.md)
-
-**Next: [Part 3 - The Model Was Fine. The Phone Wasn't.](./03-the-model-was-fine-the-phone-wasnt.md)**
-
-**Project:** AI Playground  
-**Website:** https://deardhruv.com  
-**Repository:** Private codebase  
-**Availability & Legal:** [AI Playground — Direct Distribution & Legal](/other/ai-playground/)
-
+**Project:** AI Playground (`com.deardhruv.aiplayground`)  
+**Availability & Legal:** [AI Playground: Direct Distribution & Legal](/other/ai-playground/)

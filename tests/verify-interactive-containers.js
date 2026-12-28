@@ -43,13 +43,13 @@ assert(homeHtml.includes('System 02') && homeHtml.includes('VelociHue'), 'Homepa
 assert(homeHtml.includes('class="card-stretched-link"') && homeHtml.includes('href="/posts/ai_playground_series/"'), 'AI Playground system card has card-stretched-link to /posts/ai_playground_series/');
 assert(homeHtml.includes('class="card-stretched-link"') && homeHtml.includes('href="/projects/"'), 'VelociHue system card has card-stretched-link to /projects/');
 
-// Check Section 3 Series: All 6 sequential parts
-for (let i = 1; i <= 6; i++) {
-  assert(homeHtml.includes(`Part ${i} of 6`), `Homepage Series Section includes Part ${i} of 6 in sequence`);
+// Check Section 3 Series: All 9 sequential parts
+for (let i = 1; i <= 9; i++) {
+  assert(homeHtml.includes(`Part ${i} of 9`), `Homepage Series Section includes Part ${i} of 9 in sequence`);
 }
 
 // Verify sequential order in homepage HTML (indices must be strictly ascending)
-const partIndices = [1, 2, 3, 4, 5, 6].map(i => homeHtml.indexOf(`Part ${i} of 6`));
+const partIndices = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => homeHtml.indexOf(`Part ${i} of 9`));
 let isSequential = true;
 for (let i = 0; i < partIndices.length - 1; i++) {
   if (partIndices[i] >= partIndices[i + 1]) {
@@ -57,15 +57,15 @@ for (let i = 0; i < partIndices.length - 1; i++) {
     break;
   }
 }
-assert(isSequential, 'Homepage series cards are rendered in strictly ascending sequential order (Parts 1 -> 6)');
+assert(isSequential, 'Homepage series cards are rendered in strictly ascending sequential order (Parts 1 -> 9)');
 
 // 2. Posts Index Check
 console.log('\n--- 2. Posts Index Page Container Clickability & Ordering ---');
 const postsHtml = fs.readFileSync(path.join(DIST_DIR, 'posts', 'index.html'), 'utf8');
-assert(postsHtml.includes('Beyond the Model: Building a Private AI Playground'), 'Posts index includes Featured Series');
+assert(postsHtml.includes('Beyond the Model: Building AI Playground v1.0.0'), 'Posts index includes Featured Series');
 assert(postsHtml.includes('All Published Articles'), 'Posts index includes All Published Articles section');
 
-for (let i = 1; i <= 6; i++) {
+for (let i = 1; i <= 9; i++) {
   assert(postsHtml.includes(`Part ${i}`), `Posts index includes Part ${i}`);
 }
 assert(postsHtml.includes('class="card-stretched-link"'), 'Posts index cards use card-stretched-link for full container clickability');
@@ -73,11 +73,11 @@ assert(postsHtml.includes('class="card-stretched-link"'), 'Posts index cards use
 // 3. AI Playground Series Index Check
 console.log('\n--- 3. Series Index Page Container Clickability & Ordering ---');
 const seriesHtml = fs.readFileSync(path.join(DIST_DIR, 'posts', 'ai_playground_series', 'index.html'), 'utf8');
-for (let i = 1; i <= 6; i++) {
-  assert(seriesHtml.includes(`Part ${i} of 6`), `Series index includes Part ${i} of 6`);
+for (let i = 1; i <= 9; i++) {
+  assert(seriesHtml.includes(`Part ${i} of 9`), `Series index includes Part ${i} of 9`);
 }
 
-const seriesPartIndices = [1, 2, 3, 4, 5, 6].map(i => seriesHtml.indexOf(`Part ${i} of 6`));
+const seriesPartIndices = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => seriesHtml.indexOf(`Part ${i} of 9`));
 let isSeriesSequential = true;
 for (let i = 0; i < seriesPartIndices.length - 1; i++) {
   if (seriesPartIndices[i] >= seriesPartIndices[i + 1]) {

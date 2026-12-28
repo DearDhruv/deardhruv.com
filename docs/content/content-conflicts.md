@@ -7,14 +7,9 @@ This document tracks identified content discrepancies, conflicting technical cla
 ## Conflict 1: Numeric Experience vs Professional Terminology
 
 - **Locations:** `src/pages/index.astro`, `content/about.md`, `content/portfolio.md`, `static/llms.txt`.
-- **Discrepancy:** Old copies toggled between "14+ years", "15+ years", and "over 15 years".
-- **Source of Truth:** User specification (Prompt request #10: *"rewrite the industry experience in nice professional term instead of 15 or 14+ years of experience"*).
-- **Resolution:** Replaced all numeric counters with authoritative, design-system-aligned terminology:
-  - Homepage Hero Chip: `Battle-Tested Leadership`
-  - Homepage Specialization Badge: `Battle-Tested`
-  - About lead paragraph: `a seasoned track record of crafting high-performance, user-centric mobile applications...`
-  - Portfolio intro: `extensive production leadership building high-performance mobile architectures...`
-  - Metadata & Schema JSON-LD: `extensive production leadership`.
+- **Discrepancy:** Old copies toggled between "12+", "13+", "14+ years", "15+ years", and non-numeric phrasing.
+- **Source of Truth:** Binding operating contract (`AGENTS.md` / `GEMINI.md`: *"Strictly **15+ years** across website copy, bio snippets, schema graphs, and AI discovery feeds"*).
+- **Resolution:** Standardized on **15+ years** (started professionally in Jan 2012; 2010 techfest design award) across site copy, structured data, and AI discovery feeds.
 
 ---
 

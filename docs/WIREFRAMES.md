@@ -28,12 +28,12 @@ Structured ASCII wireframes specifying layout structure across mobile, tablet/fo
 | [ VelociHue Card                       ] |
 +------------------------------------------+
 | LATEST TECHNICAL WRITING                 |
-| [ Beyond the Model 6-Part Series       ] |
+| [ Beyond the Model 9-Part Series       ] |
 +------------------------------------------+
 | COLLABORATION & CONTACT                  |
 | [Email] [LinkedIn] [GitHub] [Twitter]    |
 +------------------------------------------+
-| (c) 2026 Dhruv Patel | Powered by Hugo    |
+| (c) 2026 Dhruv Patel | Built with Astro  |
 +------------------------------------------+
 ```
 
@@ -61,9 +61,9 @@ Structured ASCII wireframes specifying layout structure across mobile, tablet/fo
 |  +--------------------------------+  +-------------------------------+ |
 +-----------------------------------------------------------------------+
 |  WRITING: BEYOND THE MODEL SERIES                                     |
-|  Part 1 -> Part 2 -> Part 3 -> Part 4 -> Part 5 -> Part 6              |
+|  Part 1 -> ... -> Part 6 -> Part 7 -> Part 8 -> Part 9                |
 +-----------------------------------------------------------------------+
-|  (c) 2026 Dhruv Patel | CC BY-NC 4.0 | RSS | Powered by Hugo          |
+|  (c) 2026 Dhruv Patel | CC BY-NC 4.0 | RSS | Built with Astro         |
 +-----------------------------------------------------------------------+
 ```
 

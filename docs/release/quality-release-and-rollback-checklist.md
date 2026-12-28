@@ -29,9 +29,9 @@ Before deploying any release candidate to production, all of the following requi
   - Touch targets meet or exceed 44x44px.
 - [x] **WCAG 2.2 Level AA Contrast:** All color tokens meet or exceed 4.5:1 (verified up to 17.79:1) in both Dark and Light modes (`npm run test:contrast`).
 - [x] **Performance Budgets Verified:** (`npm run quality:perf`)
-  - Client JavaScript <= 5.0 KB uncompressed (currently 4.51 KB).
+  - Client JavaScript <= 5.0 KB uncompressed (currently 4.67 KB).
   - Client Hydration Runtime: **0.0 KB** (Zero framework code in `_astro/`).
-  - Total CSS <= 45.0 KB uncompressed (currently 44.64 KB).
+  - Total CSS <= 45.0 KB uncompressed (currently 44.94 KB).
   - Static HTML document size <= 100 KB per route.
 - [x] **Netlify Edge Negotiation:** Markdown content negotiation preserves query parameters and honors RFC 9110 quality weights (`npm run test:edge`).
 - [x] **Security & Secret Leaks:** (`npm run quality:security`)
@@ -39,11 +39,11 @@ Before deploying any release candidate to production, all of the following requi
   - Zero private repository URLs, tokens, or credentials present in `dist/`.
   - All external `target="_blank"` links enforce `rel="noopener noreferrer"`.
 - [x] **SEO & AI Discoverability:**
-  - `sitemap.xml` with exactly 23 canonical routes, excluding error/preview pages.
+  - `sitemap.xml` with exactly 26 canonical routes, excluding error/preview pages.
   - `robots.txt` properly configured for search engines and welcoming major AI agents.
   - Valid Schema.org JSON-LD graphs (Person, WebSite, TechArticle, SoftwareApplication).
   - `llms.txt`, `llms-full.txt`, `ai.txt`, `.well-known/mcp.json`, `.well-known/api-catalog` verified on disk.
-- [x] **Consolidated Audit Scorecard:** 176/176 checks passed cleanly in `npm run audit`.
+- [x] **Consolidated Audit Scorecard:** 178/178 checks passed cleanly in `npm run audit`.
 
 ---
 

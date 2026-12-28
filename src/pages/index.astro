@@ -21,7 +21,7 @@ const homeSchemas = [
     },
     installUrl: 'https://appdistribution.firebase.dev/i/a2446262425ddbc3',
     downloadUrl: 'https://appdistribution.firebase.dev/i/a2446262425ddbc3',
-    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0 released on Firebase App Distribution; v1.0.1 in dev, 18+ only) — Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally with Policy A3 guard checks and runtime Content safety toggle.'
+    description: 'AI Playground: On-Device AI (com.deardhruv.aiplayground, v1.0.0 released on Firebase App Distribution; v1.0.1 in dev, 18+ only), Local Core rebrand. Private AI. Right on device. Runs open LLMs and curated diffusion models locally with Policy A3 guard checks and runtime Content safety toggle.'
   },
   {
     '@type': 'SoftwareApplication',
@@ -58,7 +58,7 @@ const homeSchemas = [
     },
     installUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
     downloadUrl: 'https://play.google.com/store/apps/details?id=com.deardhruv.openstore',
-    description: 'Fast, ad-free companion, smart launcher, and app hub for Android TV and Google TV devices (v1.0.7 Production, v1.0.8 in dev) featuring a Play Store gateway, TV apps drawer, reorderable favorites, storage monitoring, and D-pad ergonomics.'
+    description: 'Fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (v1.0.8 Build 15, v1.0.9 in dev) featuring a Play Store gateway, TV apps drawer, reorderable favorites, storage monitoring, and D-pad ergonomics.'
   }
 ];
 ---
@@ -332,7 +332,7 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            Ad-free app hub and smart launcher for Android TV and Google TV (<code>v1.0.7</code>). One-click Play Store gateway, searchable apps drawer, 6-slot favorites, storage gauge, and 10 OLED themes.
+            Ad-free app hub and smart launcher for Android TV and Google TV (<code>v1.0.8</code>). One-click Play Store gateway, searchable apps drawer, 6-slot favorites, storage gauge, and 10 OLED themes.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">Android TV</span>
@@ -373,20 +373,20 @@ const homeSchemas = [
         </div>
         <h2 style="font-size: var(--font-h2); margin: 0;">Beyond the Model: AI Playground Engineering Series</h2>
         <p style="color: var(--color-text-secondary); margin-top: var(--space-2);">
-          A six-part architectural log documenting the realities of running local LLMs, image generation, and document processing directly on mobile hardware.
+          A nine-part featurewise engineering series covering AI Playground v1.0.0: multi-engine runtimes, memory guardrails, the Play suspension post-mortem, Policy A3 safety, and release verification.
         </p>
       </div>
 
       <div class="layout-grid-3">
         <!-- Part 1 -->
         <a href="/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 1 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">10 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 1 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">8 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Offline Local LLMs</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Multi-Engine Stack</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            Architecting offline-first mobile inference, setting up speculative drafting with smaller models, and managing VRAM limits on mobile silicon.
+            10 active Gradle modules routing <code>llama.cpp v1.2.0</code>, LiteRT 2.5.0, Apple MLX, and 50 curated models with explicit network boundaries.
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
             <span class="badge">Architecture</span>
@@ -396,45 +396,45 @@ const homeSchemas = [
 
         <!-- Part 2 -->
         <a href="/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 2 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">9 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 2 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">7 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Offline Document Engine</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Document &amp; OCR Engine</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            How a simple 'attach file' button turned into an offline ingestion pipeline for 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks.
+            Pure RFC 1951 Deflate across 25+ formats, ML Kit / Apple Vision OCR fusion, RAM-tier decode bounds, and RAG guard checks (GR-31).
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
-            <span class="badge">Deflate / KMP</span>
+            <span class="badge">Deflate / OCR</span>
             <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
           </div>
         </a>
 
         <!-- Part 3 -->
         <a href="/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 3 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">10 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 3 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">8 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Defensive Crash Isolation</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Memory &amp; Crash Isolation</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            Handling vendor Vulkan driver GPU segmentation faults by running inference inside a native <code>fork()</code> process sandbox with a 3000ms watchdog loop.
+            <code>fork()</code> Vulkan sandboxing, banning Q4_0 KV caches (Q8_0 floor), foreground service defense, and real 794.6 MB guard RAM logs.
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
-            <span class="badge">NDK / C++20</span>
+            <span class="badge">NDK / Vulkan</span>
             <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
           </div>
         </a>
 
         <!-- Part 4 -->
         <a href="/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 4 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">11 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 4 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">8 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">On-Device Diffusion Studio</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Image Studio &amp; Provenance</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            Synthesizing 4-step diffusion images on mobile GPUs using Google LiteRT and Bonsai Image Ternary 4B without thermal runaway.
+            LiteRT 2.5.0 Bonsai 4B, retiring DreamShaper, dual pixel safety checks, guard unloading on 6 GB phones, and visible AI provenance.
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
             <span class="badge">Diffusion AI</span>
@@ -444,32 +444,80 @@ const homeSchemas = [
 
         <!-- Part 5 -->
         <a href="/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 5 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">12 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 5 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">8 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Modular MVI Architecture</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Modular MVI &amp; Platform UX</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            Refactoring a monolithic mobile app into a multi-module MVI platform with clean offline boundaries, strict state stores, and zero cloud leaks.
+            Unified primitives, <code>ACTION_PROCESS_TEXT</code>, smart clipboard, 11-locale RTL parity, Markdown crash fixes, and OEM ROM safety.
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
-            <span class="badge">MVI / Clean Arch</span>
+            <span class="badge">MVI / Compose</span>
             <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
           </div>
         </a>
 
         <!-- Part 6 -->
         <a href="/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Part 6 of 6</span>
-            <span class="chip" style="font-size: 0.7rem;">11 min</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 6 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">8 min</span>
           </div>
-          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Pushing Hardware to the Edge</h3>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Turbo, GPU &amp; Privacy Truth</h3>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
-            Engineering dual-model speculative drafting for 2x decoding speed, isolating GPU driver segmentation faults in a native fork() sandbox, and streaming fault tolerance.
+            Speculative Turbo bounds, Vulkan/OpenCL/CPU fallback with KleidiAI, streaming SQLDelight recovery, and opt-in Firebase defaults.
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
             <span class="badge">Hardware Tuning</span>
+            <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
+          </div>
+        </a>
+
+        <!-- Part 7 -->
+        <a href="/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 7 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">7 min</span>
+          </div>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Suspension &amp; Local Core</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
+            Play suspension post-mortem, package reset to v1.0.0, fail-closed signing, 18+ age gate, and Firebase App Distribution publishing.
+          </p>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
+            <span class="badge">Post-Mortem</span>
+            <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
+          </div>
+        </a>
+
+        <!-- Part 8 -->
+        <a href="/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 8 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">9 min</span>
+          </div>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Qwen3Guard &amp; Policy A3</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
+            Audit findings (F1–F20), MinorScope, crisis help dialogs, 5,026-hash denylist, 21-file validator split, and ADR-232 safety toggle.
+          </p>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
+            <span class="badge">AI Safety</span>
+            <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
+          </div>
+        </a>
+
+        <!-- Part 9 -->
+        <a href="/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Part 9 of 9</span>
+            <span class="chip" style="font-size: 0.7rem;">7 min</span>
+          </div>
+          <h3 style="font-size: var(--font-h4); margin: 0 0 var(--space-2) 0;">Testing, Privacy &amp; CI Gates</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.5; margin-bottom: var(--space-4);">
+            JDK 25 daemon unification, 1,511-probe benchmark, OnePlus 7 Pro GR-42 / B12 / GR-34 runs, and rule-based log-privacy tests.
+          </p>
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-divider); padding-top: var(--space-3);">
+            <span class="badge">Verification</span>
             <span style="font-family: var(--font-mono); font-size: var(--font-metadata); color: var(--color-accent); font-weight: 600;"><span class="card-arrow" aria-hidden="true">&rarr;</span> Read</span>
           </div>
         </a>
@@ -478,7 +526,7 @@ const homeSchemas = [
       <div style="margin-top: var(--space-8); text-align: center;">
         <a href="/posts/ai_playground_series/" class="btn btn-secondary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          <span>Read All 6 Series Articles</span>
+          <span>Read All 9 Series Articles</span>
         </a>
       </div>
     </section>

@@ -54,7 +54,7 @@ To help prevent prohibited content, the Application applies layered **on-device 
 * **SFW-Only Curated Catalog & Import Denylist:** The curated image model catalog includes only SFW-oriented models (`SD-Turbo`, `SD3 Medium`, and `Bonsai Image Ternary 4B / FLUX.2-klein`). Hugging Face Hub search, direct model URLs, and local model imports screen for adult, NSFW, or uncensored models using filenames, GGUF metadata, chat-template checks, and a SHA-256 denylist (**5,026 hashes / 322 repos**). Blocked local models are refused without deleting your files.
 * **Visible `"AI Generated"` Mark & Provenance Metadata:** Every generated image includes a visible **`"AI Generated"`** corner mark along with embedded PNG and IPTC provenance metadata (`DigitalSourceType`) identifying it as synthetically generated. You must not strip or obscure this attribution to deceive others about an image's origin.
 
-**Limitations of Automated Checks:** Automated prompt filters, guard classifiers, negative prompts, and image safety classifiers are probabilistic tools and may occasionally miss ambiguous or adversarial content (false negatives) or block benign inputs (false positives). Automated safeguards support—but do not replace—your obligation to comply with the Acceptable Use Policy.
+**Limitations of Automated Checks:** Automated prompt filters, guard classifiers, negative prompts, and image safety classifiers are probabilistic tools and may occasionally miss ambiguous or adversarial content (false negatives) or block benign inputs (false positives). Automated safeguards support (but do not replace) your obligation to comply with the Acceptable Use Policy.
 
 ## In-App Content Reporting
 
@@ -86,7 +86,7 @@ AI Playground uses local generative AI models that produce text and images proba
 
 ## Enforcement and Termination
 
-The Service Provider reserves the right to enforce these Terms, address safety reports, and protect users and legal compliance. Violations—particularly any attempt to generate CSAM/CSAE, NCII/deepfakes, nudity, pornography, sexual violence, self-harm content, or to bypass on-device safety filters—may result in:
+The Service Provider reserves the right to enforce these Terms, address safety reports, and protect users and legal compliance. Violations (particularly any attempt to generate CSAM/CSAE, NCII/deepfakes, nudity, pornography, sexual violence, self-harm content, or to bypass on-device safety filters) may result in:
 
 * Immediate local blocking, deletion, or hiding of offending outputs within the Application;
 * **Immediate suspension or termination of your license to use the Application (and removal from Firebase App Distribution testing) without prior notice** if you violate applicable law, infringe third-party rights, breach the Acceptable Use Policy, or engage in conduct that could cause harm to others or the Service Provider;
@@ -123,7 +123,7 @@ Nothing in these Terms excludes or limits liability for:
 * Fraud or fraudulent misrepresentation;
 * Any other responsibility or liability that cannot be excluded or limited under applicable law.
 
-To the fullest extent permitted by applicable law, the Service Provider's aggregate liability for indirect, incidental, special, consequential, or punitive damages—or any claim relating to the Application or these Terms—is limited to the amount paid by you to the Service Provider for the Application in the 12 months preceding the claim, or the minimum amount permitted by applicable law where the Application is provided free of charge.
+To the fullest extent permitted by applicable law, the Service Provider's aggregate liability for indirect, incidental, special, consequential, or punitive damages (or any claim relating to the Application or these Terms) is limited to the amount paid by you to the Service Provider for the Application in the 12 months preceding the claim, or the minimum amount permitted by applicable law where the Application is provided free of charge.
 
 ## Indemnification
 

@@ -2,7 +2,7 @@
 
 **Document:** `docs/performance/release/2026-11-02-release-checklist.md`  
 **Date:** November 2, 2026  
-**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` — Phase 11  
+**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` (Phase 11)  
 **Target:** `https://deardhruv.com/`  
 **Branch:** `feature/portfolio`  
 

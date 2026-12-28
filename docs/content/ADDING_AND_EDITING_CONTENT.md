@@ -10,7 +10,7 @@ This guide explains how to add, edit, or update articles, projects, and metadata
 - `content/portfolio.md`: Portfolio skills categories and impact highlights.
 - `content/projects.md`: Deep dive case studies for flagship and client systems.
 - `content/posts/`: Technical articles and series collections.
-  - `content/posts/ai_playground_series/`: "Beyond the Model" 6-part on-device AI engineering series.
+  - `content/posts/ai_playground_series/`: "Beyond the Model" 9-part on-device AI engineering series.
 - `content/other/`: Product landing pages, Terms of Service, and Privacy Policies.
 - `src/pages/index.astro`: Homepage layout and featured teasers.
 

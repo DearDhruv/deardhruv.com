@@ -1,4 +1,4 @@
-# DearDhruv.com — Agent Handoff & Execution Log
+# DearDhruv.com - Agent Handoff & Execution Log
 
 **Document Purpose:** Living handoff ledger for `plans/DEARDHRUV_CURRENT_WEBSITE_DEEP_AUDIT_AND_EMPLOYER_PORTFOLIO_EXECUTION_PLAN.md`.  
 **Created:** 1 November 2026  
@@ -30,13 +30,13 @@
 | Phase 5 | Task 5.2 | Align AI Playground copy with release evidence | Completed | 8b0c525 | 2026-11-01 |
 | Phase 5 | Task 5.3 | Align VelociHue copy with release evidence | Completed | 8b0c525 | 2026-11-01 |
 | Phase 5 | Task 5.4 | Standardize technical case-study structure | Completed | 8b0c525 | 2026-11-01 |
-| Phase 6 | Task 6.1–6.5 | SEO crawlability, internal links & content quality | Not Started | — | — |
-| Phase 7 | Task 7.1–7.4 | Accessibility & interaction quality | Not Started | — | — |
-| Phase 8 | Task 8.1–8.4 | Performance remediation | Not Started | — | — |
-| Phase 9 | Task 9.1–9.3 | Security & deployment hardening | Not Started | — | — |
-| Phase 10 | Task 10.1–10.4 | Automated CI & regression coverage | Not Started | — | — |
-| Phase 11 | Task 11.1–11.4 | Production preview & controlled release | Not Started | — | — |
-| Phase 12 | Task 12.1–12.3 | Monitoring, reports & handoff | Not Started | — | — |
+| Phase 6 | Task 6.1-6.5 | SEO crawlability, internal links & content quality | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 7 | Task 7.1-7.4 | Accessibility & interaction quality | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 8 | Task 8.1-8.4 | Performance remediation | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 9 | Task 9.1-9.3 | Security & deployment hardening | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 10 | Task 10.1-10.4 | Automated CI & regression coverage | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 11 | Task 11.1-11.4 | Production preview & controlled release | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
+| Phase 12 | Task 12.1-12.3 | Monitoring, reports & handoff | Completed (see `AGENT_HANDOFF.md`) | n/a | n/a |
 
 ---
 
@@ -46,12 +46,13 @@
    - **Resume:** IMPACT Commerce, Denmark (Feb 2022 – Present).
    - **LinkedIn Preview:** Shows SageStar Creations under Experience.
    - **Status:** Unconfirmed / Decision required from Dhruv before modifying `worksFor` or current employer attribution.
-2. **AI Playground GitHub Repository (Finding DD-01):**
-   - Link `https://github.com/DearDhruv/Model-Playground` returned 404 on external inspection.
-   - Status: **Resolved** (Task 5.1). GitHub API confirmed repository is private. Replaced homepage button and series CTAs with verified Google Play Store links, updated article footers to "Private codebase", and updated llms.txt. 100% dead links eliminated.
-3. **Platform Availability Matrix:**
-   - AI Playground: Google Play (Live), iOS (Planned / in development).
-   - VelociHue: Google Play (Live), iOS (Planned / in development), Android TV (Verified).
+2. **AI Playground Distribution Update (2026-12-28):**
+   - Link `https://github.com/DearDhruv/Model-Playground` confirmed private (Task 5.1).
+   - Following the November 2026 Google Play suspension, AI Playground was relaunched as **Local Core** (`com.deardhruv.aiplayground` `v1.0.0` / `261227002`, **18+** only) on **Firebase App Distribution** (`https://appdistribution.firebase.dev/i/a2446262425ddbc3`). All old Play Store listing links for AI Playground have been removed.
+3. **Platform Availability Matrix (2026-12-28):**
+   - AI Playground: Firebase App Distribution (`v1.0.0` released; `v1.0.1` in dev; **18+** only; not on Google Play), iOS (in development).
+   - VelociHue: Google Play (`v0.1.9` Stable; `v0.1.10` prepared), iOS (in development / parity complete), Android TV (verified, no ads).
+   - Open Store: Google Play (`v1.0.8` Build `15` tagged on `main` / `tv:internal`; `v1.0.9` Build `16` in dev; Android TV & Google TV only, no ads, opt-out Firebase Analytics + Crashlytics).
 
 ---
 

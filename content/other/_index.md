@@ -32,10 +32,10 @@ An on-device generative AI application designed to run large language models, do
 
 ### 2. Open Store
 
-A fast, clean companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices (`v1.0.7` Production, `v1.0.8` in development). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with **no advertisements** and Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out toggle in `v1.0.8`).
+A fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (`v1.0.8` Build 15, moving to production; `v1.0.9` in dev). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with **no advertisements** and Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out toggle).
 
 * **[Open Store Privacy Policy](/other/open-store-app/privacy-policy-open-store-app/)**  
-  Discloses Firebase Analytics (including `AD_ID`), Firebase Crashlytics, recorded event parameters (launched package names, storage metrics, theme/language choices), the **Share Usage Data** toggle (`v1.0.8`), and Auto Backup scope.
+  Discloses Firebase Analytics (including `AD_ID`), Firebase Crashlytics, recorded event parameters (launched package names, storage metrics, theme/language choices), the **Share Usage Data** toggle, and Auto Backup scope.
 * **[Open Store Terms of Service](/other/open-store-app/terms-open-store-app/)**  
   Covers application usage terms, system settings shortcut disclaimers, and limitation of liability for Android TV and Google TV devices.
 * **[Open Store Legal Overview](/other/open-store-app/)**  

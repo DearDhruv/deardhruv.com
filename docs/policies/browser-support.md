@@ -9,7 +9,7 @@
 
 ## 1. Core Principle: Progressive Enhancement
 
-The site is built as a zero-client-hydration static website using Astro, plain semantic HTML, modular CSS custom properties, and native platform features. The core content—all articles, case studies, resume details, project breakdowns, and site navigation—must be fully readable and operable even if JavaScript is disabled, blocked, or fails to execute.
+The site is built as a zero-client-hydration static website using Astro, plain semantic HTML, modular CSS custom properties, and native platform features. The core content (all articles, case studies, resume details, project breakdowns, and site navigation) must be fully readable and operable even if JavaScript is disabled, blocked, or fails to execute.
 
 ## 2. Supported Browser Tier Matrix
 

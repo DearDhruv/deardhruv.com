@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.2.0] - 2026-12-28
+
+### Content & Product Parity
+* **AI Playground Local Core Rebrand & Firebase Distribution (`v1.0.0`)**: Updated all pages, legal documents, schemas, and AI discovery feeds for `com.deardhruv.aiplayground` (`v1.0.0` / `261227002`, `18+` only) on Firebase App Distribution (`https://appdistribution.firebase.dev/i/a2446262425ddbc3`), removing old Google Play listing links and adding original `ai-playground-icon.svg` and `ai-playground-feature.png` artwork.
+* **9-Part *Beyond the Model* Series Rewrite**: Expanded the engineering series from 6 parts to 9 featurewise parts (`01` through `09`, preserving all 6 original URLs) grounded in `Model-Playground` `v1.0.0` / `feature/1.0.1` (10 active Gradle modules, `llama.cpp v1.2.0`, LiteRT `2.5.0` / LiteRT-LM `0.21.0`, `mlx-swift-lm 2.31.3`, `SQLDelight 2.4.1` migrations `1-13`, Policy A3, `ADR-232`, `5,026` hashes / `322` repos, `29/32` guardrails).
+* **VelociHue & Open Store Parity**: Synced product icons (`velocihue-icon.png`, `openstore-icon.png`), VelociHue (`v0.1.9` Stable, `v0.1.10` prepared, UMP consent, no ads on TV), and Open Store (`v1.0.8` Build `15` tagged on `main` / `tv:internal`, `v1.0.9` Build `16` in dev, no ads, Firebase Analytics incl. `AD_ID` + Crashlytics with **Share Usage Data** opt-out toggle).
+* **Typography & Voice Cleanup**: Removed all em-dash (Unicode U+2014 / HTML entity) occurrences across site content, templates, static feeds, and living documentation.
+
+### UI, Discovery & Verification
+* **Card Header & Contrast Polish**: Fixed prose button contrast, 2x2 grid layout, mobile card header wrapping, and homepage copy density.
+* **Machine Discovery & Sitemap Sync**: Updated `/sitemap/`, `/.well-known/mcp.json` (`part` range `1..9`), `/llms.txt`, `/llms-full.txt`, `/index.md`, and `/sitemap.xml` to cover all 26 canonical routes and 27 Markdown mirrors (99 total `dist/` artifacts).
+* **Expanded Audit & Edge Tests**: Added Parts `07`–`09` to `tests/verify-edge-functions.js`, updated `scripts/audit.js` (178 checks) and `scripts/generate-quality-report.js`, and synchronized living repository docs under `docs/`.
+
+---
+
 ## [2.1.0] - 2026-11-02
 
 ### Architecture & Framework

@@ -6,10 +6,10 @@ Built with **Astro** (zero-client hydration framework, < 5 KB JavaScript runtime
 
 ## ✨ Architecture Highlights
 
-- **Static Architecture**: Fast static site generation using Astro (`dist/`).
+- **Static Architecture**: Fast static site generation using Astro (`dist/`: 26 canonical routes, 31 HTML files, 27 Markdown mirrors, 99 total artifacts).
 - **Zero-Framework Client Footprint**: No client hydration framework bundles. Clean native JS with theme persistence and mobile drawer handling (< 5 KB total).
 - **Design System Tokens**: Fluid typography clamp scales, system-ui zero-layout-shift stacks, and accessible semantic palettes.
-- **AI Crawling & Agent Protocols**: Full `/llms.txt`, `/llms-full.txt`, `/.well-known/mcp.json`, `/.well-known/api-catalog`, and JSON-LD schema knowledge graphs.
+- **AI Crawling & Agent Protocols**: Full `/llms.txt`, `/llms-full.txt`, `/.well-known/mcp.json`, `/.well-known/api-catalog`, twin `index.md` mirrors on every canonical route, and JSON-LD schema knowledge graphs.
 - **Strict Route Parity**: Preserves all 39 legacy routes and aliases with zero link degradation.
 
 ## 🛠 Prerequisites
@@ -64,7 +64,7 @@ All AI agents (Antigravity, Gemini, Claude, Cursor, Copilot) operating in this r
 # Run all automated test suites
 npm test
 
-# Run permanent continuous audit engine (176 checks across 6 modules)
+# Run permanent continuous audit engine (178 checks across 6 modules)
 npm run audit
 
 # Run specialized audit modules

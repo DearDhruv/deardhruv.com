@@ -4,57 +4,84 @@ import PageLayout from '../../layouts/PageLayout.astro';
 const seriesArticles = [
   {
     num: "Part 1",
-    title: "I Wanted the Model to Stay on the Phone",
+    title: "Architecture, Local-First Philosophy & Multi-Engine Stack",
     slug: "01-i-wanted-the-model-to-stay-on-the-phone",
-    desc: "Why running language models locally matters for privacy, exploring llama.cpp and ARM NEON acceleration, and the realities of moving beyond toy chat boxes.",
-    readingTime: "10 min read",
-    date: "Oct 5, 2026",
-    tags: ["Android", "iOS", "Kotlin Multiplatform", "On-Device AI", "llama.cpp"]
+    desc: "10 active Gradle modules connecting llama.cpp v1.2.0, LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift 2.31.3, and stable-diffusion.cpp, plus 50 curated models and explicit opt-in network boundaries.",
+    readingTime: "8 min read",
+    date: "Dec 28, 2026",
+    tags: ["Android", "iOS", "KMP", "llama.cpp", "LiteRT", "MLX"]
   },
   {
     num: "Part 2",
-    title: "The Day a Chat Box Became a Document Engine",
+    title: "Pure-KMP Document Ingestion, Local OCR & Hybrid Vision",
     slug: "02-the-day-a-chat-box-became-a-document-engine",
-    desc: "How a simple 'attach file' button turned into an offline ingestion pipeline for 25+ formats using pure RFC 1951 Deflate and memory-mapped chunks.",
-    readingTime: "9 min read",
-    date: "Oct 5, 2026",
-    tags: ["Android", "iOS", "Kotlin Multiplatform", "RAG", "On-Device AI"]
+    desc: "Pure RFC 1951 Deflate parsing across 25+ formats, offline ML Kit / Apple Vision OCR fusion, RAM-tier decode bounds, and closing the RAG/web safety gap (GR-31).",
+    readingTime: "7 min read",
+    date: "Dec 28, 2026",
+    tags: ["KMP", "Document Parsing", "OCR", "Vision", "RAG"]
   },
   {
     num: "Part 3",
-    title: "The Model Was Fine. The Phone Wasn't.",
+    title: "Memory Guardrails, Thermal Ceilings & Native Crash Isolation",
     slug: "03-the-model-was-fine-the-phone-wasnt",
-    desc: "Handling the hardest bugs: Android Low Memory Killer (LMK) evictions, GPU driver crashes on Vulkan, thermal throttling, and native lifecycle management.",
-    readingTime: "10 min read",
-    date: "Oct 5, 2026",
-    tags: ["Android", "Performance", "Vulkan", "NDK", "Memory"]
+    desc: "POSIX fork() Vulkan crash sandboxing, GGUF magic-byte validation, banning Q4_0 KV caches in favor of a Q8_0 floor, ForegroundInferenceService, and real 794.6 MB guard RAM measurements.",
+    readingTime: "8 min read",
+    date: "Dec 28, 2026",
+    tags: ["Android", "NDK", "Vulkan", "Memory", "Performance"]
   },
   {
     num: "Part 4",
-    title: "I Put an Image Generator Inside the Phone",
+    title: "On-Device Image Studio, Provenance & Retiring Unvetted Models",
     slug: "04-i-put-an-image-generator-inside-the-phone",
-    desc: "Integrating on-device diffusion models with Google LiteRT and Bonsai Image Ternary 4B, managing dynamic feature delivery, and preventing mobile GPU overheating.",
-    readingTime: "11 min read",
-    date: "Oct 5, 2026",
-    tags: ["Android", "iOS", "Diffusion Models", "LiteRT", "On-Device AI"]
+    desc: "LiteRT 2.5.0 Bonsai 4B multi-graph and stable-diffusion.cpp, retiring DreamShaper and Realistic Vision, fail-closed dual pixel checks, guard unloading on 6 GB phones, and visible AI provenance.",
+    readingTime: "8 min read",
+    date: "Dec 28, 2026",
+    tags: ["Diffusion", "LiteRT", "Image Generation", "AI Safety"]
   },
   {
     num: "Part 5",
-    title: "At Some Point I Stopped Building a Chat App",
+    title: "Multi-Module Clean Architecture, MVI & Platform UX",
     slug: "05-at-some-point-i-stopped-building-a-chat-app",
-    desc: "Refactoring a monolithic mobile app into a multi-module MVI platform with clean offline boundaries, strict state stores, and zero cloud leaks.",
-    readingTime: "12 min read",
-    date: "Oct 5, 2026",
-    tags: ["Android", "iOS", "Architecture", "KMP", "MVI"]
+    desc: "MVI state stores, INV-UI-REUSE-01 primitives, ACTION_PROCESS_TEXT, smart clipboard, 11-locale RTL parity, Markdown/syntax streaming crash fixes (ADR-216–218), and OEM ROM intent safety.",
+    readingTime: "8 min read",
+    date: "Dec 28, 2026",
+    tags: ["Compose MP", "MVI", "Clean Architecture", "UX"]
   },
   {
     num: "Part 6",
-    title: "Pushing Mobile Hardware to the Edge",
+    title: "Speculative Turbo, On-Demand GPU Backends & Local Persistence",
     slug: "06-pushing-mobile-hardware-to-the-edge",
-    desc: "Engineering dual-model speculative drafting for 2x decoding speed, isolating GPU driver segmentation faults in a native fork() sandbox, and streaming fault tolerance.",
-    readingTime: "11 min read",
-    date: "Oct 21, 2026",
-    tags: ["Android", "iOS", "Speculative Decoding", "Vulkan", "NDK", "Performance"]
+    desc: "Dual-model Speculative Turbo bounds (INV-TURBO-01), Vulkan → OpenCL → CPU fallback with ARM KleidiAI, streaming SQLDelight recovery, and the accurate opt-in Firebase privacy model.",
+    readingTime: "8 min read",
+    date: "Dec 28, 2026",
+    tags: ["Speculative Decoding", "Vulkan", "SQLDelight", "Privacy"]
+  },
+  {
+    num: "Part 7",
+    title: "Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution",
+    slug: "07-the-suspension-and-the-relaunch-as-local-core",
+    desc: "Root cause of the November 2026 Play suspension, resetting to com.deardhruv.aiplayground v1.0.0, fail-closed signing, Local Core rebrand, 18+ age gate, and Firebase App Distribution publishing.",
+    readingTime: "7 min read",
+    date: "Dec 27, 2026",
+    tags: ["Post-Mortem", "Release Engineering", "Firebase", "Branding"]
+  },
+  {
+    num: "Part 8",
+    title: "Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232",
+    slug: "08-layered-on-device-content-safety-and-guard-policy-a3",
+    desc: "Pinned Qwen3Guard-Gen-0.6B, Policy A3 (MinorScope + GuardSurface), 2026-12-22 audit incidents (F1–F20), crisis help dialogs, 5,026-hash / 322-repo denylist, and the runtime Content safety toggle.",
+    readingTime: "9 min read",
+    date: "Dec 27, 2026",
+    tags: ["AI Safety", "Qwen3Guard", "Guardrails", "Security"]
+  },
+  {
+    num: "Part 9",
+    title: "Verification, Device Benchmarks, Log Privacy & Release Engineering",
+    slug: "09-testing-benchmarks-and-shipping-outside-the-store",
+    desc: "Unified JDK 25 (ADR-230), CI gate (GR-52), 1,511-probe benchmark (GR-40), OnePlus 7 Pro GR-42 / B12 / GR-34 device runs, rule-based LogPrivacyRegistryTest, and 29/32 guardrail progress.",
+    readingTime: "7 min read",
+    date: "Dec 27, 2026",
+    tags: ["Testing", "CI/CD", "Benchmarks", "Log Privacy"]
   }
 ];
 ---
@@ -67,13 +94,13 @@ const seriesArticles = [
   <!-- FEATURED SERIES -->
   <section class="card" style="margin-bottom: var(--space-12); padding: var(--space-8);">
     <div style="display: flex; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); flex-wrap: wrap;">
-      <span class="badge">Featured Series &bull; 6 Parts</span>
-      <span class="chip">Complete</span>
+      <span class="badge">Featured Series &bull; 9 Parts</span>
+      <span class="chip">Updated for v1.0.0</span>
     </div>
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-2);">
       <h2 style="font-size: var(--font-h2); margin: 0;">
         <a href="/posts/ai_playground_series/" style="text-decoration: none; color: inherit;">
-          Beyond the Model: Building a Private AI Playground
+          Beyond the Model: Building AI Playground v1.0.0
         </a>
       </h2>
       <a href="/posts/ai_playground_series/" class="btn btn-secondary" style="white-space: nowrap;">
@@ -82,7 +109,7 @@ const seriesArticles = [
       </a>
     </div>
     <p style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: var(--space-6);">
-      An in-depth 6-part engineering series exploring what it really takes to build an offline-first, on-device multimodal AI workstation for Android and iOS using Kotlin Multiplatform, C++20 / NDK, llama.cpp, and Google LiteRT.
+      A 9-part featurewise engineering series covering every major subsystem, incident, guardrail, and release decision behind AI Playground (<code>com.deardhruv.aiplayground</code>, v1.0.0 on Firebase App Distribution; v1.0.1 in dev).
     </p>
 
     <div class="layout-grid-2" style="gap: var(--space-3);">

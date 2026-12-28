@@ -1,0 +1,22 @@
+---
+import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import { getEntry, render } from 'astro:content';
+
+const post = await getEntry('posts', 'ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store');
+if (!post) {
+  throw new Error('Missing article 09 in posts collection');
+}
+const { Content } = await render(post);
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  date="Dec 27, 2026"
+  modifiedDate="Dec 28, 2026"
+  readingTime="7 min read"
+  tags={post.data.tags}
+  series={{ name: "Beyond the Model", part: 9, total: 9 }}
+>
+  <Content />
+</ArticleLayout>

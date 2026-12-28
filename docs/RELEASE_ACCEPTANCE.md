@@ -90,14 +90,14 @@ All requirements, constraints, and non-negotiables established in `plans/DEARDHR
 
 | Category | File / Path | Size (Uncompressed) | Size (Gzipped est.) | Budget | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CSS** | `components.css` | 12.55 KB | ~2.6 KB | — | Pass |
-| **CSS** | `design-system.css` | 7.55 KB | ~1.6 KB | — | Pass |
-| **CSS** | `typography.css` | 5.48 KB | ~1.3 KB | — | Pass |
-| **CSS** | `nav.css` | 4.26 KB | ~0.9 KB | — | Pass |
-| **CSS** | `layout.css` | 3.86 KB | ~0.8 KB | — | Pass |
+| **CSS** | `components.css` | 12.55 KB | ~2.6 KB | n/a | Pass |
+| **CSS** | `design-system.css` | 7.55 KB | ~1.6 KB | n/a | Pass |
+| **CSS** | `typography.css` | 5.48 KB | ~1.3 KB | n/a | Pass |
+| **CSS** | `nav.css` | 4.26 KB | ~0.9 KB | n/a | Pass |
+| **CSS** | `layout.css` | 3.86 KB | ~0.8 KB | n/a | Pass |
 | **CSS Total** | `/css/*.css` | **33.69 KB** | **~7.2 KB** | **< 45.0 KB** | **PASS** |
-| **JS** | `theme-init.js` | 0.40 KB | ~0.2 KB | — | Pass |
-| **JS** | `theme-toggle.js` | 2.09 KB | ~0.8 KB | — | Pass |
+| **JS** | `theme-init.js` | 0.40 KB | ~0.2 KB | n/a | Pass |
+| **JS** | `theme-toggle.js` | 2.09 KB | ~0.8 KB | n/a | Pass |
 | **JS Hydration** | `_astro/*.js` | **0.00 KB** | **0.00 KB** | **0.0 KB** | **PASS** |
 | **JS Total** | `/js/*.js` | **2.49 KB** | **~1.0 KB** | **< 5.0 KB** | **PASS** |
 

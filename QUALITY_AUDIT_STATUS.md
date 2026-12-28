@@ -3,10 +3,10 @@
 ## Current repository state
 - Framework/version: Astro 7.4.4 (`astro`), TypeScript 7.0.2 (`typescript`)
 - Node/package manager: Node 24, npm
-- Build command/output: `npm run build:astro` -> `dist/` (27 pages + 6 data/markdown mirrors)
+- Build command/output: `npm run build:astro` -> `dist/` (31 HTML documents, 27 Markdown mirrors, 99 total artifacts)
 - Deployment provider/environment: Netlify Global Edge CDN
-- Current branch/commit: `master` (`6f1e018`)
-- Last Audit Timestamp: 2026-12-28T09:06:21.432Z
+- Current branch/commit: `master` (`6b4a777`)
+- Last Audit Timestamp: 2026-12-28T11:27:48.454Z
 
 ## Completed Phases
 - [x] **Phase 0: Repository orientation and baseline preservation** - Recorded toolchain, 39 legacy routes, 87 tracked resources, 0 broken links - commit SHA `0d67f4f`
@@ -20,7 +20,7 @@
 - [x] **Phase 8: Low-end device and resource-use validation** - Pure static HTML pre-rendered on disk; 0 KB client runtime bundles; DOM elements < 600 per page
 - [x] **Phase 9: Network, caching and resilience** - 1-year immutable caching on assets; RFC 9110 content negotiation via Netlify Edge Functions
 - [x] **Phase 10: Security and privacy checks** - CSP, HSTS preload, X-Frame-Options DENY, zero credentials/private leaks, `rel="noopener noreferrer"` on external links (`npm run quality:security`)
-- [x] **Phase 11: SEO, feeds and discovery regression** - Sitemap 23 canonical routes, robots.txt AI agents, Schema.org Person/WebSite/TechArticle, llms.txt, MCP descriptors
+- [x] **Phase 11: SEO, feeds and discovery regression** - Sitemap 26 canonical routes, robots.txt AI agents, Schema.org Person/WebSite/TechArticle, llms.txt, MCP descriptors
 - [x] **Phase 12: Reporting, dashboards and scheduled audits** - Generated `reports/quality/latest/summary.json`, `quality-audit-report.md`, and `QUALITY_AUDIT_STATUS.md` (`npm run quality:report`)
 - [x] **Phase 13: Release gates and rollback readiness** - Comprehensive release candidate gate (`npm run quality:release`); rollback documentation in `docs/release/quality-release-and-rollback-checklist.md`
 
@@ -42,4 +42,4 @@
 - Owner/review date: Core Engineering / Release 2.1.0
 
 ## Next exact task
-- Maintain continuous audit monitoring on feature/portfolio branch.
+- Maintain continuous audit monitoring on `master` branch.

@@ -1,746 +1,90 @@
 +++
-title = "Part 1 - I Wanted the Model to Stay on the Phone"
-date = "2026-10-05T10:00:00+05:30"
-description = "Why running language models locally matters for privacy, exploring llama.cpp and ARM NEON acceleration, and the realities of moving beyond toy chat boxes."
-tags = ["Android", "iOS", "Kotlin Multiplatform", "On-Device AI", "LLM", "llama.cpp", "MediaPipe"]
-series = ["Beyond the Model"]
-[author]
-  name = "Dhruv Patel"
+title = "Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack"
+date = "2026-10-05"
+description = "Why I built AI Playground around on-device inference, how the 10 active Gradle modules connect llama.cpp v1.2.0, LiteRT 2.5.0, Apple MLX, and stable-diffusion.cpp, and how v1.0.0 keeps network access explicit."
+tags = ["Android", "iOS", "Kotlin Multiplatform", "On-Device AI", "llama.cpp", "LiteRT", "MLX"]
 +++
 
-# Beyond the Model: Building a Private AI Playground for Android & iOS
+The core constraint behind **AI Playground** (`com.deardhruv.aiplayground`, latest release **v1.0.0**, active development **v1.0.1**) has not changed since day one:
 
-## Part 1 - I Wanted the Model to Stay on the Phone
+> **The model should run on the user's phone, not on my server.**
 
-### The engineering journey of integrating established on-device AI runtimes into one multimodal mobile product - and everything it takes to make the pieces behave like a coherent system
+I did not write a new transformer engine or train a foundation model. AI Playground is an orchestration, safety, and mobile systems layer built on top of open runtimes: `llama.cpp`, GGML, Google AI Edge LiteRT / LiteRT-LM, `stable-diffusion.cpp`, and Apple MLX Swift.
 
-There was one constraint behind AI Playground that shaped almost every architectural decision that came after it:
+What changed between early prototypes and **v1.0.0** is how honestly the architecture handles real mobile limits: memory pressure, vendor GPU driver crashes, model verification, opt-in network features, and layered on-device safety.
 
-> **I did not want the core AI workflow to depend on a server.**
+## Why On-Device Inference Still Matters
 
-I want to be precise about what that means.
+Cloud inference hides latency, memory, and moderation behind an API key. Running weights locally changes every engineering trade-off:
 
-I did **not** build a new mobile inference engine. I did **not** invent a new way to execute transformer models on phones. The project stands on top of established work from the open-source and platform ecosystems - `llama.cpp`, GGML, Google AI Edge/LiteRT-LM, MediaPipe, Apple MLX, and other native technologies.
+- **Privacy by default:** Prompts, chat history, documents, reasoning traces, and generated images live in local SQLite storage. I operate no backend server that receives user content.
+- **Offline execution:** Airplane mode works for inference, document parsing, OCR, and history once a model is downloaded and verified.
+- **Device-bound economics:** There are no per-token billing walls or subscriptions, but every megabyte of RAM and every watt of battery matters.
+- **Explicit network boundaries:** Unlike early drafts that claimed zero network code existed anywhere, **v1.0.0** documents every optional online path clearly: Hugging Face Hub catalog search and downloads, pinned SHA-256 download of the on-device safety guard (`Qwen3Guard-Gen-0.6B`), opt-in live web search (DuckDuckGo, Wikipedia, Google News), opt-in system speech fallback, and opt-in Firebase diagnostics (all off by default).
 
-My job was different.
+## The v1.0.0 / v1.0.1 Toolchain & Engine Stack
 
-I wanted to take those building blocks and make them behave like **one application**.
+| Layer | Version / Component | Notes |
+| --- | --- | --- |
+| **App Identity** | `com.deardhruv.aiplayground` | **v1.0.0** (`vc_261227002`) on Firebase App Distribution; **v1.0.1** on `feature/1.0.1` |
+| **Platforms** | Android API 25–37 (`arm64-v8a`), iOS 18.2+ | 11 locales including RTL (`ar`) |
+| **Build Toolchain** | Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, CMP 1.13.0 | JetBrains JDK 25, `compileSdk 37.2`, NDK `30.0.16248370`, CMake `4.1.2` |
+| **GGUF Runtime** | `llama.cpp v1.2.0` (`b13368`, `e38ec7651`) | GGML `v1.3.0`; Vulkan/OpenCL/CPU on Android, Metal on iOS |
+| **LiteRT Runtimes** | LiteRT `2.5.0` (`litert-ynnpack`), LiteRT-LM `0.21.0` | `.task`, `.litertlm`, and multi-graph Bonsai 4B image synthesis |
+| **Apple Silicon** | `mlx-swift-lm` `2.31.3` + Core ML | Native Metal GPU LLM and image execution on iOS |
+| **Image Engine** | `stable-diffusion.cpp` (`master-982-0518b34`) | `libsd_jni.so` in `:gpu_engine` |
+| **Persistence** | SQLDelight `2.4.1` (migrations `1–13`) + Android Keystore / iOS Keychain | Optional HF token encrypted at rest |
 
-That meant answering the questions that only appear once you move from “model demo” to “mobile product”:
+## Multi-Engine Routing Architecture
 
-```text
-Which runtime should handle this model?
-
-Does this model actually support the requested input?
-
-Can this device safely load it?
-
-What happens when acceleration fails?
-
-How do I keep native work away from the UI thread?
-
-What happens if the user switches models mid-operation?
-
-How do I make Android and iOS feel like themselves
-without duplicating the entire application?
-```
-
-That is where the project became interesting.
-
----
-
-# 1. The promise is simple. The engineering is not
-
-From a user's point of view, the experience sounds almost boring:
+No single runtime covers every model format or chipset well. Each format routes to a dedicated native bridge behind shared Kotlin Multiplatform contracts.
 
 ```mermaid
 flowchart TD
-    A["Install application"] --> B["Download model"] --> C["Turn off network"] --> D["Start conversation"] --> E["Receive answer"]
+    UI["Compose Multiplatform UI (11 Locales + RTL)"] --> GW["ContentSafetyGateway (Rules + Policy A3 Guard)"]
+    GW --> Router["Model Runtime Router"]
+    Router -->|"GGUF (Android)"| LlamaA["llama.cpp v1.2.0 JNI (Vulkan / OpenCL / CPU)"]
+    Router -->|"GGUF (iOS)"| LlamaI["llama.xcframework (Metal GPU)"]
+    Router -->|".task / .litertlm"| LiteRT["LiteRT-LM 0.21.0"]
+    Router -->|"Safetensors (iOS)"| MLX["mlx-swift-lm 2.31.3 (Metal)"]
+    Router -->|"SD-Turbo / Bonsai 4B"| Img["stable-diffusion.cpp + LiteRT 2.5.0 Multi-Graph"]
 ```
 
-The repository makes the offline-first boundary explicit.
+## Curated Catalog & Format Reality
 
-The inference path is local:
+The app ships a verified catalog of **50 curated LLM and vision entries** across GGUF, MLX 4-bit, `.litertlm`, and `.task` formats (including `SmolLM2 135M/360M`, `Qwen2.5 0.5B/1.5B/7B`, `Llama 3.2 1B/3B`, `Llama 3.1 8B`, `Gemma 3 1B/4B`, `Gemma 4 E2B`, `DeepSeek-R1-Distill-Qwen 1.5B/7B`, `Phi-4 Mini`, `Ministral 3B`, `Mistral 7B`, `OLMoE 1B-7B`, `SmolVLM2 500M/2.2B`, `VibeThinker 1.5B`, and `FunctionGemma 270M`), plus **3 curated SFW image model families** (`SD-Turbo Q8_0`, `SD3 Medium MLX`, and `Bonsai Image Ternary 4B` at 256/512).
 
-```mermaid
-flowchart TD
-    Prompt["Prompt"] --> App["Shared application logic"]
-    App --> Runtime["Selected local runtime"]
-    Runtime --> Native["Native inference"]
-    Native --> Response["Local response / history"]
-```
+Users can also search Hugging Face Hub live or import local `.gguf`, `.litertlm`, or `.task` files via the Storage Access Framework. Every download and import passes SHA-256 verification and uncensored-model screening before it can run.
 
-The internet-enabled pieces are separated from inference:
+## Gradle Module Layout
 
-```mermaid
-flowchart TD
-    Network["Network"] --> Discovery["Model discovery"]
-    Network --> Download["Model download"]
-    Network --> Search["Live Hugging Face search"]
-    Network --> Other["Other explicitly allowed surfaces"]
-```
+I split the repository into **10 active Gradle subprojects** in `settings.gradle.kts` so UI, native engines, document parsing, and tests stay bounded:
 
-That separation is more important than the phrase “offline”.
+- **`:shared`**: Domain models, SQLDelight database (`2.4.1`), repositories, safety gateway, curated catalogs, and shared UI primitives.
+- **`:features:chat`, `:features:discover`, `:features:settings`, `:features:diagnostics`, `:features:attachment`, `:features:navigation`**: Feature-scoped MVI stores and screens.
+- **`:gpu_engine`**: Standalone native C++ image engine (`libsd_jni.so`) and GPU backend packaging.
+- **`:composeApp`**: Android host (`MainActivity`, `ProcessTextActivity`, manifest, Firebase wiring).
+- **`:testing`**: Shared fakes, mocks, and dispatchers across feature modules.
 
-A product can call itself local while still quietly sending data through a logging service, a fallback endpoint, a remote parser, or a convenience API.
+Additional modules sit outside the default build graph: **`:baselineprofile`** (loaded conditionally when generating profiles or in Android Studio), **`:whisper-stt`** (commented out in `settings.gradle.kts`, deferred to `v2.0.0`), **`buildSrc`** (centralized `AppConfig.kt`), and **`iosApp`** (SwiftUI/Metal host linking `mlx-swift-lm` and `llama.xcframework`).
 
-I wanted the architecture to make accidental data movement harder.
+## Key Trade-Offs Up Front
 
----
+1. **Multiple runtimes mean larger engineering surface:** Maintaining JNI, Swift bridges, and LiteRT together costs real build complexity, especially around Android/Java 25 bytecode upgrades and iOS linker RAM (`4 GB` in `ADR-230`).
+2. **Safety is a runtime system, not a policy doc:** Moving to a local app did not remove the need for abuse prevention. Parts 7 and 8 cover the November 2026 Play suspension and how I built an on-device guard stack.
+3. **Device diversity breaks assumptions:** A model that runs comfortably on a flagship phone can trigger Android's Low Memory Killer or crash a vendor Vulkan driver on a 6 GB device.
 
-# 2. I needed Android and iOS to share the right things
+## Series Navigation
 
-The project uses **Kotlin Multiplatform** and **Compose Multiplatform**, but I never wanted “multiplatform” to mean “pretend both platforms are identical”.
+- **Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack**
+- [Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision](./02-the-day-a-chat-box-became-a-document-engine.md)
+- [Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation](./03-the-model-was-fine-the-phone-wasnt.md)
+- [Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models](./04-i-put-an-image-generator-inside-the-phone.md)
+- [Part 5: Multi-Module Clean Architecture, MVI & Platform UX](./05-at-some-point-i-stopped-building-a-chat-app.md)
+- [Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence](./06-pushing-mobile-hardware-to-the-edge.md)
+- [Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](./07-the-suspension-and-the-relaunch-as-local-core.md)
+- [Part 8: Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232](./08-layered-on-device-content-safety-and-guard-policy-a3.md)
+- [Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering](./09-testing-benchmarks-and-shipping-outside-the-store.md)
 
-The architecture is closer to:
-
-```mermaid
-flowchart TD
-    subgraph KMP["Shared KMP"]
-        Domain["Domain"]
-        Data["Data"]
-    end
-    KMP --> Boundaries["Runtime boundaries"]
-    Boundaries --> Android["Android<br/><b>Kotlin / C++</b>"]
-    Boundaries --> iOS["iOS<br/><b>Swift / Metal</b>"]
-```
-
-The shared layer is responsible for:
-
-```text
-models
-use cases
-repositories
-policies
-state
-feature contracts
-```
-
-Platform code owns things that actually depend on the operating system or native acceleration stack.
-
-That is the line I keep coming back to:
-
-> **Share the decision. Keep the hardware-specific execution native.**
-
----
-
-# 3. The first abstraction I cared about was the runtime boundary
-
-Once the app had more than one way to execute a model, the UI could no longer be allowed to know all of them.
-
-I did not want:
-
-```kotlin
-if (model.isLlamaCpp()) {
-    // llama-specific UI logic
-} else if (model.isMediaPipe()) {
-    // MediaPipe-specific UI logic
-} else if (model.isMLX()) {
-    // MLX-specific UI logic
-}
-```
-
-That kind of condition spreads everywhere.
-
-Instead, the project converged on a common runtime contract.
-
-A simplified version is:
-
-```kotlin
-interface LocalModelRuntime {
-
-    val loadedModel: StateFlow<LoadedModel?>
-
-    suspend fun load(
-        model: LocalModelRef
-    ): Result<ModelLoadInfo>
-
-    fun generate(
-        request: GenerationRequest
-    ): Flow<GenerationEvent>
-
-    suspend fun cancel()
-
-    suspend fun unload()
-}
-```
-
-The UI asks for:
-
-```text
-load
-generate
-cancel
-unload
-```
-
-The runtime implementation decides how those operations are actually performed.
-
----
-
-# 4. That does not mean the runtimes are interchangeable
-
-The abstraction hides implementation details.
-
-It does **not** erase real capability differences.
-
-The current project integrates runtime families including:
-
-```text
-Android
--------
-GGUF -> llama.cpp / GGML
-.task / .litertlm -> LiteRT-LM / MediaPipe
-LiteRT multi-graph -> image generation
-stable-diffusion.cpp -> GGUF image models
-
-iOS
----
-llama.cpp / Metal path
-Apple MLX
-Core ML
-```
-
-The application has to know which path is appropriate.
-
-That led to one of the most useful concepts in the project:
-
-> **A model is not “supported” just because the file downloaded successfully.**
-
----
-
-# 5. Model support became a capability problem
-
-I started thinking of a model as a tuple of properties:
-
-```mermaid
-flowchart TD
-    Model["Model"]
-    Model --> F["Format"]
-    Model --> A["Architecture"]
-    Model --> M["Modality"]
-    Model --> R["Runtime"]
-    Model --> P["Platform"]
-    Model --> C["Companion artifacts"]
-    Model --> Req["Minimum runtime requirements"]
-    Model --> Res["Resource profile"]
-```
-
-A model can be:
-
-```text
-GGUF                 = yes
-Android              = yes
-llama.cpp             = yes
-vision                = no
-```
-
-or:
-
-```text
-.task                 = yes
-MediaPipe runtime     = yes
-text                  = yes
-image input           = no
-```
-
-Or even:
-
-```text
-architecture supported
-runtime available
-companion file missing
-```
-
-The last case is particularly important.
-
-The UI needs to know before it sends the user into a native error path.
-
----
-
-# 6. Capability detection belongs below the UI
-
-The application has Android-side inspectors for GGUF and LiteRT-related artifacts.
-
-The broader architecture looks like:
-
-```mermaid
-flowchart TD
-    Artifact["Model artifact"] --> Inspection["Binary / metadata inspection"]
-    Inspection --> Report["Capability report"]
-    Report --> Resolver["Runtime resolver"]
-    Resolver --> UI["UI"]
-```
-
-A simplified data structure:
-
-```kotlin
-data class ModelCapabilityReport(
-    val textInput: Boolean,
-    val imageInput: Boolean,
-    val audioInput: Boolean,
-    val supportedRuntimes: Set<Backend>,
-    val platformSupported: Boolean,
-    val missingArtifacts: List<String>
-)
-```
-
-The actual project goes deeper than this example, but the principle is the important part.
-
-**Capability is data.**
-
-It should not be duplicated as assumptions in five screens.
-
----
-
-# 7. Memory turned out to be the next abstraction
-
-The next surprise was how misleading model file size can be.
-
-If a model artifact is:
-
-```text
-2 GB on disk
-```
-
-the application should not make a decision from:
-
-```kotlin
-if (fileSize < availableRam)
-```
-
-The runtime also needs:
-
-```text
-weights
-+ KV cache
-+ native overhead
-+ temporary allocations
-+ accelerator buffers
-+ multimodal components
-+ application pressure
-```
-
-So the application has a model-memory estimation layer.
-
-Conceptually:
-
-```kotlin
-estimatedPeakBytes =
-      weightBytes
-    + kvCacheBytes
-    + runtimeOverheadBytes
-    + modalityOverheadBytes
-    + safetyMarginBytes
-```
-
-This is an **admission heuristic**, not a promise that the native allocator will use exactly that amount.
-
-The job of the admission layer is:
-
-> **Do I have enough evidence to start this expensive operation safely?**
-
----
-
-# 8. mmap changed how I thought about model files
-
-For large native model artifacts, memory mapping is useful because it changes the relationship between:
-
-```text
-storage
-virtual address space
-resident memory
-```
-
-The conceptual difference is:
-
-```mermaid
-flowchart LR
-    subgraph ReadAll["Read-all approach"]
-        direction TB
-        F1["file"] --> B1["large memory buffer"]
-    end
-    subgraph MMap["mmap approach"]
-        direction TB
-        F2["file"] --> R2["mapped address range"]
-        R2 --> P2["pages become resident as needed"]
-    end
-```
-
-This does not make memory pressure disappear.
-
-It does make it possible to reason more accurately about **file size versus actual resident pages**.
-
----
-
-# 9. GPU acceleration is another integration layer
-
-The Android GGML integration uses a modular backend layout.
-
-The project packages a baseline CPU/native stack and loads acceleration backends dynamically.
-
-The intended backend order is:
-
-```mermaid
-flowchart TD
-    Vulkan["Vulkan<br/><i>Preferred accelerated path</i>"]
-    OpenCL["OpenCL<br/><i>Fallback accelerated path</i>"]
-    CPU["CPU<br/><i>Final stable fallback</i>"]
-    Vulkan -->|fallback| OpenCL
-    OpenCL -->|fallback| CPU
-```
-
-That is a project-level decision.
-
-It is not an attempt to replace the GPU runtimes themselves.
-
-The useful engineering work is in deciding:
-
-```text
-when to use
-when to fall back
-how to detect failure
-how to keep the application alive
-```
-
----
-
-# 10. Why I classified failures
-
-This became important very quickly.
-
-Consider these two errors:
-
-```text
-GPU initialization failed
-```
-
-and:
-
-```text
-not enough memory
-```
-
-They both mean:
-
-```text
-load failed
-```
-
-but they are not the same problem.
-
-The first may reasonably trigger:
-
-```text
-Vulkan -> OpenCL -> CPU
-```
-
-The second often should not.
-
-If RAM is the limiting factor, trying a different GPU backend does not magically create RAM.
-
-So the routing logic is intentionally reason-aware:
-
-```kotlin
-for (backend in candidateBackends) {
-
-    val result = runtimeFor(backend).load(model)
-
-    if (result.isSuccess) {
-        return result
-    }
-
-    if (result.isInsufficientMemory()) {
-        return result
-    }
-}
-
-return lastFailure
-```
-
-That small distinction eliminates a surprising amount of pointless retry behavior.
-
----
-
-# 11. Native code is a boundary, not a magic escape hatch
-
-The Android app has native C++ integration around llama.cpp and a separate native image-generation module.
-
-The conceptual stack is:
-
-```mermaid
-flowchart TD
-    Kotlin["Kotlin"] --> JNI["JNI"]
-    JNI --> CPP["C / C++"]
-    CPP --> Runtime["Third-party inference runtime"]
-    CPP --> Backend["Accelerator backend"]
-```
-
-Once a feature crosses JNI, I need to think about:
-
-```text
-ownership
-lifecycle
-threading
-cancellation
-error mapping
-resource cleanup
-process crashes
-```
-
-I learned to treat every native context like a resource with an explicit lifecycle:
-
-```mermaid
-flowchart TD
-    Load["load"] --> Resident["resident"]
-    Resident --> Generate["generate"]
-    Resident --> Cancel["cancel"]
-    Resident --> Unload["unload"]
-```
-
-The UI should never own that lifecycle directly.
-
----
-
-# 12. Why I kept heavy work away from the main thread
-
-The project has an explicit concurrency model:
-
-```mermaid
-flowchart TD
-    UI["UI"] --> Store["MVI Store"]
-    Store --> UseCase["Use Case"]
-    UseCase --> Repo["Repository / Runtime"]
-    Repo --> IO["Dispatchers.IO"]
-    Repo --> Default["Dispatchers.Default"]
-```
-
-Heavy work includes:
-
-```text
-file reads
-SHA-256 verification
-model inspection
-database queries
-document parsing
-native inference dispatch
-image decoding
-generation orchestration
-```
-
-A simple example:
-
-```kotlin
-viewModelScope.launch {
-
-    val result = withContext(Dispatchers.IO) {
-        repository.inspectModel(modelPath)
-    }
-
-    state.update {
-        it.copy(model = result)
-    }
-}
-```
-
-The point is not “always use IO”.
-
-The point is:
-
-> **Do not make the UI thread your accidental systems-processing thread.**
-
----
-
-# 13. Streaming needs pacing too
-
-A native model can produce a lot of tiny generation events.
-
-The UI does not need to render each event as a separate expensive state transition.
-
-The project keeps a dedicated generation coordinator that coalesces updates at roughly a **65 ms UI cadence** and uses longer watchdog windows for stalled generation.
-
-Conceptually:
-
-```mermaid
-flowchart TD
-    Events["Native events"] --> Coalesce["Coalesce (~65ms)"]
-    Coalesce --> StateFlow["StateFlow"]
-    StateFlow --> Compose["Compose"]
-```
-
-That is a small detail with a large effect on perceived performance.
-
----
-
-# 14. I wanted failure to be understandable
-
-One of the first product lessons was that:
-
-```text
-"Load failed"
-```
-
-is almost useless.
-
-A better message tells the user what happened:
-
-```text
-This model is estimated to exceed the device's safe
-memory budget at the selected context length.
-
-Try:
-- a smaller quantization
-- a shorter context
-- unloading the current model
-```
-
-The engineering policy becomes part of the UX.
-
-That is something I want AI applications to do more often.
-
----
-
-# 15. What the first version changed in my thinking
-
-I started with:
-
-```text
-chat screen
-+
-local model
-```
-
-I ended up with:
-
-```text
-chat
-+
-runtime contracts
-+
-model capability inspection
-+
-memory admission
-+
-hardware diagnostics
-+
-native boundaries
-+
-persistence
-+
-MVI
-+
-KMP
-```
-
-The model was still the important dependency.
-
-But the **application around it had become the real system**.
-
-And that led to the next question:
-
-> What happens when the input is not text?
-
-**A PDF.**
-
-**A spreadsheet.**
-
-**A screenshot.**
-
-**A photo.**
-
-That is where the next phase started.
-
----
-
-# Build this yourself
-
-## Project 1 - Offline Pocket LLM
-
-Do not start with a giant model.
-
-Start with:
-
-```text
-one GGUF
-one runtime
-one chat screen
-local persistence
-streaming
-cancel
-unload
-```
-
-Instrument:
-
-```text
-time to first token
-tokens / second
-load time
-peak process memory
-UI frame stability
-```
-
-Run the same test on CPU and accelerated paths.
-
-The exercise is not to beat a server.
-
-It is to understand what your device is actually doing.
-
----
-
-## Project 2 - Capability-aware model catalog
-
-Build a model details screen that answers:
-
-```text
-Can this model:
-    run on this device?
-    use this runtime?
-    accept this input?
-    fit the current memory budget?
-    find all required artifacts?
-```
-
-Make the UI derive its attachment controls from this report.
-
-That single project teaches an important product lesson:
-
-> **The UI should reflect runtime truth, not just model metadata.**
-
----
-
-# What I want to measure next
-
-I still want better answers for:
-
-```text
-How should thermal state affect runtime choice?
-
-How much should battery state affect model selection?
-
-How accurate can memory admission become without being expensive?
-
-At what point is a smaller model with smarter retrieval
-better than a larger model with a giant context?
-```
-
-Those questions belong in the next layers of the platform.
-
----
-
-## The Complete Series
-
-- **Part 1 - I Wanted the Model to Stay on the Phone**
-- [Part 2 - The Day a Chat Box Became a Document Engine](./02-the-day-a-chat-box-became-a-document-engine.md)
-- [Part 3 - The Model Was Fine. The Phone Wasn't.](./03-the-model-was-fine-the-phone-wasnt.md)
-- [Part 4 - I Put an Image Generator Inside the Phone](./04-i-put-an-image-generator-inside-the-phone.md)
-- [Part 5 - At Some Point I Stopped Building a Chat App](./05-at-some-point-i-stopped-building-a-chat-app.md)
-- [Part 6 - Pushing Mobile Hardware to the Edge](./06-pushing-mobile-hardware-to-the-edge.md)
-
-**Next: [Part 2 - The Day a Chat Box Became a Document Engine](./02-the-day-a-chat-box-became-a-document-engine.md)**
-
-**Project:** AI Playground  
-**Website:** https://deardhruv.com  
-**Repository:** Private codebase  
-**Availability & Legal:** [AI Playground — Direct Distribution & Legal](/other/ai-playground/)
-
+**Project:** AI Playground (`com.deardhruv.aiplayground`)  
+**Availability & Legal:** [AI Playground: Direct Distribution & Legal](/other/ai-playground/)

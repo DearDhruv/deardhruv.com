@@ -2,7 +2,7 @@
 
 **Document:** `docs/performance/recurring-audits.md`  
 **Date:** November 2, 2026  
-**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` — Phase 12  
+**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` (Phase 12)  
 
 ---
 

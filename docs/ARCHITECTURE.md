@@ -20,7 +20,7 @@ deardhruv.com/
 │   ├── about.md              # Profile markdown
 │   ├── portfolio.md          # Flagship engineering systems
 │   ├── projects.md           # Technical case studies
-│   ├── posts/                # Technical articles and 6-part AI Playground series
+│   ├── posts/                # Technical articles and 9-part AI Playground series
 │   └── other/                # Privacy policies and legal agreements
 ├── src/                      # Component-driven Astro implementation
 │   ├── components/           # Reusable UI primitives (SiteHeader, SiteFooter, Card, Badge, etc.)
@@ -35,7 +35,7 @@ deardhruv.com/
 │   │   ├── components.css    # Accessible buttons, cards, badges, chips, skip-link
 │   │   └── nav.css           # Responsive navigation header, brand identity, drawers
 │   ├── js/                   # Micro-scripts (theme toggle, theme init; < 5 KB total)
-│   ├── images/               # Optimized WebP/JPEG avatars and diagrams
+│   ├── images/               # Avatars and product icons/artwork (Local Core, VelociHue, Open Store)
 │   ├── resume.pdf            # Professional résumé download
 │   ├── llms.txt              # Machine-readable context for AI models (RFC standard)
 │   ├── llms-full.txt         # Full corpus export for AI assistants

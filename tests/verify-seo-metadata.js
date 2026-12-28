@@ -91,7 +91,7 @@ if (fs.existsSync(rssPath)) {
   assert(rss.includes('<channel>'), 'index.xml contains channel container');
   assert(rss.includes('<atom:link href="https://deardhruv.com/index.xml"'), 'index.xml has atom self link');
   assert(rss.includes('<item>'), 'index.xml contains syndicated post items');
-  assert(rss.includes('Part 6 - Pushing Mobile Hardware to the Edge'), 'index.xml includes flagship series posts');
+  assert(rss.includes('Part 6: Speculative Turbo, On-Demand GPU Backends') && rss.includes('Part 9: Verification, Device Benchmarks'), 'index.xml includes flagship series posts');
 }
 
 // 4. Audit Representative HTML Pages for SEO, OpenGraph & JSON-LD

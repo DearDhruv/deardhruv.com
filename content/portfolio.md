@@ -41,7 +41,7 @@ This portfolio separates my **independent engineering products** from **selected
 
 An on-device multimodal AI workstation (`com.deardhruv.aiplayground`, v1.0.0 released, v1.0.1 in dev) running open LLMs (`Llama 3.2`, `Gemma 3`, `Qwen2.5`, `DeepSeek R1 Distill`, `Mistral`, `Phi-4 Mini`, `OLMoE`, `SmolVLM2 500M`) and curated diffusion models (`SD-Turbo`, `SD3 Medium`, `Bonsai Image Ternary 4B`) directly on mobile silicon.
 
-No longer distributed on Google Play — Android builds ship directly via **Firebase App Distribution** (`ai-playground-deardhruv`) with 18+ age assurance, Policy A3 guard checks (`Qwen3Guard-Gen-0.6B`), a runtime Content safety toggle (minors floor always on), a 5,026-hash / 322-repo import denylist, and visible `"AI Generated"` provenance marks.
+No longer distributed on Google Play. Android builds ship directly via **Firebase App Distribution** (`ai-playground-deardhruv`) with 18+ age assurance, Policy A3 guard checks (`Qwen3Guard-Gen-0.6B`), a runtime Content safety toggle (minors floor always on), a 5,026-hash / 322-repo import denylist, and visible `"AI Generated"` provenance marks.
 
 - **Multi-Engine On-Device Runtimes:** Runs GGUF models via high-performance `llama.cpp` JNI bindings with dynamic multi-binary `LlamaEngineLoader` (OpenCL/Vulkan GPU routing on Android and native Metal GPU on iOS), Safetensors models via Apple MLX Swift on iOS, and MediaPipe `.task` models.
 - **Dual-Model Speculative Turbo Decoding:** Couples compact companion draft models (e.g. Qwen 2.5 0.5B) with target models (e.g. Llama 3.2 1B). Dynamic draft context capping and KV cache session pre-warming double decoding throughput on local mobile silicon without VRAM exhaustion.
@@ -50,7 +50,7 @@ No longer distributed on Google Play — Android builds ship directly via **Fire
 - **Pure-KMP Document Parsing Engine:** Offline semantic extraction across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression without external binaries or cloud services.
 - **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device speech-to-text, and 11 localized languages with native RTL support.
 
-👉 **Artifacts & Links:** [Join Android Testing (Firebase)](https://appdistribution.firebase.dev/i/a2446262425ddbc3) &middot; [Distribution, Safety & Legal](/other/ai-playground/) &middot; [6-Part Engineering Blog Series](/posts/ai_playground_series/)
+👉 **Artifacts & Links:** [Join Android Testing (Firebase)](https://appdistribution.firebase.dev/i/a2446262425ddbc3) &middot; [Distribution, Safety & Legal](/other/ai-playground/) &middot; [9-Part Engineering Blog Series](/posts/ai_playground_series/)
 
 ---
 
@@ -79,9 +79,9 @@ A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose
 ### 3. Open Store - TV Apps & Launcher for Android TV
 **Role:** Author & Lead Engineer  
 **Tech:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
-**Status:** Live on Google Play (v1.0.7 Production, Build 14; v1.0.8 / Build 15 in dev) &middot; Exclusively for Android TV & Google TV
+**Status:** v1.0.8 (Build 15, tagged on `main` / `tv:internal`, moving to production; v1.0.9 in dev) &middot; Exclusively for Android TV & Google TV
 
-A fast, clean companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices, providing an instant gateway to open the Google Play Store, manage installed apps, monitor storage health, and navigate living-room settings with **no advertisements** and transparent Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out switch in `v1.0.8`).
+A fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV, providing an instant gateway to open the Google Play Store, manage installed apps, monitor storage health, and navigate living-room settings with **no advertisements** and transparent Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out switch).
 
 - **Google Play Store Gateway:** Instant 1-click shortcut to launch the official Google Play Store on Android TV and Google TV devices where the store icon is hidden or buried by the system launcher.
 - **My TV Apps Drawer & Instant Remote Search:** High-resolution 2D grid displaying all installed TV and system applications with real-time D-pad remote search, 3-way smart sorting (A-Z/Z-A, Recently Installed, Recently Updated), and bloatware app hiding.
@@ -91,7 +91,7 @@ A fast, clean companion, smart launcher, and app hub engineered specifically for
 - **10 OLED Dark Themes & Top 10 Languages:** Hand-crafted dark palettes tailored for OLED living-room screens, localized in English, Spanish, Hindi, German, French, Japanese, Portuguese, Russian, Arabic (RTL), and Simplified Chinese with automatic TV system language detection and RTL-aware horizontal traversal (`rtlFocusProperties`).
 - **100% Fluid D-Pad Navigation & Zero Focus Traps:** Engineered strictly for remote controls with focus memory, 2D traversal, deterministic default active selection on fresh launch, seamless focus preservation on warm resume, smooth press scale damping (`0.98f`), trailing long-press release defusing, and column-proportional hero-to-shelf routing.
 - **Adaptive Low-RAM Engine & Memory Trimming:** Automatic gradient bypass and zero-scale focus on budget TV hardware; cooperative OS memory pressure trimming (`onTrimMemory`), running at 57 MB PSS standard and 52 MB PSS in low-RAM mode on 4K TV.
-- **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out toggle (`v1.0.8`). In-app `WebView` has been replaced by a native Compose `LegalScreen` (saving ~35 MB PSS / ~80 MB RSS), alongside reorderable favorites, live `PackageChangeObserver` refresh, persisted drawer sort, and Auto Backup scoped to `openstore_preferences.xml`.
+- **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out toggle. In-app `WebView` has been replaced by a native Compose `LegalScreen` (saving ~35 MB PSS / ~80 MB RSS), alongside reorderable favorites, live `PackageChangeObserver` refresh, persisted drawer sort, and Auto Backup scoped to `openstore_preferences.xml`.
 
 👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore) &middot; [Open Store Legal & Privacy](/other/open-store-app/)
 
@@ -198,7 +198,7 @@ I regularly speak at Google Developer Group (GDG) DevFest conferences and techni
 
 - **Hands-On Architecture:** Guiding engineering teams through multi-module Gradle modularization, unidirectional data flow, and modern Android/KMP migration patterns.
 - **Open-Source Contribution:** Active contributor and maintainer across mobile and multiplatform ecosystems on GitHub ([@DearDhruv](https://github.com/DearDhruv)).
-- **Technical Writing:** Author of the six-part engineering series [Beyond the Model](/posts/ai_playground_series/), covering on-device AI runtimes, memory guardrails, and mobile hardware acceleration.
+- **Technical Writing:** Author of the nine-part engineering series [Beyond the Model](/posts/ai_playground_series/), covering on-device AI runtimes, memory guardrails, Policy A3 content safety, and mobile release engineering.
 
 ---
 

@@ -1,7 +1,7 @@
 # Test and Audit Coverage Matrix
 
 **Date:** 1 November 2026  
-**Specification:** `plans/DEARDHRUV_CURRENT_WEBSITE_DEEP_AUDIT_AND_EMPLOYER_PORTFOLIO_EXECUTION_PLAN.md` — Phase 0, Task 0.3  
+**Specification:** `plans/DEARDHRUV_CURRENT_WEBSITE_DEEP_AUDIT_AND_EMPLOYER_PORTFOLIO_EXECUTION_PLAN.md` (Phase 0, Task 0.3)  
 
 ---
 

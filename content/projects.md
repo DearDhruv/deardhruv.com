@@ -14,7 +14,7 @@ This page documents selected engineering case studies across **independent produ
 
 <img src="/images/ai-playground-feature.png" alt="AI Playground Local Core feature graphic showing Private AI, on-device LLM chat, vision, and Local Image Studio" width="1024" height="500" style="width: 100%; max-inline-size: 1024px; height: auto; border-radius: 12px; display: block; margin: 1rem 0;" />
 
-**Tagline:** *"Private AI. Right on device."* — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.  
+**Tagline:** *"Private AI. Right on device."*: 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.  
 **Summary:** A local-first mobile workstation rebranded with the original **Local Core** visual identity (`#E2E8F0` silver-slate silicon bezel + cobalt isometric prism `#60A5FA` / `#2563EB` / `#1E40AF` on obsidian radial backdrop) that runs multimodal LLMs and curated diffusion models on phones by default, with optional network features and off-by-default diagnostics.  
 **Requirements:** Android 7.1+ (`minSdk 25`, `targetSdk 37`, `arm64-v8a`) · RAM: 4 GB+ (lightweight text), 6–8 GB+ recommended (1B–3B & SD-Turbo), 8–12 GB+ (4B–8B & Bonsai 4B) · 3–6 GB free storage · 11 languages (RTL supported) · iOS 18.2+ in development.  
 **Role:** Director & Lead Engineer &middot; **Status:** v1.0.0 Released via Firebase App Distribution (v1.0.1 in dev) &middot; Direct Management via deardhruv.com &middot; **18+** only &middot; iOS in development  
@@ -65,14 +65,14 @@ flowchart TD
 2. **Dual-Model Speculative Turbo Decoding:** Paired lightweight companion draft models (e.g. Qwen 2.5 0.5B) with target models (e.g. Llama 3.2 1B). Dynamic draft context capping (`std::min(2048u, ...)`) and KV cache session pre-warming produced a measured **2x decoding throughput improvement** on local silicon without exhausting VRAM.
 3. **Defensive `fork()` Child Process Sandbox:** To prevent vendor GPU driver bugs from crashing the application, native driver probing runs inside an isolated child process with a 3000ms non-blocking watchdog and `kill(pid, SIGKILL)` fallback. If the driver faults, the child process exits cleanly while the host UI remains responsive.
 4. **Pure-KMP Document Parsing Engine:** Extracts structured text across 25+ file formats (TXT, LOG, MD, CSV, TSV, JSON, XML, YAML, DOCX, DOC, XLSX, XLS, PPTX, PPT, RTF, ODT, ODS, ODP) using pure RFC 1951 Deflate decompression, avoiding third-party native binaries or external web services.
-5. **On-Device Diffusion & Bonsai Image Ternary 4B:** Local text-to-image synthesis supporting 16 curated models across Android (LiteRT multi-graph, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML), with 4-step synthesis via Bonsai Image Ternary 4B (FLUX.2-klein quantized to 1.58-bit/2-bit ternary weights) and W3C PNG `tEXt` chunk attribution metadata.
+5. **On-Device Diffusion & Bonsai Image Ternary 4B:** Local text-to-image synthesis using curated SFW-only model families (`SD-Turbo Q8_0`, `SD3 Medium`, and `Bonsai Image Ternary 4B / FLUX.2-klein`) across Android (LiteRT multi-graph, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML), with 4-step synthesis, fail-closed dual pixel safety checks, visible `"AI Generated"` corner mark, and PNG/IPTC provenance metadata.
 6. **Context Intelligence & System Integration:** System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, on-device touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
 7. **On-Device Activity Ledger:** Tracks local usage milestones via SQLDelight with no remote telemetry unless diagnostics are explicitly opted into.
 
 #### Links & Artifacts
 - **Android Testing (Firebase App Distribution):** [Join AI Playground Testing](https://appdistribution.firebase.dev/i/a2446262425ddbc3) (`18+` only)
 - **Distribution & Legal Status:** [AI Playground Direct Distribution, Safety & Legal](/other/ai-playground/)
-- **Technical Series:** [Beyond the Model 6-Part Engineering Series](/posts/ai_playground_series/)
+- **Technical Series:** [Beyond the Model 9-Part Engineering Series](/posts/ai_playground_series/)
 
 ---
 
@@ -105,7 +105,7 @@ Cross-platform toolkits often struggle with consistent high-framerate rendering 
 ### 3. Open Store - TV Apps & Launcher for Android TV
 
 **Summary:** A lightweight, privacy-first companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices.  
-**Role:** Author & Lead Engineer &middot; **Status:** Live on Google Play (v1.0.7 Production, Build 14; v1.0.8 / Build 15 in dev) &middot; Exclusively for Android TV & Google TV  
+**Role:** Author & Lead Engineer &middot; **Status:** v1.0.8 (Build 15, tagged on `main` / `tv:internal`, moving to production; v1.0.9 in dev) &middot; Exclusively for Android TV & Google TV  
 **Stack:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Android 17, Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
 
 #### The Problem
@@ -120,8 +120,8 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 6. **10 OLED Dark Themes & Top 10 Languages:** Hand-crafted dark palettes tailored for OLED living-room screens, localized in English, Spanish, Hindi, German, French, Japanese, Portuguese, Russian, Arabic (RTL), and Simplified Chinese with automatic TV system language detection and RTL-aware horizontal traversal (`rtlFocusProperties`).
 7. **100% Fluid D-Pad Navigation & Zero Focus Traps:** Focus memory, 2D traversal, deterministic default active selection on fresh launch, seamless focus preservation on warm resume, smooth press scale damping (`0.98f`), trailing long-press release defusing, and column-proportional hero-to-shelf routing.
 8. **Adaptive Low-RAM Engine & Memory Trimming:** Automatic gradient bypass and zero-scale focus on budget TV hardware; cooperative OS memory pressure trimming (`onTrimMemory`), running at 57 MB PSS standard and 52 MB PSS in low-RAM mode on 4K TV.
-9. **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out switch (`v1.0.8`) that disables collection and clears pending queues. In-app `WebView` has been completely removed in favor of a native Compose `LegalScreen` reading bundled snapshots (saving ~35 MB PSS / ~80 MB RSS and 24 Binder IPC channels).
-10. **Live Refresh, Reorderable Shelf & Backup (`v1.0.8`):** Move Left/Right favorite reordering and one-click Pin to Favorites mode, `PackageChangeObserver` (500ms debounce), persisted drawer sort (`DrawerPreferences`), and Auto Backup scoped to `openstore_preferences.xml`. Automatic sanitization of pinned/hidden lists eliminates ghost slots.
+9. **No Ads, Native Legal Reader & Transparent Analytics:** Contains **no advertisements**. Uses **Firebase Analytics** (including `AD_ID`) and **Firebase Crashlytics** for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out switch that disables collection and clears pending queues. In-app `WebView` has been completely removed in favor of a native Compose `LegalScreen` reading bundled snapshots (saving ~35 MB PSS / ~80 MB RSS and 24 Binder IPC channels).
+10. **Live Refresh, Reorderable Shelf & Backup:** Move Left/Right favorite reordering and one-click Pin to Favorites mode, `PackageChangeObserver` (500ms debounce), persisted drawer sort (`DrawerPreferences`), and Auto Backup scoped to `openstore_preferences.xml`. Automatic sanitization of pinned/hidden lists eliminates ghost slots.
 
 #### Links & Artifacts
 - **Google Play:** [Open Store on Google Play](https://play.google.com/store/apps/details?id=com.deardhruv.openstore)
@@ -212,4 +212,4 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 - **GitHub Ecosystem:** Active contributor and maintainer at [@DearDhruv](https://github.com/DearDhruv).
 - **Conference Speaker:** Regular technical speaker at GDG DevFest conferences across India on topics including Jetpack Compose Navigation 3, Android 17 Adaptive Layouts, and on-device AI runtimes.
-- **Beyond the Model:** Author of the 6-part engineering series exploring offline-first AI on mobile silicon.
+- **Beyond the Model:** Author of the 9-part featurewise engineering series covering AI Playground v1.0.0 architecture, incidents, Policy A3 safety, and release engineering.

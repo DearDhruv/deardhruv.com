@@ -6,7 +6,7 @@ This document maintains state across AI agent sessions executing the `DEARDHRUV_
 
 ## Current Status
 
-- **Current Phase:** Phase C12 — Final content regression (COMPLETED)
+- **Current Phase:** Phase C12: Final content regression (COMPLETED; superseded by `AGENT_HANDOFF.md` as of 2026-12-28)
 - **Completed Tasks:**
   - `C0.1` - `C0.4`: Content inventory, fact ledger, conflict ledger (`9bfeb9a`).
   - `C1.1` - `C1.4`: Voice and style guide, before/after examples, tone matrix, authoring guide, review log (`376f931`).
@@ -23,7 +23,7 @@ This document maintains state across AI agent sessions executing the `DEARDHRUV_
   - `C12.1` - `C12.5`: Final content regression executed with 100% test pass rate across all 6 test suites.
 - **Next Task:** Transitioned to Website Audit & Search Visibility workstream (`plans/DEARDHRUV_WEBSITE_AUDIT_AND_SEARCH_VISIBILITY_IMPLEMENTATION_PLAN.md`).
   - **Audit Workstream Status:** Phase A0, Task A0.1 and Task A0.2 COMPLETED (`docs(audit)` and `test(audit): add legacy url inventory`).
-  - **Continuous Audit Engine:** Built into `scripts/audit.js` (`npm run audit`), 172/172 checks passing.
+  - **Continuous Audit Engine:** Built into `scripts/audit.js` (`npm run audit`), 178/178 checks passing on the current build.
   - **Audit Handoff:** See `docs/audits/GEMINI_AUDIT_HANDOFF.md`.
   - **Next Audit Task:** Phase A0, Task A0.3 (`test(audit): capture pre-change visual baseline`).
 - **Blockers / Decisions Needed:** None.

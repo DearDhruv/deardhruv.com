@@ -37,17 +37,17 @@ Based on the quantitative benchmark results in `docs/ASTRO_SPIKE_BENCHMARK.md`, 
 
 ## 4. Migration Execution Plan (Phases A8–A11)
 
-- **Phase A8 — Core Engine & Collections Setup:**
+- **Phase A8: Core Engine & Collections Setup:**
   - Standardize Astro project root structure (`astro.config.mjs`, `src/content.config.ts`).
   - Configure static endpoints (`/index.json`, `/index.md`, `/feed.json` redirect).
-- **Phase A9 — Content Porting & 38-Route Parity:**
+- **Phase A9: Content Porting & 38-Route Parity:**
   - Batch 1: Core standalone pages (`/`, `/about/`, `/portfolio/`, `/projects/`, `/posts/`, `/sitemap/`).
   - Batch 2: AI Playground 6-part series articles (`/posts/ai_playground_series/*`).
   - Batch 3: Legal, privacy, and terms pages (`/other/*`).
   - Batch 4: Legacy alias redirects (`/about-us/`, `/contact/`, `/about-hugo/`).
-- **Phase A10 — Portfolio Redesign & Visual Polish:**
+- **Phase A10: Portfolio Redesign & Visual Polish:**
   - Implement flagship technical case study layouts, interactive architecture cards, and responsive hero.
-- **Phase A11 — Final Quality Gate & Deployment:**
+- **Phase A11: Final Quality Gate & Deployment:**
   - Verify all 38 routes with `node scripts/verify-routes.js`.
   - Verify all 7 static assets and 80+ internal links.
   - Document authoring workflows in `docs/AUTHORING_GUIDE.md`.

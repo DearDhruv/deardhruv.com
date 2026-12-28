@@ -11,7 +11,7 @@
 ## 1. Creative Principles & Constraints
 
 To solve the visual inconsistency identified in `docs/DESIGN_AUDIT.md` and satisfy the Addendum requirements:
-- **Editorial Dignity:** Senior digital product and systems engineering identity—not an admin template or generic AI portfolio.
+- **Editorial Dignity:** Senior digital product and systems engineering identity, not an admin template or generic AI portfolio.
 - **Content-Driven:** Prioritize long-form article legibility (72ch measure, single H1, clear section rhythm) alongside high-density case studies.
 - **Zero Gimmicks:** No purple/blue neon glows, glassmorphism overload, tech badge walls, cursor trails, or scroll hijacking.
 - **Multi-Device Adaptability:** First-class rendering from 320px narrow phones to 4K displays and TV browsers.

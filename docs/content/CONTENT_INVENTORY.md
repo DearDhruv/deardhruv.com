@@ -16,7 +16,7 @@ This document provides a comprehensive inventory of all content source files, th
 | `/portfolio/` | `content/portfolio.md` | Content (MD) | Rewritable | Professional summary, categorized skills, impact highlights |
 | `/projects/` | `content/projects.md` | Content (MD) | Rewritable | Deep dive into AI Playground, VelociHue, Commerce, POS |
 | `/posts/` | `content/posts/_index.md` | Content (MD) | Rewritable | Posts index header, series intro, reading cues |
-| `/posts/ai_playground_series/` | `content/posts/ai_playground_series/_index.md` | Content (MD) | Rewritable | "Beyond the Model" 6-part series landing overview |
+| `/posts/ai_playground_series/` | `content/posts/ai_playground_series/_index.md` | Content (MD) | Rewritable | "Beyond the Model" 9-part series landing overview |
 | `/sitemap/` | `content/sitemap.md` | Content (MD) | Review only | Human-readable sitemap structure |
 | `/404.html` | `src/pages/404.astro` | Page (Astro) | Rewritable | Friendly, technical 404 message with search navigation |
 
@@ -26,12 +26,15 @@ This document provides a comprehensive inventory of all content source files, th
 
 | URL Path | Source File | Date | Prose Status | Code / Technical Boundary |
 |---|---|---|---|---|
-| `/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/` | `content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md` | 2026-06-18 | Rewritable | **PRESERVE**: C++ JNI llama.cpp bindings, dual-model draft/target benchmarks, tokens/sec tables |
-| `/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/` | `content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md` | 2026-06-19 | Rewritable | **PRESERVE**: RFC 1951 pure-Kotlin Deflate decoder, memory-mapped zero-alloc chunking, 25+ formats |
-| `/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/` | `content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md` | 2026-06-20 | Rewritable | **PRESERVE**: Native `fork()` Vulkan driver isolation, SIGKILL handler, IPC pipe structures |
-| `/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/` | `content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md` | 2026-06-21 | Rewritable | **PRESERVE**: Bonsai 4B & Ternary diffusion pipeline, LiteRT GPU delegate fallback, thermal throttling loop |
-| `/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/` | `content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md` | 2026-06-22 | Rewritable | **PRESERVE**: SQLite/SQLDelight schema, local privacy boundaries, zero-network security assertion |
-| `/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/` | `content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md` | 2026-06-23 | Rewritable | **PRESERVE**: Qualcomm Adreno vs Apple Metal benchmarks, memory pressure tables, battery drain curves |
+| `/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/` | `content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md` | 2026-10-05 | Rewritable | **PRESERVE**: 10 active Gradle modules, `llama.cpp v1.2.0` (`b13368`), LiteRT `2.5.0` / LiteRT-LM `0.21.0`, MLX `2.31.3`, 50 curated models |
+| `/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/` | `content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md` | 2026-10-05 | Rewritable | **PRESERVE**: RFC 1951 pure-Kotlin Deflate decoder, OCR fusion, RAM-tier bounds, RAG/web safety (`GR-31`) |
+| `/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/` | `content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md` | 2026-10-05 | Rewritable | **PRESERVE**: Native `fork()` Vulkan driver isolation, `Q8_0` KV floor, `ForegroundInferenceService`, `GR-34` measurements |
+| `/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/` | `content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md` | 2026-10-05 | Rewritable | **PRESERVE**: LiteRT `2.5.0` Bonsai 4B, `stable-diffusion.cpp`, retired checkpoints, dual pixel safety, PNG/IPTC provenance |
+| `/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/` | `content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md` | 2026-10-05 | Rewritable | **PRESERVE**: 10-module MVI, `INV-UI-REUSE-01`, `ACTION_PROCESS_TEXT`, 11-locale RTL, crash fixes (`ADR-216..220`) |
+| `/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/` | `content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md` | 2026-10-21 | Rewritable | **PRESERVE**: Speculative Turbo (`INV-TURBO-01`), Vulkan/OpenCL/CPU KleidiAI, SQLDelight `2.4.1` migrations `1-13`, opt-in Firebase |
+| `/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/` | `content/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core.md` | 2026-12-28 | Rewritable | **PRESERVE**: Nov 2026 Play suspension post-mortem, `com.deardhruv.aiplayground` `v1.0.0`, Local Core rebrand, Firebase App Distribution |
+| `/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/` | `content/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3.md` | 2026-12-28 | Rewritable | **PRESERVE**: `Qwen3Guard-Gen-0.6B`, Policy A3 (`ADR-231`), `ADR-232`, `F1-F20`, 5,026-hash / 322-repo denylist, 21-file validator split |
+| `/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/` | `content/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store.md` | 2026-12-28 | Rewritable | **PRESERVE**: JDK 25 (`ADR-230`), `GR-52` CI gate, 1,511-probe benchmark, OnePlus 7 Pro `GR-42`/B12/`GR-34`, `LogPrivacyRegistryTest`, `29/32` guardrails |
 
 ---
 

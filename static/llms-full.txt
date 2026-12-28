@@ -139,7 +139,7 @@
 ## 4. Production Systems & Major Inventions
 
 ### 1. AI Playground: On-Device AI - Local Core Rebrand
-- **Tagline**: *"Private AI. Right on device."* — 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
+- **Tagline**: *"Private AI. Right on device."*: 18+ on-device AI chat and images with open models like Llama 3.2, Gemma 3, Qwen2.5, DeepSeek R1 Distill, Mistral, Phi-4 Mini, OLMoE, and SmolVLM2 500M.
 - **Brand Identity**: Original **Local Core** mark (silver-slate silicon bezel `#E2E8F0` / `#1E293B` + 3-faceted cobalt core `#60A5FA` / `#2563EB` / `#1E40AF` on obsidian radial backdrop `#30425E` → `#090D15` → `#000000`).
 - **Brand Assets**: Icon https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic https://deardhruv.com/images/ai-playground-feature.png
 - **Requirements**: Android 7.1+ (`minSdk 25`, `targetSdk 37`, `arm64-v8a`); recommended RAM 4 GB+ (lightweight text), 6–8 GB+ (1B–3B text & SD-Turbo), 8–12 GB+ (4B–8B text & Bonsai 4B); 3–6 GB free storage (APK ~102 MB); 11 locales (RTL supported); iOS 18.2+ in development.
@@ -162,11 +162,11 @@
   - *Purity*: Implemented completely in pure Kotlin Multiplatform using raw RFC 1951 Deflate decompression and custom binary parsers.
   - *Outcome*: Strictly zero third-party C++ libraries, zero system binaries, and zero cloud API dependencies.
 - **Invention 5: On-Device Diffusion & Bonsai Image Ternary 4B**:
-  - *Mechanism*: Generates images locally using 16 curated diffusion models across Android (Google AI Edge LiteRT Multi-Graph pipeline, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML). Flagship 4-step synthesis via Bonsai Image Ternary 4B (FLUX.2-klein quantized to 1.58-bit/2-bit ternary weights) with W3C PNG `tEXt` chunk attribution metadata.
+  - *Mechanism*: Generates images locally using curated SFW-only model families (`SD-Turbo Q8_0`, `SD3 Medium`, and `Bonsai Image Ternary 4B / FLUX.2-klein`) across Android (Google AI Edge LiteRT 2.5.0 Multi-Graph pipeline, `stable-diffusion.cpp` GGUF) and iOS (Apple MLX Metal GPU, Core ML), with fail-closed dual pixel checks, a visible `"AI Generated"` corner mark, and embedded PNG/IPTC provenance metadata.
   - *Thermals*: Integrated real-time battery and SoC thermal sensors that dynamically throttle diffusion iterations to prevent kernel thermal tripping.
 - **Invention 6: Local-First Activity Ledger**:
-  - *Privacy*: All chat histories, parsed document vectors, model benchmarks, and milestones are persisted to an encrypted local SQLDelight database (schema v10) with telemetry off by default.
-  - *Verification*: Zero telemetry transmitted unless explicitly enabled by the user in Settings.
+  - *Privacy*: All chat histories, parsed document vectors, model benchmarks, and milestones are persisted to a local SQLDelight 2.4.1 database (migrations 1-13) with Firebase telemetry off by default.
+  - *Verification*: All Firebase telemetry (Analytics, Crashlytics, Performance) is OFF by default and only runs when explicitly enabled by the user in Settings.
 - **Invention 7: Context Intelligence & System Integration**:
   - *Integration*: System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, offline touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
 
@@ -187,7 +187,7 @@
   - **Native Android TV Support**: Full 10-foot television experience with Leanback manifest entries, D-pad remote navigation (Down to fire, Up to boost), and living-room TV ad gating.
 
 ### 3. Open Store - TV Apps & Launcher for Android TV
-- **Status**: Live on Google Play (`v1.0.7` Production, Build 14; `v1.0.8` / Build 15 in dev) exclusively for Android TV and Google TV
+- **Status**: Live on Google Play (`v1.0.8` Build 15, tagged on `main` / `tv:internal`, moving to production; `v1.0.9` in dev) exclusively for Android TV and Google TV
 - **Google Play Link**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Icon**: https://deardhruv.com/images/openstore-icon.png
 - **Architecture Role**: Author & Lead Engineer
@@ -201,43 +201,58 @@
   - **10 OLED Dark Themes & Top 10 Languages**: Hand-crafted dark palettes tailored for OLED living-room screens, localized in English, Spanish, Hindi, German, French, Japanese, Portuguese, Russian, Arabic (RTL), and Simplified Chinese with automatic TV system language detection and RTL-aware horizontal traversal (`rtlFocusProperties`).
   - **100% Fluid D-Pad Navigation & Zero Focus Traps**: Focus memory, 2D traversal, deterministic default active selection on fresh launch, seamless focus preservation on warm resume, smooth press scale damping (`0.98f`), trailing long-press release defusing, and column-proportional hero-to-shelf routing.
   - **Adaptive Low-RAM Profile Engine**: Automatic gradient bypass and zero-scale focus on budget TV hardware; cooperative OS memory pressure trimming (`onTrimMemory`), running at 57 MB PSS standard and 52 MB PSS in low-RAM mode on 4K TV.
-  - **No Ads, Native Legal Reader & Transparent Analytics**: Contains no advertisements; uses Firebase Analytics (including `AD_ID`) and Firebase Crashlytics for usage events (launched package names, storage metrics, theme/language choices) and crash diagnostics, with an in-app **Share Usage Data** opt-out toggle (`v1.0.8`). Legal pages render natively in Compose from bundled snapshots (no in-app WebView, saving ~35 MB PSS / ~80 MB RSS). Automatic sanitization of pinned/hidden lists eliminates ghost slots, and Auto Backup is limited to `openstore_preferences.xml`.
+  - **No Ads, Native Legal Reader & Transparent Analytics**: Contains no advertisements; uses Firebase Analytics (including `AD_ID`) and Firebase Crashlytics for usage events (launched package names, storage metrics, theme/language choices) and crash diagnostics, with an in-app **Share Usage Data** opt-out toggle. Legal pages render natively in Compose from bundled snapshots (no in-app WebView, saving ~35 MB PSS / ~80 MB RSS). Automatic sanitization of pinned/hidden lists eliminates ghost slots, and Auto Backup is limited to `openstore_preferences.xml`.
 
 ---
 
-## 5. "Beyond the Model" 6-Part Architectural Series
+## 5. "Beyond the Model" 9-Part Featurewise Engineering Series
 
-A flagship technical publication by Dhruv Patel documenting how to engineer an offline-first, on-device AI platform for real-world mobile hardware:
+A technical publication by Dhruv Patel documenting every subsystem, incident, guardrail, and release decision behind AI Playground v1.0.0 (`com.deardhruv.aiplayground`):
 
-1. **Part 1: I Wanted the Model to Stay on the Phone**
+1. **Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/index.md
-   - *Key Insights*: Privacy imperative of on-device AI; evaluation of mobile runtime engines (llama.cpp, LiteRT, MLX, ExecuTorch); memory limitations of mobile SoCs; ARM NEON vectorization; zero-telemetry architecture.
+   - *Key Insights*: 10 active Gradle modules; `llama.cpp v1.2.0` (`b13368`), LiteRT `2.5.0` / LiteRT-LM `0.21.0`, Apple MLX Swift `2.31.3`, `stable-diffusion.cpp`; 50 curated models; explicit opt-in network boundaries.
 
-2. **Part 2: The Day a Chat Box Became a Document Engine**
+2. **Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/index.md
-   - *Key Insights*: Engineering a pure-KMP document ingestion pipeline across 25+ file formats using RFC 1951 Deflate; semantic chunking without allocation churn; on-device vector embedding generation; local Retrieval-Augmented Generation (RAG).
+   - *Key Insights*: Pure RFC 1951 Deflate across 25+ formats (`:features:attachment`), ML Kit / Apple Vision OCR fusion, RAM-tier decode bounds, and closing RAG/web safety gaps (`GR-31`).
 
-3. **Part 3: The Model Was Fine. The Phone Wasn't.**
+3. **Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/index.md
-   - *Key Insights*: Taming the Android Low Memory Killer (LMK); dynamic thread scaling based on big.LITTLE core topology; thermal throttling downclock prevention; quantization analysis (Q4_K_M vs IQ4_XS tradeoffs).
+   - *Key Insights*: `fork()` Vulkan sandboxing (`INV-VULKAN-01`), GGUF magic-byte validation, banning `Q4_0` KV caches (`Q8_0` floor), `ForegroundInferenceService`, and `794.6 MB` native guard RAM measurements (`GR-34`).
 
-4. **Part 4: I Put an Image Generator Inside the Phone**
+4. **Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/index.md
-   - *Key Insights*: Porting 4-step diffusion synthesis to mobile GPUs; Google AI Edge LiteRT Multi-Graph pipeline; Apple MLX Metal execution; Bonsai Image Ternary 4B memory budgeting; Dynamic Feature Delivery for large model weights.
+   - *Key Insights*: LiteRT `2.5.0` Bonsai 4B multi-graph and `stable-diffusion.cpp`, retiring DreamShaper/Realistic Vision, fail-closed dual pixel checks, unloading the guard on 6 GB phones, and visible `"AI Generated"` PNG/IPTC provenance.
 
-5. **Part 5: At Some Point I Stopped Building a Chat App**
+5. **Part 5: Multi-Module Clean Architecture, MVI & Platform UX**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/index.md
-   - *Key Insights*: Architectural refactoring from a simple chat interface to a modular MVI platform; strict state stores; runtime boundary contracts; isolating domain logic from platform-specific SDKs.
+   - *Key Insights*: MVI stores, `INV-UI-REUSE-01`, `ACTION_PROCESS_TEXT`, smart clipboard, 11-locale RTL parity, Markdown/syntax streaming crash fixes (`ADR-216..218`), and OEM ROM intent isolation (`ADR-220`).
 
-6. **Part 6: Pushing Mobile Hardware to the Edge**
+6. **Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence**
    - *URL*: https://deardhruv.com/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/
    - *Markdown*: https://deardhruv.com/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/index.md
-   - *Key Insights*: Dual-model Speculative Turbo decoding (2x generation speedups); native C++ `fork()` watchdog sandbox for GPU driver crash isolation; streaming SQLite fault-tolerance with 2500ms intermediate checkpoints.
+   - *Key Insights*: Dual-model Speculative Turbo bounds (`INV-TURBO-01`), Vulkan/OpenCL/CPU fallback with KleidiAI, streaming SQLDelight recovery, and the accurate opt-in Firebase privacy model.
+
+7. **Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution**
+   - *URL*: https://deardhruv.com/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/
+   - *Markdown*: https://deardhruv.com/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/index.md
+   - *Key Insights*: November 2026 Play suspension root cause, reset to `com.deardhruv.aiplayground` `v1.0.0`, fail-closed signing, Local Core rebrand, 18+ age gate, and `distribute_firebase.sh` with PNG launcher mipmaps.
+
+8. **Part 8: Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232**
+   - *URL*: https://deardhruv.com/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/
+   - *Markdown*: https://deardhruv.com/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/index.md
+   - *Key Insights*: Pinned `Qwen3Guard-Gen-0.6B`, Policy A3 (`MinorScope` + `GuardSurface`), 2026-12-22 audit incidents (`F1–F20`), crisis help dialogs, 5,026-hash / 322-repo denylist, 21-file validator split, and runtime Content safety toggle.
+
+9. **Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering**
+   - *URL*: https://deardhruv.com/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/
+   - *Markdown*: https://deardhruv.com/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/index.md
+   - *Key Insights*: Unified JDK 25 (`ADR-230`), CI quality gate (`GR-52`), 1,511-probe benchmark (`GR-40`), OnePlus 7 Pro `GR-42` / B12 / `GR-34` results, rule-based `LogPrivacyRegistryTest`, and `29/32` guardrail progress.
 
 ---
 
@@ -299,15 +314,15 @@ AI Playground (`com.deardhruv.aiplayground`, **v1.0.0** / `261227002` released o
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
 
 ### Q: What is Open Store?
-Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free companion, smart launcher, and application hub built with Kotlin 2.5.0 and Jetpack Compose for TV for Android TV and Google TV devices (`v1.0.7` Production, `v1.0.8` in dev). Key architectural features:
+Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free companion, smart app launcher, and storage health dashboard built with Kotlin 2.5.0 and Jetpack Compose for TV exclusively for Android TV and Google TV (`v1.0.8` Build 15, moving to production; `v1.0.9` in dev). Key architectural features:
 1. **Google Play Store Gateway**: Direct, instant launch pathways to the official TV Google Play Store, bypassing multi-step OS navigation.
-2. **Lean TV Apps Drawer & Favorites**: Clean, high-contrast application shelf with D-pad search, 3-way sorting, reorderable pinned favorites (`v1.0.8`), live app change detection, and system app discovery.
+2. **Lean TV Apps Drawer & Favorites**: Clean, high-contrast application shelf with D-pad search, 3-way sorting, reorderable pinned favorites, live app change detection, and system app discovery.
 3. **Storage Health Monitor**: Real-time internal storage monitoring gauge designed for low-capacity television flash storage.
 4. **Low-RAM Adaptive Engine**: 57.5 MB PSS / 167.3 MB RSS standard and 52 MB PSS / 158 MB RSS in low-RAM mode on 4K TV, native Compose legal reader (no WebView), and smooth 60 FPS D-pad navigation.
-5. **No Ads & Transparent Telemetry**: Contains no advertisements. Uses Firebase Analytics (including `AD_ID`) and Firebase Crashlytics for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out switch (`v1.0.8`).
+5. **No Ads & Transparent Telemetry**: Contains no advertisements. Uses Firebase Analytics (including `AD_ID`) and Firebase Crashlytics for usage events and crash diagnostics, with an in-app **Share Usage Data** opt-out switch.
 
 ### Q: What is the "Beyond the Model" series?
-"Beyond the Model" is a 6-part deep-dive engineering series authored by Dhruv Patel on deardhruv.com. It chronicles the platform constraints of running AI models on personal devices, including memory pressure, Android Low Memory Killer (LMK), thermal throttling, Vulkan driver bugs, on-device diffusion, and clean MVI architecture.
+"Beyond the Model" is a 9-part featurewise engineering series authored by Dhruv Patel on deardhruv.com documenting AI Playground v1.0.0: multi-engine runtimes, document ingestion, memory guardrails, Image Studio provenance, MVI architecture, speculative decoding, the November 2026 Play suspension post-mortem, Policy A3 on-device safety (`Qwen3Guard-Gen-0.6B` / `ADR-232`), and release verification.
 
 ### Q: What companies has Dhruv Patel worked for?
 - **IMPACT Commerce** (Feb 2022 - Present): Lead Android Engineer (In-store touch OS, retail hardware HAL, digital commerce).
@@ -317,7 +332,7 @@ Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free co
 - **Hidden Brains InfoTech** (Jan 2012 - Dec 2013): Junior Android Developer (Native apps & 2D games).
 
 ### Q: Where can I find Dhruv Patel's applications and status notices?
-- **AI Playground (v1.0.0 Live on Firebase App Distribution — Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
+- **AI Playground (v1.0.0 Live on Firebase App Distribution, Direct Distribution & Legal)**: https://deardhruv.com/other/ai-playground/ | Testing Invite (18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
 - **VelociHue**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Open Store**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Google Play Developer Page**: https://play.google.com/store/apps/dev?id=5177092407740817842

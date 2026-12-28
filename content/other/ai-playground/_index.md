@@ -41,10 +41,10 @@ AI Playground runs open-source AI models locally on your device's CPU, GPU, and 
 
 ## Distribution & Tester Access
 
-* **Current Release:** **v1.0.0** (`versionCode 261227002`) — **Released on Firebase App Distribution** (`2026-12-27`). Crashlytics symbol mapping enabled; PNG launcher mipmaps verified for Firebase App Tester.
+* **Current Release:** **v1.0.0** (`versionCode 261227002`): **Released on Firebase App Distribution** (`2026-12-27`). Crashlytics symbol mapping enabled; PNG launcher mipmaps verified for Firebase App Tester.
 * **APK Checksum (SHA-256):** `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da` (`106,823,045` bytes)
 * **In Development:** **v1.0.1** (`feature/1.0.1`).
-* **Android Channel:** **Firebase App Distribution** (`ai-playground-deardhruv`) — not distributed on Google Play. **[Join Android testing on Firebase](https://appdistribution.firebase.dev/i/a2446262425ddbc3)** (`18+` only).
+* **Android Channel:** **Firebase App Distribution** (`ai-playground-deardhruv`), not distributed on Google Play. **[Join Android testing on Firebase](https://appdistribution.firebase.dev/i/a2446262425ddbc3)** (`18+` only).
 * **iOS Status:** In development (`iOS 18.2+`, ARM64, Apple MLX Swift / Metal GPU).
 * **Device Requirements (Android):** Android 7.1+ (`minSdk 25`, `targetSdk 37`), 64-bit ARM64 (`arm64-v8a`), **3–6 GB free storage** recommended (APK ~102 MB; models ~0.1–4.9 GB).
 * **Recommended RAM:**
@@ -66,7 +66,7 @@ AI Playground v1.0.0 adopts an original, theme-adaptive geometric identity built
 * **Private Silicon Enclosure:** A rounded slate-silver chip bezel (`#E2E8F0` on dark / `#1E293B` in-app light mode) with four cardinal hardware tabs symbolizing self-contained, on-device compute.
 * **Modular Playground Core:** A three-faceted cobalt isometric prism (`#60A5FA` top, `#2563EB` primary left, `#1E40AF` shadow right) representing chat, reasoning, vision, and image synthesis.
 * **Midnight Slate Backdrop:** A deep radial obsidian-to-sapphire spotlight (`#30425E` → `#090D15` → `#000000`) for launcher and store artwork, paired with a foreground-only vector logo in-app.
-* **Tagline:** *"Private AI. Right on device."* — *"18+ on-device AI chat and images with open models like Llama, Gemma and Qwen."*
+* **Tagline:** *"Private AI. Right on device."*: *"18+ on-device AI chat and images with open models like Llama, Gemma and Qwen."*
 
 ---
 

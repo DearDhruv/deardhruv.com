@@ -2,7 +2,7 @@
 
 **Document:** `docs/performance/comparisons/post-remediation-comparison.md`  
 **Date:** November 2, 2026  
-**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` — Phase 10  
+**Execution Context:** `plans/DEARDHRUV_PAGESPEED_AND_LIGHTHOUSE_REMEDIATION_EXECUTION_PLAN.md` (Phase 10)  
 **Target:** `https://deardhruv.com/`  
 
 ---

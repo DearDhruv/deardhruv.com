@@ -9,7 +9,7 @@ This style guide establishes the editorial standards for writing on deardhruv.co
 The website is Dhruv Patel's personal engineering portfolio and technical notebook. It speaks as an engineer who has spent years building software close to device hardware and remains curious about how systems behave under the surface.
 
 ### Editorial Tenets
-1. **Let the Engineering Work Provide Credibility:** Real engineering stories are defined by constraints, hardware quirks, memory limits, driver bugs, and platform trade-offs—not adjectives.
+1. **Let the Engineering Work Provide Credibility:** Real engineering stories are defined by constraints, hardware quirks, memory limits, driver bugs, and platform trade-offs, not adjectives.
 2. **Active, First-Person Voice:** Use "I built", "I ran into", "I chose", "I measured", and "I learned" when grounded in verified facts.
 3. **Show, Don't Proclaim:** Avoid declaring a system "state-of-the-art" or "ultra-fast". State the exact measured throughput, hardware target, or memory budget instead.
 4. **Natural Sentence Rhythm:** Mix short and medium-length sentences. Long sentences are fine when describing a technical sequence, but avoid dense strings of jargon clauses.
@@ -55,7 +55,7 @@ Do not use these generic phrases under any circumstance:
 - **Before (Feature Dump):**
   > "AI Playground is an innovative, state-of-the-art multimodal AI solution empowering mobile users with revolutionary local LLMs and ultra-fast generative AI capabilities with zero latency and complete enterprise security."
 - **After (Problem & Constraint First):**
-  > "An offline-first multimodal AI workstation that runs local LLMs and diffusion models directly on mobile silicon—keeping data on device without depending on cloud servers. Built with Kotlin Multiplatform, C++20 JNI bindings to llama.cpp, Google AI Edge LiteRT, and Apple MLX."
+  > "An offline-first multimodal AI workstation that runs local LLMs and diffusion models directly on mobile silicon, keeping data on device without depending on cloud servers. Built with Kotlin Multiplatform, C++20 JNI bindings to llama.cpp, Google AI Edge LiteRT, and Apple MLX."
 
 ### Example 3: POS Hardware Integration
 - **Before (Vague Corporate Speak):**
