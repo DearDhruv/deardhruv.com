@@ -5,8 +5,8 @@
 - Node/package manager: Node 24, npm
 - Build command/output: `npm run build:astro` -> `dist/` (31 HTML documents, 27 Markdown mirrors, 105 total artifacts)
 - Deployment provider/environment: Netlify Global Edge CDN
-- Current branch/commit: `master` (`4b0c16c`)
-- Last Audit Timestamp: 2026-12-28T12:14:58.882Z
+- Current branch/commit: `master` (`a046401`)
+- Last Audit Timestamp: 2026-12-28T12:41:06.900Z
 
 ## Completed Phases
 - [x] **Phase 0: Repository orientation and baseline preservation** - Recorded toolchain, 39 legacy routes, 87 baseline tracked resources (now 100), 0 broken links - commit SHA `0d67f4f`
