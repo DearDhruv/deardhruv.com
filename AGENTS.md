@@ -12,7 +12,7 @@ Every change must strictly preserve the static, zero-framework, high-performance
 
 * **Static Site Engine**: Astro static site generation (`output: 'static'`, directory build format). All canonical pages pre-render pure static HTML, JSON, and Markdown in `dist/`.
 * **Zero-Framework Runtime Guarantee**: Strictly **0 KB** client hydration frameworks (no React, Vue, Svelte, Preact, or Astro island runtime scripts). Zero client hydration bundles allowed in `dist/_astro/`.
-* **Client JavaScript Budget**: Total uncompressed client JS must remain **< 5.0 KB** (5,120 bytes) across all pages. Currently allocated to `theme-init.js` (~0.98 KB) and `theme-toggle.js` (~3.53 KB).
+* **Client JavaScript Budget**: Total uncompressed client JS must remain **< 5.0 KB** (5,120 bytes) across all pages. Currently allocated to `theme-init.js` (~0.98 KB) and `theme-toggle.js` (~3.69 KB).
 * **Uncompressed CSS Budget**: Total uncompressed CSS across all 5 stylesheet modules (`design-system.css`, `layout.css`, `typography.css`, `components.css`, `nav.css`) must remain **< 45.0 KB** (46,080 bytes).
 * **Maximum HTML Document Budget**: No pre-rendered HTML document may exceed **100.0 KB** uncompressed.
 * **Build Duration Benchmark**: Full production static compilation (`npm run build:astro`) must complete in **< 3,500ms**.
@@ -23,7 +23,7 @@ Every change must strictly preserve the static, zero-framework, high-performance
 
 All content, metadata, and structured data must align with the verified facts ledger:
 
-* **Professional Identity**: Dhruv Patel (@DearDhruv) — Lead Android Engineer, Android Architect, and Android Artist.
+* **Professional Identity**: Dhruv Patel (@DearDhruv) - Lead Android Engineer, Android Architect, and Android Artist.
 * **Total Industry Experience**: Strictly **15+ years** across website copy, bio snippets, schema graphs, and AI discovery feeds (started professionally in Jan 2012; 2010 techfest design award). Never revert to 12+, 13+, or 14+ years.
 * **Verified Work History**:
   * **IMPACT Commerce**: Lead Android Engineer (Feb 2022 – Present). In-store touch displays, retail hardware abstraction layers (HAL), POSIX sandboxing, Jetpack Compose, Kotlin Multiplatform.
@@ -53,7 +53,7 @@ All content, metadata, and structured data must align with the verified facts le
 * **Supported Engineering Palettes**: Exactly 4 WCAG 2.2 AA compliant palettes:
   1. `cyan` (Precision Cyan)
   2. `emerald` (Terminal Emerald)
-  3. `amber` (Warm Editorial Amber — Default)
+  3. `amber` (Warm Editorial Amber - Default)
   4. `indigo` (Electric Indigo)
 * **Contrast Compliance**: WCAG 2.2 AA SC 1.4.3 text contrast &ge; 4.5:1 (Dark mode primary body &ge; 17:1; Light mode &ge; 16:1). Non-text UI controls &ge; 3.0:1.
 * **Minimum Touch Target**: All interactive buttons, icon toggles, and nav links MUST maintain &ge; **44&times;44px** bounding box (`min-width: 44px; min-height: 44px;`).
@@ -137,7 +137,7 @@ npm run test:perf
 # 7. 17-Stage release candidate pipeline
 npm run quality:release
 
-# 8. Continuous site health, SEO, accessibility, security, and AI audit (176 checks pass 100%)
+# 8. Continuous site health, SEO, accessibility, security, and AI audit (178 checks pass 100%)
 node scripts/audit.js
 ```
 

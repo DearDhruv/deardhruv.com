@@ -48,7 +48,7 @@
 - **Affected Routes:** All 29 generated routes.
 - **Evidence:** Verification of `dist/_astro/` directory for client-side JavaScript bundles.
 - **Root Cause:** Client-side hydration frameworks (React, Vue, Svelte) introduce heavy runtime libraries (30–120 KB), causing main-thread execution stalls and high INP.
-- **Remediation:** Zero client framework runtime guarantee. All rendering is statically compiled by Astro at build time. Client JS is strictly limited to 4.51 KB of vanilla scripts (`theme-init.js`, `theme-toggle.js`).
+- **Remediation:** Zero client framework runtime guarantee. All rendering is statically compiled by Astro at build time. Client JS is strictly limited to 4.67 KB of vanilla scripts (`theme-init.js`, `theme-toggle.js`).
 - **Verification:** Verified by `tests/verify-performance-budgets.js` and `scripts/audit.js`.
 
 ---

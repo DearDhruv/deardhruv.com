@@ -32,25 +32,28 @@ This log documents editorial audits, verified content updates, and peer review c
 
 All published copy is 100% verified against repository evidence and approved facts. The following optional points can be updated whenever Dhruv desires:
 1. **Speaking Engagements:** If there are specific recent conference talk recordings or slide decks to link in the Community section of About, URLs can be added to `content/about.md`.
-2. **Current Project Releases:** If new models or quantizations are added to AI Playground on Google Play, they can be appended to the model compatibility matrix in `content/posts/ai_playground_series/01-*.md`.
+2. **Current Project Releases:** When new AI Playground releases ship on **Firebase App Distribution** (currently `v1.0.0` / `261227002`, `v1.0.1` in dev, **18+** only), update `content/other/ai-playground/_index.md` and the 9-part series under `content/posts/ai_playground_series/`.
 
 ---
 
 ## 4. Edited Content Source Files
 
-- [`src/pages/index.astro`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/src/pages/index.astro) (Hero lead, domains, project teasers, contact CTA)
-- [`src/components/Footer.astro`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/src/components/Footer.astro) (Authentic engineering notebook line)
-- [`content/about.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/about.md) (Concrete problem-solving tenets, removed hollow core values)
-- [`content/portfolio.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/portfolio.md) (Categorized skills, hands-on vs leadership separation)
-- [`content/projects.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/projects.md) (Problem-first case studies, hardware constraints)
-- [`content/posts/_index.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/_index.md) (Clean notes intro)
-- [`content/posts/ai_playground_series/_index.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/_index.md) (Problem-first series descriptions)
-- [`src/pages/posts/index.astro`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/src/pages/posts/index.astro) (Synchronized series cards)
-- [`src/pages/posts/ai_playground_series/index.astro`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/src/pages/posts/ai_playground_series/index.astro) (Synchronized series parts)
-- [`content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md) (Front matter sync)
-- [`content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md) (Front matter sync)
-- [`content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md) (Front matter sync)
-- [`content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md) (Front matter sync)
-- [`content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md) (Front matter sync)
-- [`content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md) (Front matter sync)
-- [`src/layouts/BaseLayout.astro`](file:///Users/deardhruv/Dhruv/work/dhruv/dhruv-git/deardhruv.com/src/layouts/BaseLayout.astro) (JSON-LD knowsAbout enrichment)
+- [`src/pages/index.astro`](../../src/pages/index.astro) (Hero lead, domains, project teasers, contact CTA)
+- [`src/components/Footer.astro`](../../src/components/Footer.astro) (Authentic engineering notebook line)
+- [`content/about.md`](../../content/about.md) (Concrete problem-solving tenets, removed hollow core values)
+- [`content/portfolio.md`](../../content/portfolio.md) (Categorized skills, hands-on vs leadership separation)
+- [`content/projects.md`](../../content/projects.md) (Problem-first case studies, hardware constraints)
+- [`content/posts/_index.md`](../../content/posts/_index.md) (Clean notes intro)
+- [`content/posts/ai_playground_series/_index.md`](../../content/posts/ai_playground_series/_index.md) (9-part featurewise series overview)
+- [`src/pages/posts/index.astro`](../../src/pages/posts/index.astro) (Synchronized series cards)
+- [`src/pages/posts/ai_playground_series/index.astro`](../../src/pages/posts/ai_playground_series/index.astro) (Synchronized series parts 1 to 9)
+- [`content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md`](../../content/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone.md) (Part 1 rewrite)
+- [`content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md`](../../content/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine.md) (Part 2 rewrite)
+- [`content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md`](../../content/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt.md) (Part 3 rewrite)
+- [`content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md`](../../content/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone.md) (Part 4 rewrite)
+- [`content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md`](../../content/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app.md) (Part 5 rewrite)
+- [`content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md`](../../content/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge.md) (Part 6 rewrite)
+- [`content/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core.md`](../../content/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core.md) (Part 7: suspension post-mortem & Local Core relaunch)
+- [`content/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3.md`](../../content/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3.md) (Part 8: Qwen3Guard, Policy A3 & ADR-232)
+- [`content/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store.md`](../../content/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store.md) (Part 9: verification, benchmarks & log privacy)
+- [`src/layouts/BaseLayout.astro`](../../src/layouts/BaseLayout.astro) (JSON-LD knowsAbout enrichment)

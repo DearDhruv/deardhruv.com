@@ -265,7 +265,7 @@ const auditStatusContent = `# Quality Audit Status
 - Last Audit Timestamp: ${timestamp}
 
 ## Completed Phases
-- [x] **Phase 0: Repository orientation and baseline preservation** - Recorded toolchain, 39 legacy routes, 87 tracked resources, 0 broken links - commit SHA \`0d67f4f\`
+- [x] **Phase 0: Repository orientation and baseline preservation** - Recorded toolchain, 39 legacy routes, 87 baseline tracked resources (now 100), 0 broken links - commit SHA \`0d67f4f\`
 - [x] **Phase 1: Standards, policy and test strategy** - Authored 7 comprehensive engineering policies under \`docs/policies/\` (\`browser-support.md\`, \`accessibility-checklist.md\`, \`responsive-matrix.md\`, \`interaction-design-policy.md\`, \`performance-budgets.md\`, \`quality-gates-and-severity.md\`, \`tool-and-environment-limitations.md\`)
 - [x] **Phase 2: Fast quality gates on every commit** - Wired standard \`quality:*\` scripts in \`package.json\`; fast pre-commit gate (\`npm run quality:quick\`)
 - [x] **Phase 3: Lighthouse and performance automation** - Zero client hydration framework, JS ${(jsSizeBytes / 1024).toFixed(2)} KB <= 5.0 KB, CSS ${(cssSizeBytes / 1024).toFixed(2)} KB <= 45.0 KB, HTML <= 100 KB (\`npm run quality:perf\`)

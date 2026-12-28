@@ -50,4 +50,4 @@ Based on the quantitative benchmark results in `docs/ASTRO_SPIKE_BENCHMARK.md`, 
 - **Phase A11: Final Quality Gate & Deployment:**
   - Verify all 38 routes with `node scripts/verify-routes.js`.
   - Verify all 7 static assets and 80+ internal links.
-  - Document authoring workflows in `docs/AUTHORING_GUIDE.md`.
+  - Document authoring workflows in `docs/WRITING_AND_PUBLISHING.md`.

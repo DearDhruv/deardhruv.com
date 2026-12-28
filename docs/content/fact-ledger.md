@@ -51,7 +51,7 @@ This ledger records every factual claim made across deardhruv.com, its source of
 
 ---
 
-## 4. Enterprise & Client Systems
+## 5. Enterprise & Client Systems
 
 | Claim ID | Claim | Source | Evidence | Status | Last Checked | Used In |
 |---|---|---|---|---|---|---|
@@ -61,7 +61,7 @@ This ledger records every factual claim made across deardhruv.com, its source of
 
 ---
 
-## 5. Verified Social & Professional Profiles
+## 6. Verified Social & Professional Profiles
 
 | Claim ID | Profile / Link | Source | Status | Last Checked |
 |---|---|---|---|---|

@@ -13,10 +13,10 @@ All static artifacts generated in `dist/` are monitored continuously by `npm run
 
 | Resource Category | Budget Limit | Current Measured Baseline | Status | Guardrail Rationale |
 |---|---|---|---|---|
-| **Client JavaScript Footprint** | <= 5.0 KB uncompressed (< 2 KB gzip) | **4.51 KB** uncompressed | **PASS** | Strict zero-framework architecture. Only vanilla theme toggle and init scripts are permitted. |
+| **Client JavaScript Footprint** | <= 5.0 KB uncompressed (< 2 KB gzip) | **4.67 KB** uncompressed | **PASS** | Strict zero-framework architecture. Only vanilla theme toggle and init scripts are permitted. |
 | **Client Hydration Bundles (`_astro/`)** | **0.0 KB** (Zero runtime bundles) | **0.0 KB** | **PASS** | No React, Vue, Svelte, Preact, or client-side runtime hydration code. |
-| **Total Uncompressed CSS** | <= 45.0 KB uncompressed (< 10 KB gzip) | **44.64 KB** uncompressed | **PASS** | Prevents CSS bloat. Modular separation (`design-system`, `typography`, `layout`, `nav`, `components`). |
-| **Per-Route HTML Document Size** | <= 100.0 KB uncompressed (< 20 KB gzip) | **98.13 KB** (deepest article) | **PASS** | Guarantees rapid initial paint and minimal DOM parsing overhead on mobile CPUs. |
+| **Total Uncompressed CSS** | <= 45.0 KB uncompressed (< 10 KB gzip) | **44.94 KB** uncompressed | **PASS** | Prevents CSS bloat. Modular separation (`design-system`, `typography`, `layout`, `nav`, `components`). |
+| **Per-Route HTML Document Size** | <= 100.0 KB uncompressed (< 20 KB gzip) | **69.46 KB** (`index.html`) | **PASS** | Guarantees rapid initial paint and minimal DOM parsing overhead on mobile CPUs. |
 | **Third-Party External Scripts** | **Zero (0 scripts)** | **0 scripts** | **PASS** | No third-party analytics, ads, tracking pixels, or external widgets. |
 | **Web Font Network Payload** | **0.0 KB** | **0.0 KB** | **PASS** | Pure system font stack; zero network font downloads; zero layout shift (CLS: 0). |
 | **Static Build Duration** | <= 3,500 ms | **~1,400 ms** | **PASS** | Fast developer feedback and rapid CI pipeline execution. |

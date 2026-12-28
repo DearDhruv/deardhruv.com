@@ -11,13 +11,13 @@
 ## 1. Pre-Deployment Verification Gates
 
 - [x] **Strict Type Checking:** `npm run check` (`tsc --noEmit`) passes with 0 errors.
-- [x] **Production Static Build:** `npm run build:astro` completes in < 1500ms producing 28 HTML routes and 24 Markdown mirrors.
+- [x] **Production Static Build:** `npm run build:astro` completes in < 1600ms producing 31 HTML documents and 27 Markdown mirrors (99 total artifacts).
 - [x] **Legacy Route Parity:** 39/39 legacy routes verified in `dist/` (HTML pages, redirects, feeds, sitemap, resume PDF).
 - [x] **Asset Verification:** Favicons, WebP avatars, Web Manifest, discovery endpoints verified.
 - [x] **Link Integrity:** 873/873 internal and outbound links audited without broken anchors or redirects.
 - [x] **Performance Budgets:**
   - Total uncompressed CSS: **44.71 KB** (< 45.0 KB budget).
-  - Total client JS: **4.51 KB** (< 5.0 KB budget).
+  - Total client JS: **4.67 KB** (< 5.0 KB budget).
   - Client hydration bundles: **0 KB** (Zero Astro/React islands).
 - [x] **Interactive Containers & Touch Containment:**
   - 56/56 container assertions pass in `tests/verify-interactive-containers.js`.

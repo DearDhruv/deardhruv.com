@@ -1,12 +1,14 @@
 # Website Redesign Progress
 
+> **Historical Log (October 2026):** This file preserves the chronological Hugo-to-Astro migration and redesign log. For current repository state, product versions, and release verification, see [`AGENT_HANDOFF.md`](../AGENT_HANDOFF.md), [`CHANGELOG.md`](../CHANGELOG.md), and [`QUALITY_AUDIT_STATUS.md`](../QUALITY_AUDIT_STATUS.md).
+
 - Current branch: `feature/portfolio`
 - Current HEAD: `e2d2eaa`
 - Binding addendum: `plans/DEARDHRUV_DESIGN_SYSTEM_AND_ASTRO_MIGRATION_ADDENDUM.md`
 - Framework status: Controlled evaluation active. Hugo is the verified baseline/control; Astro is the preferred proof-of-concept static candidate.
 - Preservation invariants: Zero public URL breaks, 100% route parity, existing content/source paths preserved, static Netlify deployment, Edge Function markdown negotiation preserved.
-- Last completed phase/task: Task A3.4 — Document icon and divider standards
-- Next task: Task A4.1 — Build core typography and content primitives
+- Last completed phase/task: Task A3.4 - Document icon and divider standards
+- Next task: Task A4.1 - Build core typography and content primitives
 - Current production URL: https://deardhruv.com/
 
 ## Baseline Environment
@@ -71,12 +73,12 @@
 - `docs/WEBSITE_REDESIGN_PROGRESS.md`
 
 ## Tests executed
-- `hugo --gc --minify` — PASS (106 pages, 573 static files in ~80ms)
-- `node scripts/verify-routes.js` — PASS (38/38 legacy routes verified, 100% parity)
-- `node tests/verify-assets.js` — PASS (7/7 downloadable assets and discovery files verified)
-- `node tests/verify-links.js` — PASS (79 HTML documents, 1,460 internal links verified, <main id="main"> landmark confirmed across 100% of pages, 0 broken links)
-- `node tests/verify-edge-functions.js` — PASS (72/72 edge function assertions pass: 23/23 Markdown content negotiations, header injections, asset exclusions)
-- `npm test` — PASS (Runs full regression test suite cleanly)
+- `hugo --gc --minify` - PASS (106 pages, 573 static files in ~80ms)
+- `node scripts/verify-routes.js` - PASS (38/38 legacy routes verified, 100% parity)
+- `node tests/verify-assets.js` - PASS (7/7 downloadable assets and discovery files verified)
+- `node tests/verify-links.js` - PASS (79 HTML documents, 1,460 internal links verified, <main id="main"> landmark confirmed across 100% of pages, 0 broken links)
+- `node tests/verify-edge-functions.js` - PASS (72/72 edge function assertions pass: 23/23 Markdown content negotiations, header injections, asset exclusions)
+- `npm test` - PASS (Runs full regression test suite cleanly)
 
 ## Visual artifacts
 - Homepage: Engineering-focused Hero, Selected Work Cards, Capability Matrix, Writing Spotlight
@@ -96,9 +98,9 @@
 - Decap CMS deferred in favor of zero-overhead Git-native authoring.
 - Upstream theme submodule `themes/hello-friend-ng` preserved completely unmodified at commit `1a0a16f`.
 
-## 2026-10-31 — Task A0.1: Update Project Handoff
+## 2026-10-31 - Task A0.1: Update Project Handoff
 
-**Task:** Task A0.1 — Update project handoff
+**Task:** Task A0.1 - Update project handoff
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `f457d0f`
@@ -134,11 +136,11 @@ None. All routes and source paths unaffected.
 None. Ready to capture pre-migration build baseline.
 
 ### Exact next task
-Task A0.2 — Capture repository and production baseline
+Task A0.2 - Capture repository and production baseline
 
-## 2026-10-31 — Task A0.2: Capture Repository and Production Baseline
+## 2026-10-31 - Task A0.2: Capture Repository and Production Baseline
 
-**Task:** Task A0.2 — Capture repository and production baseline
+**Task:** Task A0.2 - Capture repository and production baseline
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `6875c8d`
@@ -177,11 +179,11 @@ None. All routes and source paths unaffected.
 None. Ready for Task A0.3 route manifest audit and lock.
 
 ### Exact next task
-Task A0.3 — Generate complete legacy route manifest
+Task A0.3 - Generate complete legacy route manifest
 
-## 2026-10-31 — Task A0.3: Freeze Complete Legacy Route Manifest
+## 2026-10-31 - Task A0.3: Freeze Complete Legacy Route Manifest
 
-**Task:** Task A0.3 — Generate complete legacy route manifest
+**Task:** Task A0.3 - Generate complete legacy route manifest
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `96a0f23`
@@ -220,11 +222,11 @@ Zero regressions. 100% legacy parity locked.
 None. Phase A0 complete. Ready to proceed to Phase A1 Visual and Interaction Audit.
 
 ### Exact next task
-Task A1.1 — Capture page screenshots and visual baseline
+Task A1.1 - Capture page screenshots and visual baseline
 
-## 2026-10-31 — Task A1.1: Capture Existing Site Screenshot Baseline
+## 2026-10-31 - Task A1.1: Capture Existing Site Screenshot Baseline
 
-**Task:** Task A1.1 — Capture page screenshots and visual baseline
+**Task:** Task A1.1 - Capture page screenshots and visual baseline
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `51c4aa9`
@@ -268,11 +270,11 @@ None. Visual audit only.
 Article heading hierarchy (19 H1 tags) violates WCAG and document outline best practices. To be documented in `docs/DESIGN_AUDIT.md`.
 
 ### Exact next task
-Task A1.2 — Audit typography and reading hierarchy
+Task A1.2 - Audit typography and reading hierarchy
 
-## 2026-10-31 — Task A1.2: Audit Typography and Reading Hierarchy
+## 2026-10-31 - Task A1.2: Audit Typography and Reading Hierarchy
 
-**Task:** Task A1.2 — Audit typography and reading hierarchy
+**Task:** Task A1.2 - Audit typography and reading hierarchy
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `ff2d92b`
@@ -316,11 +318,11 @@ None. Documentation audit only.
 None. Ready for Task A1.3 Component and Interaction State audit.
 
 ### Exact next task
-Task A1.3 — Audit components and states
+Task A1.3 - Audit components and states
 
-## 2026-10-31 — Task A1.3: Audit Component and Interaction States
+## 2026-10-31 - Task A1.3: Audit Component and Interaction States
 
-**Task:** Task A1.3 — Audit components and states
+**Task:** Task A1.3 - Audit components and states
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `5169be9`
@@ -362,11 +364,11 @@ None. Documentation audit only.
 None. Ready for Task A1.4 Responsive Behavior and Motion audit.
 
 ### Exact next task
-Task A1.4 — Audit responsive behavior and motion
+Task A1.4 - Audit responsive behavior and motion
 
-## 2026-10-31 — Task A1.4: Audit Responsive Behavior and Motion
+## 2026-10-31 - Task A1.4: Audit Responsive Behavior and Motion
 
-**Task:** Task A1.4 — Audit responsive behavior and motion
+**Task:** Task A1.4 - Audit responsive behavior and motion
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a015e6d`
@@ -406,11 +408,11 @@ None. Documentation audit only.
 None. Ready to proceed to Phase A2 Art Direction and Visual Concepts.
 
 ### Exact next task
-Task A2.1 — Define portfolio art direction options
+Task A2.1 - Define portfolio art direction options
 
-## 2026-10-31 — Task A2.1: Define Portfolio Art Direction Options
+## 2026-10-31 - Task A2.1: Define Portfolio Art Direction Options
 
-**Task:** Task A2.1 — Define portfolio art direction options
+**Task:** Task A2.1 - Define portfolio art direction options
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `4f23c6e`
@@ -446,11 +448,11 @@ None. Documentation only.
 None. Ready for Task A2.2 visual prototyping.
 
 ### Exact next task
-Task A2.2 — Prototype representative screens
+Task A2.2 - Prototype representative screens
 
-## 2026-10-31 — Task A2.2: Prototype Portfolio Visual Directions
+## 2026-10-31 - Task A2.2: Prototype Portfolio Visual Directions
 
-**Task:** Task A2.2 — Prototype representative screens
+**Task:** Task A2.2 - Prototype representative screens
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `fb76d09`
@@ -494,11 +496,11 @@ Added `/css/design-system.css` and non-indexed `/design-preview/`. All 38 legacy
 None. Ready for Task A2.3 visual direction approval.
 
 ### Exact next task
-Task A2.3 — Approve portfolio visual direction
+Task A2.3 - Approve portfolio visual direction
 
-## 2026-10-31 — Task A2.3: Approve Portfolio Visual Direction
+## 2026-10-31 - Task A2.3: Approve Portfolio Visual Direction
 
-**Task:** Task A2.3 — Approve portfolio visual direction
+**Task:** Task A2.3 - Approve portfolio visual direction
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `eb6846f`
@@ -538,11 +540,11 @@ None. Documentation decision only.
 None. Ready to proceed to Phase A3 Design Tokens and Typography.
 
 ### Exact next task
-Task A3.1 — Define semantic color and surface tokens
+Task A3.1 - Define semantic color and surface tokens
 
-## 2026-10-31 — Task A3.1: Define Semantic Color and Surface Tokens
+## 2026-10-31 - Task A3.1: Define Semantic Color and Surface Tokens
 
-**Task:** Task A3.1 — Define semantic color and surface tokens
+**Task:** Task A3.1 - Define semantic color and surface tokens
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `9754cd9`
@@ -583,11 +585,11 @@ Added `tests/verify-contrast.js`. All 38 routes intact.
 None. Ready for Task A3.2 typography standardization.
 
 ### Exact next task
-Task A3.2 — Standardize typography system
+Task A3.2 - Standardize typography system
 
-## 2026-10-31 — Task A3.2: Standardize Typography System
+## 2026-10-31 - Task A3.2: Standardize Typography System
 
-**Task:** Task A3.2 — Standardize typography system
+**Task:** Task A3.2 - Standardize typography system
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `c1e0145`
@@ -626,11 +628,11 @@ Added `/css/typography.css`. All routes intact.
 None. Ready for Task A3.3 responsive layout and surface tokens.
 
 ### Exact next task
-Task A3.3 — Define responsive layout and surface tokens
+Task A3.3 - Define responsive layout and surface tokens
 
-## 2026-10-31 — Task A3.3: Define Responsive Layout and Surface Tokens
+## 2026-10-31 - Task A3.3: Define Responsive Layout and Surface Tokens
 
-**Task:** Task A3.3 — Define responsive layout and surface tokens
+**Task:** Task A3.3 - Define responsive layout and surface tokens
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `f933a4f`
@@ -669,11 +671,11 @@ Added `/css/layout.css`. All 38 routes intact.
 None. Ready for Task A3.4 icon and divider standards.
 
 ### Exact next task
-Task A3.4 — Document icon and divider standards
+Task A3.4 - Document icon and divider standards
 
-## 2026-10-31 — Task A3.4: Document Icon and Divider Standards
+## 2026-10-31 - Task A3.4: Document Icon and Divider Standards
 
-**Task:** Task A3.4 — Document icon and divider standards
+**Task:** Task A3.4 - Document icon and divider standards
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `e2d2eaa`
@@ -709,11 +711,11 @@ None. Documentation standard only.
 None. Ready to proceed to Phase A4 Component Foundation and State System.
 
 ### Exact next task
-Task A4.1 — Build core typography and content primitives
+Task A4.1 - Build core typography and content primitives
 
-## 2026-10-31 — Task A4.1: Build Core Typography and Content Primitives
+## 2026-10-31 - Task A4.1: Build Core Typography and Content Primitives
 
-**Task:** Task A4.1 — Build core typography and content primitives
+**Task:** Task A4.1 - Build core typography and content primitives
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `412a4e0`
@@ -754,11 +756,11 @@ Added `/css/components.css`. All 38 routes intact.
 None. Ready for Task A4.2 buttons and links standardization.
 
 ### Exact next task
-Task A4.2 — Standardize button and link components
+Task A4.2 - Standardize button and link components
 
-## 2026-10-31 — Task A4.2: Standardize Button and Link Components
+## 2026-10-31 - Task A4.2: Standardize Button and Link Components
 
-**Task:** Task A4.2 — Standardize button and link components
+**Task:** Task A4.2 - Standardize button and link components
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `669c7d8`
@@ -799,11 +801,11 @@ Updated `/css/components.css` and `/design-preview/index.html`. All 38 routes in
 None. Ready for Task A4.3 card, tag, badge, and divider standardization.
 
 ### Exact next task
-Task A4.3 — Standardize card, tag, badge, and divider components
+Task A4.3 - Standardize card, tag, badge, and divider components
 
-## 2026-10-31 — Task A4.3: Standardize Card, Tag, Badge, and Divider Components
+## 2026-10-31 - Task A4.3: Standardize Card, Tag, Badge, and Divider Components
 
-**Task:** Task A4.3 — Standardize card, tag, badge, and divider components
+**Task:** Task A4.3 - Standardize card, tag, badge, and divider components
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `9177e68`
@@ -845,11 +847,11 @@ Updated `/css/components.css` and `/design-preview/index.html`. All 38 routes in
 None. Ready for Task A4.4 accessible interaction state matrix.
 
 ### Exact next task
-Task A4.4 — Implement complete accessible interaction states
+Task A4.4 - Implement complete accessible interaction states
 
-## 2026-10-31 — Task A4.4: Implement Complete Accessible Interaction States
+## 2026-10-31 - Task A4.4: Implement Complete Accessible Interaction States
 
-**Task:** Task A4.4 — Implement complete accessible interaction states
+**Task:** Task A4.4 - Implement complete accessible interaction states
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `f674a80`
@@ -891,11 +893,11 @@ Updated `/css/components.css` and `/design-preview/index.html`. All 38 routes in
 None. Ready for Task A4.5 comprehensive design-system style-guide preview page.
 
 ### Exact next task
-Task A4.5 — Expand design-system style-guide preview page
+Task A4.5 - Expand design-system style-guide preview page
 
-## 2026-10-31 — Task A4.5: Expand Design-System Style-Guide Preview Page
+## 2026-10-31 - Task A4.5: Expand Design-System Style-Guide Preview Page
 
-**Task:** Task A4.5 — Expand design-system style-guide preview page
+**Task:** Task A4.5 - Expand design-system style-guide preview page
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `0e51d60`
@@ -935,11 +937,11 @@ Updated `/design-preview/index.html`. All 38 routes intact.
 None. Ready to proceed to Phase A5 Theme, Accessibility & Responsive Shell.
 
 ### Exact next task
-Task A5.1 — Implement zero-flash theme script and accessible toggle
+Task A5.1 - Implement zero-flash theme script and accessible toggle
 
-## 2026-10-31 — Task A5.1: Implement Zero-Flash Theme Script and Accessible Toggle
+## 2026-10-31 - Task A5.1: Implement Zero-Flash Theme Script and Accessible Toggle
 
-**Task:** Task A5.1 — Implement zero-flash theme script and accessible toggle
+**Task:** Task A5.1 - Implement zero-flash theme script and accessible toggle
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `0e5d74e`
@@ -981,11 +983,11 @@ Added `/js/theme-init.js` and `/js/theme-toggle.js`. All 38 routes intact.
 None. Ready for Task A5.2 responsive navigation header.
 
 ### Exact next task
-Task A5.2 — Build responsive navigation header
+Task A5.2 - Build responsive navigation header
 
-## 2026-10-31 — Task A5.2: Build Responsive Navigation Header
+## 2026-10-31 - Task A5.2: Build Responsive Navigation Header
 
-**Task:** Task A5.2 — Build responsive navigation header
+**Task:** Task A5.2 - Build responsive navigation header
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a9d9d1b`
@@ -1028,11 +1030,11 @@ Added `/css/nav.css`. All 38 routes intact.
 None. Ready for Task A5.3 page shell, landmarks, skip-link, and footer.
 
 ### Exact next task
-Task A5.3 — Build page shell, main landmark, skip-link, and footer
+Task A5.3 - Build page shell, main landmark, skip-link, and footer
 
-## 2026-10-31 — Task A5.3: Build Page Shell, Main Landmark, Skip-Link, and Footer
+## 2026-10-31 - Task A5.3: Build Page Shell, Main Landmark, Skip-Link, and Footer
 
-**Task:** Task A5.3 — Build page shell, main landmark, skip-link, and footer
+**Task:** Task A5.3 - Build page shell, main landmark, skip-link, and footer
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `9c191a3`
@@ -1072,11 +1074,11 @@ Updated `/css/components.css` and `/design-preview/index.html`. All 38 routes in
 None. Ready for Task A5.4 reduced-motion and focus verification.
 
 ### Exact next task
-Task A5.4 — Reduced-motion and focus verification
+Task A5.4 - Reduced-motion and focus verification
 
-## 2026-10-31 — Task A5.4: Reduced-Motion and Focus Verification
+## 2026-10-31 - Task A5.4: Reduced-Motion and Focus Verification
 
-**Task:** Task A5.4 — Reduced-motion and focus verification
+**Task:** Task A5.4 - Reduced-motion and focus verification
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a1f8028`
@@ -1115,11 +1117,11 @@ Added `tests/verify-a11y-tokens.js`. All 38 routes intact.
 None. Ready to proceed to Phase A6 Animation & Micro-Interactions.
 
 ### Exact next task
-Task A6.1 — Standardize motion tokens and micro-interactions
+Task A6.1 - Standardize motion tokens and micro-interactions
 
-## 2026-10-31 — Task A6.1: Standardize Motion Tokens and Micro-Interactions
+## 2026-10-31 - Task A6.1: Standardize Motion Tokens and Micro-Interactions
 
-**Task:** Task A6.1 — Standardize motion tokens and micro-interactions
+**Task:** Task A6.1 - Standardize motion tokens and micro-interactions
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `e20028b`
@@ -1158,11 +1160,11 @@ Updated `/css/components.css`. All 38 routes intact.
 None. Ready for Task A6.2 view transition evaluation and low-end CPU audit.
 
 ### Exact next task
-Task A6.2 — View transition evaluation and device CPU audit
+Task A6.2 - View transition evaluation and device CPU audit
 
-## 2026-10-31 — Task A6.2: View Transition Evaluation and Device CPU Audit
+## 2026-10-31 - Task A6.2: View Transition Evaluation and Device CPU Audit
 
-**Task:** Task A6.2 — View transition evaluation and device CPU audit
+**Task:** Task A6.2 - View transition evaluation and device CPU audit
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `cad1801`
@@ -1201,11 +1203,11 @@ Added `docs/ANIMATION_AND_PERFORMANCE_AUDIT.md`. All 38 routes intact.
 None. Ready to proceed to Phase A7 Architecture Decision & Framework Spike (Hugo vs Astro).
 
 ### Exact next task
-Task A7.1 — Author framework decision analysis document
+Task A7.1 - Author framework decision analysis document
 
-## 2026-10-31 — Task A7.1: Author Framework Decision Analysis Document
+## 2026-10-31 - Task A7.1: Author Framework Decision Analysis Document
 
-**Task:** Task A7.1 — Author framework decision analysis document
+**Task:** Task A7.1 - Author framework decision analysis document
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `1da1d8c`
@@ -1243,11 +1245,11 @@ Added `docs/FRAMEWORK_DECISION.md`. All 38 routes intact.
 None. Ready for Task A7.2 isolated Astro proof-of-concept spike.
 
 ### Exact next task
-Task A7.2 — Create isolated Astro proof-of-concept spike
+Task A7.2 - Create isolated Astro proof-of-concept spike
 
-## 2026-10-31 — Task A7.2: Create Isolated Astro Proof-of-Concept Spike
+## 2026-10-31 - Task A7.2: Create Isolated Astro Proof-of-Concept Spike
 
-**Task:** Task A7.2 — Create isolated Astro proof-of-concept spike
+**Task:** Task A7.2 - Create isolated Astro proof-of-concept spike
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `6cd3d3c`
@@ -1299,11 +1301,11 @@ Added `astro-spike/`. Hugo root build and existing 38 routes intact.
 None. Ready for Task A7.3 benchmark comparison against Hugo control.
 
 ### Exact next task
-Task A7.3 — Benchmark build performance and output fidelity
+Task A7.3 - Benchmark build performance and output fidelity
 
-## 2026-10-31 — Task A7.3: Benchmark Build Performance and Output Fidelity
+## 2026-10-31 - Task A7.3: Benchmark Build Performance and Output Fidelity
 
-**Task:** Task A7.3 — Benchmark build performance and output fidelity
+**Task:** Task A7.3 - Benchmark build performance and output fidelity
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `3b49157`
@@ -1342,11 +1344,11 @@ Added `docs/ASTRO_SPIKE_BENCHMARK.md`. All 38 routes intact.
 None. Ready for Task A7.4 Netlify hosting, redirects, and edge function parity validation in Astro spike.
 
 ### Exact next task
-Task A7.4 — Validate Netlify hosting, redirects, and edge function parity in Astro spike
+Task A7.4 - Validate Netlify hosting, redirects, and edge function parity in Astro spike
 
-## 2026-10-31 — Task A7.4: Validate Netlify Hosting, Redirects, and Edge Function Parity in Astro Spike
+## 2026-10-31 - Task A7.4: Validate Netlify Hosting, Redirects, and Edge Function Parity in Astro Spike
 
-**Task:** Task A7.4 — Validate Netlify hosting, redirects, and edge function parity in Astro spike
+**Task:** Task A7.4 - Validate Netlify hosting, redirects, and edge function parity in Astro spike
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `6aac2e9`
@@ -1392,11 +1394,11 @@ Added `tests/verify-astro-parity.js`. All 38 routes intact.
 None. Ready for Task A7.5 formal migration go/no-go sign-off.
 
 ### Exact next task
-Task A7.5 — Formal migration go/no-go sign-off
+Task A7.5 - Formal migration go/no-go sign-off
 
-## 2026-10-31 — Task A7.5: Formal Migration Go/No-Go Sign-Off
+## 2026-10-31 - Task A7.5: Formal Migration Go/No-Go Sign-Off
 
-**Task:** Task A7.5 — Formal migration go/no-go sign-off
+**Task:** Task A7.5 - Formal migration go/no-go sign-off
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `4ed983f`
@@ -1440,11 +1442,11 @@ Added `docs/MIGRATION_DECISION_SIGNOFF.md`. All 38 routes intact.
 None. Ready to proceed to Phase A8 Astro Static Architecture Setup.
 
 ### Exact next task
-Task A8.1 — Configure Astro static architecture and project structure
+Task A8.1 - Configure Astro static architecture and project structure
 
-## 2026-10-31 — Task A8.1: Initialize Production Astro Architecture
+## 2026-10-31 - Task A8.1: Initialize Production Astro Architecture
 
-**Task:** Task A8.1 — Initialize production Astro structure
+**Task:** Task A8.1 - Initialize production Astro structure
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `7b77cd5`
@@ -1490,11 +1492,11 @@ Added root Astro build configuration without modifying Hugo source paths. All 38
 None. Ready for Task A8.2 base layouts and tokenized design system.
 
 ### Exact next task
-Task A8.2 — Implement static output and base layout
+Task A8.2 - Implement static output and base layout
 
-## 2026-10-31 — Task A8.2: Implement Production Base Layout and Static Shell
+## 2026-10-31 - Task A8.2: Implement Production Base Layout and Static Shell
 
-**Task:** Task A8.2 — Implement static output and base layout
+**Task:** Task A8.2 - Implement static output and base layout
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `9e85702`
@@ -1539,11 +1541,11 @@ Added modular layout components in `src/`. Zero changes to Hugo sources or exist
 None. Ready for Task A8.3 reading existing Markdown content without source-path changes.
 
 ### Exact next task
-Task A8.3 — Read existing Markdown without source-path changes
+Task A8.3 - Read existing Markdown without source-path changes
 
-## 2026-10-31 — Task A8.3: Read Existing Markdown Without Source-Path Changes
+## 2026-10-31 - Task A8.3: Read Existing Markdown Without Source-Path Changes
 
-**Task:** Task A8.3 — Read existing Markdown without source-path changes
+**Task:** Task A8.3 - Read existing Markdown without source-path changes
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `505a2f2`
@@ -1592,11 +1594,11 @@ Zero source files moved or modified. 100% legacy source preservation verified.
 None. Ready for Task A8.4 porting homepage to Astro.
 
 ### Exact next task
-Task A8.4 — Port home page
+Task A8.4 - Port home page
 
-## 2026-10-31 — Task A8.4: Migrate Homepage to Astro
+## 2026-10-31 - Task A8.4: Migrate Homepage to Astro
 
-**Task:** Task A8.4 — Port home page
+**Task:** Task A8.4 - Port home page
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `7f8e43c`
@@ -1639,11 +1641,11 @@ Added `src/pages/index.astro` with complete content parity. All 38 legacy routes
 None. Ready for Task A8.5 porting About page and aliases.
 
 ### Exact next task
-Task A8.5 — Port About page and aliases
+Task A8.5 - Port About page and aliases
 
-## 2026-10-31 — Task A8.5: Migrate About Page and Legacy Aliases
+## 2026-10-31 - Task A8.5: Migrate About Page and Legacy Aliases
 
-**Task:** Task A8.5 — Port About page and aliases
+**Task:** Task A8.5 - Port About page and aliases
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `f9312ee`
@@ -1687,11 +1689,11 @@ Added `/about/`, `/about-us/`, `/about-hugo/`, and `/contact/` pages in Astro. A
 None. Ready for Task A8.6 porting Portfolio and Projects pages.
 
 ### Exact next task
-Task A8.6 — Port Portfolio and Projects pages
+Task A8.6 - Port Portfolio and Projects pages
 
-## 2026-10-31 — Task A8.6: Migrate Portfolio and Projects Pages
+## 2026-10-31 - Task A8.6: Migrate Portfolio and Projects Pages
 
-**Task:** Task A8.6 — Port Portfolio and Projects pages
+**Task:** Task A8.6 - Port Portfolio and Projects pages
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `645654e`
@@ -1733,11 +1735,11 @@ Added `/portfolio/` and `/projects/` pages in Astro. All routes intact.
 None. Ready for Task A8.7 porting posts and series index.
 
 ### Exact next task
-Task A8.7 — Port posts and series index
+Task A8.7 - Port posts and series index
 
-## 2026-10-31 — Task A8.7: Migrate Posts and Series Indexes
+## 2026-10-31 - Task A8.7: Migrate Posts and Series Indexes
 
-**Task:** Task A8.7 — Port posts and series index
+**Task:** Task A8.7 - Port posts and series index
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a356ed5`
@@ -1781,11 +1783,11 @@ Added `/posts/` and `/posts/ai_playground_series/` pages in Astro. All routes in
 None. Ready for Task A8.8 porting the first long-form article.
 
 ### Exact next task
-Task A8.8 — Port one article and verify content parity
+Task A8.8 - Port one article and verify content parity
 
-## 2026-10-31 — Task A8.8: Migrate First Long-Form Article and Solve Multi-H1 Defect
+## 2026-10-31 - Task A8.8: Migrate First Long-Form Article and Solve Multi-H1 Defect
 
-**Task:** Task A8.8 — Port one article and verify content parity
+**Task:** Task A8.8 - Port one article and verify content parity
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a6c568d`
@@ -1827,11 +1829,11 @@ Added Article 01 page in Astro. All routes intact.
 None. Ready for Task A8.9 porting remaining articles in small batches.
 
 ### Exact next task
-Task A8.9 — Port remaining articles in small batches
+Task A8.9 - Port remaining articles in small batches
 
-## 2026-10-31 — Task A8.9: Migrate Articles 02 and 03 (Batch 1)
+## 2026-10-31 - Task A8.9: Migrate Articles 02 and 03 (Batch 1)
 
-**Task:** Task A8.9 — Port remaining articles in small batches (Articles 02 & 03)
+**Task:** Task A8.9 - Port remaining articles in small batches (Articles 02 & 03)
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `3515ae8`
@@ -1871,11 +1873,11 @@ Added Articles 02 and 03 in Astro. All routes intact.
 None. Ready for Batch 2 (Articles 04 and 05).
 
 ### Exact next task
-Task A8.9 (Batch 2) — Migrate Articles 04 and 05
+Task A8.9 (Batch 2) - Migrate Articles 04 and 05
 
-## 2026-10-31 — Task A8.9: Migrate Articles 04 and 05 (Batch 2)
+## 2026-10-31 - Task A8.9: Migrate Articles 04 and 05 (Batch 2)
 
-**Task:** Task A8.9 — Port remaining articles in small batches (Articles 04 & 05)
+**Task:** Task A8.9 - Port remaining articles in small batches (Articles 04 & 05)
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a335d45`
@@ -1915,11 +1917,11 @@ Added Articles 04 and 05 in Astro. All routes intact.
 None. Ready for Batch 3 (Article 06).
 
 ### Exact next task
-Task A8.9 (Batch 3) — Migrate Article 06
+Task A8.9 (Batch 3) - Migrate Article 06
 
-## 2026-10-31 — Task A8.9: Migrate Article 06 (Batch 3)
+## 2026-10-31 - Task A8.9: Migrate Article 06 (Batch 3)
 
-**Task:** Task A8.9 — Port remaining articles in small batches (Article 06)
+**Task:** Task A8.9 - Port remaining articles in small batches (Article 06)
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `f30960d`
@@ -1957,11 +1959,11 @@ Added Article 06 in Astro. All routes intact.
 None. Ready for Task A8.10 porting legal and policy pages.
 
 ### Exact next task
-Task A8.10 — Port legal pages
+Task A8.10 - Port legal pages
 
-## 2026-10-31 — Task A8.10: Migrate Legal and Policy Pages
+## 2026-10-31 - Task A8.10: Migrate Legal and Policy Pages
 
-**Task:** Task A8.10 — Port legal pages
+**Task:** Task A8.10 - Port legal pages
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a8e1ed6`
@@ -2005,11 +2007,11 @@ Added all 10 legal and policy pages in Astro. All routes intact.
 None. Ready for Task A8.11 porting sitemap and static documents.
 
 ### Exact next task
-Task A8.11 — Port sitemap and static documents
+Task A8.11 - Port sitemap and static documents
 
-## 2026-10-31 — Task A8.11: Port Sitemap and Static Documents
+## 2026-10-31 - Task A8.11: Port Sitemap and Static Documents
 
-**Task:** Task A8.11 — Port sitemap and static documents
+**Task:** Task A8.11 - Port sitemap and static documents
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `34ad5a1`
@@ -2049,11 +2051,11 @@ Ported `/sitemap/` and `/sitemap.xml`. All 38 routes intact.
 None. Ready for Task A8.12 rebuilding feed, JSON, and Markdown endpoints.
 
 ### Exact next task
-Task A8.12 — Rebuild feed/JSON/Markdown outputs
+Task A8.12 - Rebuild feed/JSON/Markdown outputs
 
-## 2026-10-31 — Task A8.12: Rebuild Feed, JSON, and Markdown Endpoints
+## 2026-10-31 - Task A8.12: Rebuild Feed, JSON, and Markdown Endpoints
 
-**Task:** Task A8.12 — Rebuild feed/JSON/Markdown outputs
+**Task:** Task A8.12 - Rebuild feed/JSON/Markdown outputs
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `57e7af6`
@@ -2102,11 +2104,11 @@ Ported `/index.json` and `/index.md`, plus markdown outputs. All 38 routes intac
 None. Ready for Task A8.13 reconciling Netlify Edge Function and response headers.
 
 ### Exact next task
-Task A8.13 — Reconcile Netlify Edge Function and headers
+Task A8.13 - Reconcile Netlify Edge Function and headers
 
-## 2026-10-31 — Task A8.13: Reconcile Netlify Edge Function and Headers
+## 2026-10-31 - Task A8.13: Reconcile Netlify Edge Function and Headers
 
-**Task:** Task A8.13 — Reconcile Netlify Edge Function and headers
+**Task:** Task A8.13 - Reconcile Netlify Edge Function and headers
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `5f0b057`
@@ -2145,11 +2147,11 @@ Zero regressions. 100% parity verified between control and Astro build targets.
 Phase A8 is COMPLETE. Ready to begin Phase A9 page-by-page visual refinement.
 
 ### Exact next task
-Task A9.1 — Refine homepage visual hierarchy
+Task A9.1 - Refine homepage visual hierarchy
 
-## 2026-10-31 — Task A9.1: Refine Homepage Visual Hierarchy
+## 2026-10-31 - Task A9.1: Refine Homepage Visual Hierarchy
 
-**Task:** Task A9.1 — Refine homepage visual hierarchy
+**Task:** Task A9.1 - Refine homepage visual hierarchy
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `a40cb8e`
@@ -2190,11 +2192,11 @@ Refined `/index.html`. All 38 routes intact.
 None. Ready for Task A9.2 refining About and Portfolio pages.
 
 ### Exact next task
-Task A9.2 — Refine About and Portfolio pages
+Task A9.2 - Refine About and Portfolio pages
 
-## 2026-10-31 — Task A9.2: Refine About and Portfolio Pages
+## 2026-10-31 - Task A9.2: Refine About and Portfolio Pages
 
-**Task:** Task A9.2 — Refine About and Portfolio pages
+**Task:** Task A9.2 - Refine About and Portfolio pages
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `b2d590d`
@@ -2235,11 +2237,11 @@ Standardized `/about/` and `/portfolio/`. All 38 routes intact.
 None. Ready for Task A9.3 refining Projects and project detail layouts.
 
 ### Exact next task
-Task A9.3 — Refine Projects and project detail layouts
+Task A9.3 - Refine Projects and project detail layouts
 
-## 2026-10-31 — Task A9.3: Refine Projects Presentation and Detail Layouts
+## 2026-10-31 - Task A9.3: Refine Projects Presentation and Detail Layouts
 
-**Task:** Task A9.3 — Refine Projects and project detail layouts
+**Task:** Task A9.3 - Refine Projects and project detail layouts
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `07d64df`
@@ -2276,11 +2278,11 @@ Verified `/projects/`. All 38 routes intact.
 None. Ready for Task A9.4 refining blog index and article reading layout.
 
 ### Exact next task
-Task A9.4 — Refine blog index and article reading layout
+Task A9.4 - Refine blog index and article reading layout
 
-## 2026-10-31 — Task A9.4: Refine Blog Index and Long-Form Reading Experience
+## 2026-10-31 - Task A9.4: Refine Blog Index and Long-Form Reading Experience
 
-**Task:** Task A9.4 — Refine blog index and article reading layout
+**Task:** Task A9.4 - Refine blog index and article reading layout
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `4abd292`
@@ -2319,11 +2321,11 @@ Refined blog layouts. All 38 routes intact.
 None. Ready for Task A9.5 standardizing legal, sitemap, and document pages.
 
 ### Exact next task
-Task A9.5 — Refine legal, sitemap, and document pages
+Task A9.5 - Refine legal, sitemap, and document pages
 
-## 2026-10-31 — Task A9.5: Standardize Legal, Sitemap, and Document Pages
+## 2026-10-31 - Task A9.5: Standardize Legal, Sitemap, and Document Pages
 
-**Task:** Task A9.5 — Refine legal, sitemap, and document pages
+**Task:** Task A9.5 - Refine legal, sitemap, and document pages
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `6c7da12`
@@ -2362,11 +2364,11 @@ Standardized legal and sitemap pages. All 38 routes intact.
 Phase A9 is COMPLETE. Ready to begin Phase A10 Publishing Workflow and Documentation.
 
 ### Exact next task
-Task A10.1 — Author writing and publishing guide
+Task A10.1 - Author writing and publishing guide
 
-## 2026-10-31 — Task A10.1: Author Writing and Publishing Guide
+## 2026-10-31 - Task A10.1: Author Writing and Publishing Guide
 
-**Task:** Task A10.1 — Author writing and publishing guide
+**Task:** Task A10.1 - Author writing and publishing guide
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `0feb93e`
@@ -2403,11 +2405,11 @@ Added `docs/WRITING_AND_PUBLISHING.md`. All 38 routes intact.
 None. Ready for Task A10.2 adding reusable article archetype template.
 
 ### Exact next task
-Task A10.2 — Add article authoring template
+Task A10.2 - Add article authoring template
 
-## 2026-10-31 — Task A10.2: Add Article Authoring Template
+## 2026-10-31 - Task A10.2: Add Article Authoring Template
 
-**Task:** Task A10.2 — Add article authoring template
+**Task:** Task A10.2 - Add article authoring template
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `b07caf4`
@@ -2446,11 +2448,11 @@ Updated template archetype and scaffolding script. All 38 routes intact.
 None. Ready for Task A10.3 evaluating browser CMS options.
 
 ### Exact next task
-Task A10.3 — Evaluate browser CMS options
+Task A10.3 - Evaluate browser CMS options
 
-## 2026-10-31 — Task A10.3: Evaluate Browser Git CMS Options
+## 2026-10-31 - Task A10.3: Evaluate Browser Git CMS Options
 
-**Task:** Task A10.3 — Evaluate browser CMS options
+**Task:** Task A10.3 - Evaluate browser CMS options
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `b06379d`
@@ -2486,11 +2488,11 @@ Added `docs/CMS_EVALUATION.md`. All 38 routes intact.
 Phase A10 is COMPLETE. Ready to begin Phase A11 Full Regression, Switch Netlify Publish, and Final Acceptance Gate.
 
 ### Exact next task
-Task A11.1 — Complete route and content regression
+Task A11.1 - Complete route and content regression
 
-## 2026-10-31 — Task A11.1: Complete Route and Content Regression
+## 2026-10-31 - Task A11.1: Complete Route and Content Regression
 
-**Task:** Task A11.1 — Complete route and content regression
+**Task:** Task A11.1 - Complete route and content regression
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `17946cd`
@@ -2530,11 +2532,11 @@ Verified 100% parity across all 38 legacy routes and content files.
 None. Ready for Task A11.2 visual regression matrix.
 
 ### Exact next task
-Task A11.2 — Complete visual regression matrix
+Task A11.2 - Complete visual regression matrix
 
-## 2026-10-31 — Task A11.2: Complete Visual Regression Matrix
+## 2026-10-31 - Task A11.2: Complete Visual Regression Matrix
 
-**Task:** Task A11.2 — Complete visual regression matrix
+**Task:** Task A11.2 - Complete visual regression matrix
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `ef88300`
@@ -2572,11 +2574,11 @@ Verified visual compliance across all representative templates. All 38 routes in
 None. Ready for Task A11.3 accessibility regression.
 
 ### Exact next task
-Task A11.3 — Complete accessibility regression
+Task A11.3 - Complete accessibility regression
 
-## 2026-10-31 — Task A11.3: Complete Accessibility Regression
+## 2026-10-31 - Task A11.3: Complete Accessibility Regression
 
-**Task:** Task A11.3 — Complete accessibility regression
+**Task:** Task A11.3 - Complete accessibility regression
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `1d37ee3`
@@ -2615,11 +2617,11 @@ Verified 100% WCAG 2.2 AA compliance. All 38 routes intact.
 None. Ready for Task A11.4 performance regression.
 
 ### Exact next task
-Task A11.4 — Complete performance regression
+Task A11.4 - Complete performance regression
 
-## 2026-10-31 — Task A11.4: Complete Performance Regression
+## 2026-10-31 - Task A11.4: Complete Performance Regression
 
-**Task:** Task A11.4 — Complete performance regression
+**Task:** Task A11.4 - Complete performance regression
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `b31797f`
@@ -2659,11 +2661,11 @@ Added `tests/verify-performance-budgets.js`. All 38 routes intact.
 None. Ready for Task A11.5 Netlify build command and publish directory configuration.
 
 ### Exact next task
-Task A11.5 — Update Netlify build command & publish directory
+Task A11.5 - Update Netlify build command & publish directory
 
-## 2026-10-31 — Task A11.5: Complete Netlify Deploy Preview Acceptance
+## 2026-10-31 - Task A11.5: Complete Netlify Deploy Preview Acceptance
 
-**Task:** Task A11.5 — Complete Netlify deploy preview acceptance
+**Task:** Task A11.5 - Complete Netlify deploy preview acceptance
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `dcdfacd`
@@ -2708,11 +2710,11 @@ Production build publish target redirected to `dist/`. All 38 routes and static 
 None. Ready for Task A11.6 production release acceptance and benchmarks documentation.
 
 ### Exact next task
-Task A11.6 — Production release and post-deploy checks
+Task A11.6 - Production release and post-deploy checks
 
-## 2026-10-31 — Task A11.6: Production Release Acceptance and Benchmarks
+## 2026-10-31 - Task A11.6: Production Release Acceptance and Benchmarks
 
-**Task:** Task A11.6 — Production release and post-deploy checks
+**Task:** Task A11.6 - Production release and post-deploy checks
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `bce95c1`
@@ -2765,9 +2767,9 @@ None. Full migration plan from Phase A0 to Phase A11 complete and approved for p
 ### Exact next task
 Review and Quality Hardening
 
-## 2026-10-31 — Review & Quality Hardening: 404 Page, Dynamic Post Routing, and Edge Negotiation Guards
+## 2026-10-31 - Review & Quality Hardening: 404 Page, Dynamic Post Routing, and Edge Negotiation Guards
 
-**Task:** Review & Quality Hardening — Edge Guards, Dynamic Routing, 404 Recovery, and Output Directory Robustness
+**Task:** Review & Quality Hardening - Edge Guards, Dynamic Routing, 404 Recovery, and Output Directory Robustness
 **Status:** COMPLETE
 **Branch:** `feature/portfolio`
 **HEAD before:** `7b083dd`
@@ -2818,7 +2820,7 @@ None. All edge risks, missing pages, and test weaknesses are fully addressed.
 ### Exact next task
 Task A12: Container Scroll Animations & Feature-Flagged Palette System
 
-## 2026-11-01 — Task A12: Container Scroll Animations, 4 Technical Engineering Color Palettes, and Feature-Flagged Switcher
+## 2026-11-01 - Task A12: Container Scroll Animations, 4 Technical Engineering Color Palettes, and Feature-Flagged Switcher
 
 **Task:** Container Scroll Animations, 4 WCAG AA Palettes (Dark/Light), and Feature-Flagged Palette Switcher UI
 **Status:** COMPLETE
@@ -2828,7 +2830,7 @@ Task A12: Container Scroll Animations & Feature-Flagged Palette System
 ### Objective
 1. Implement fluid, high-performance scroll-driven container animations across cards, hero panels, callouts, and timelines with progressive IntersectionObserver enhancement, staggered layout grid delays, and strict `prefers-reduced-motion: reduce` neutralization.
 2. Curate 4 top-tier professional engineering color palettes tailored for technical portfolios:
-   - Palette 1: Precision Cyan / Slate (`cyan`) — Default
+   - Palette 1: Precision Cyan / Slate (`cyan`) - Default
    - Palette 2: Terminal Emerald / Matrix Dark (`emerald`)
    - Palette 3: Warm Editorial / Monokai Sand (`amber`)
    - Palette 4: Cobalt Royal / Electric Indigo (`indigo`)

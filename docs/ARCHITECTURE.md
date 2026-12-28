@@ -8,7 +8,7 @@
 
 ## 1. Directory Structure & Modern Component Architecture
 
-The platform operates as a modern component-driven static site using Astro 5/7 and TypeScript. All legacy Hugo dependencies, Go template partials, and vendor theme submodules have been completely decommissioned.
+The platform operates as a modern component-driven static site using Astro 7.4.4 and TypeScript. All legacy Hugo dependencies, Go template partials, and vendor theme submodules have been completely decommissioned.
 
 ```
 deardhruv.com/

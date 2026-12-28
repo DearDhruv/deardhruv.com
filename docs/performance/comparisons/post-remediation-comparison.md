@@ -32,7 +32,7 @@ In accordance with **Plan Non-Negotiable Rule 4** ("Do not invent PageSpeed/Ligh
 | **Lab (Desktop)** | Total Blocking Time (TBT) | ≤ 50 ms | 0 ms | 0ms main-thread lock | ✅ PASS |
 | **Lab (Desktop)** | Speed Index | ≤ 1,300 ms | 400 ms (0.4s) | 69% under budget | ✅ PASS |
 | **Budget** | Total Uncompressed CSS | < 45.0 KB | 44.94 KB | Passed (< 45 KB) | ✅ PASS |
-| **Budget** | Total Client JS | < 5.0 KB | 4.51 KB | Zero framework runtime | ✅ PASS |
+| **Budget** | Total Client JS | < 5.0 KB | 4.67 KB | Zero framework runtime | ✅ PASS |
 | **Budget** | Client Hydration Bundles | 0 KB | 0 KB | Pure static HTML | ✅ PASS |
 | **UX & Touch** | Touch Clipping & Containment | No bleed / no box highlights | 100% contained | 14 automated assertions | ✅ PASS |
 | **Accessibility** | Category Score / Tokens | 100 / 100 | 100 / 100 | 22 token & contrast checks | ✅ PASS |

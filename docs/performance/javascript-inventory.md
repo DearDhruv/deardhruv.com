@@ -19,9 +19,9 @@ DearDhruv.com enforces a strict **Zero-Framework Client Hydration** policy:
 
 | Script File | Uncompressed Size | Gzip Size | Placement | Purpose | Dependencies |
 | :--- | :---: | :---: | :--- | :--- | :--- |
-| `js/theme-init.js` | 0.98 KB (1,003 B) | ~0.4 KB | `<head>` inline | Reads `localStorage` / `prefers-color-scheme` and sets `data-theme` and `data-palette` before first paint, completely eliminating theme flashing (FOUC). | None (Vanilla) |
-| `js/theme-toggle.js` | 3.53 KB (3,615 B) | ~1.1 KB | Deferred in `<body>` | Binds click and keyboard events for theme switching (light/dark), mobile navigation drawer toggle, and palette selection bar. | None (Vanilla) |
-| **Total Client JS** | **4.51 KB** | **~1.5 KB** | n/a | **Budget: < 5.0 KB uncompressed** | **None** |
+| `js/theme-init.js` | 0.98 KB (1,007 B) | ~0.4 KB | `<head>` inline | Reads `localStorage` / `prefers-color-scheme` and sets `data-theme` and `data-palette` before first paint, completely eliminating theme flashing (FOUC). | None (Vanilla) |
+| `js/theme-toggle.js` | 3.69 KB (3,780 B) | ~1.2 KB | Deferred in `<body>` | Binds click and keyboard events for theme switching (light/dark), mobile navigation drawer toggle, and palette selection bar. | None (Vanilla) |
+| **Total Client JS** | **4.67 KB** | **~1.6 KB** | n/a | **Budget: < 5.0 KB uncompressed** | **None** |
 
 ---
 
