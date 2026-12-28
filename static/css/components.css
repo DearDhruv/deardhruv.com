@@ -1,4 +1,4 @@
-.prose a,
+.prose a:not(.btn),
 .content-link {
   color: var(--color-accent);
   text-decoration: underline;
@@ -8,7 +8,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .prose a:hover,
+  .prose a:not(.btn):hover,
   .content-link:hover {
     color: var(--color-accent-hover);
     text-decoration-color: var(--color-accent-hover);

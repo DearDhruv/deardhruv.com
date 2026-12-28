@@ -39,7 +39,9 @@ This portfolio separates my **independent engineering products** from **selected
 **Tech:** Kotlin Multiplatform (CMP 1.13), C++20 / NDK (JNI), llama.cpp v1.2.0 (`b13368`, GGML v1.3.0), Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift (`mlx-swift-lm` 2.31.3) / Metal GPU, stable-diffusion.cpp, SQLDelight  
 **Status:** v1.0.0 Released via Firebase App Distribution (v1.0.1 in dev) &middot; Managed directly via deardhruv.com &middot; **18+** only &middot; iOS 18.2+ in development
 
-An on-device-first multimodal AI workstation (`com.deardhruv.aiplayground`, v1.0.0 released build `261227002`, v1.0.1 in dev) that runs open LLMs (`Llama 3.2`, `Gemma 3`, `Qwen2.5`, `DeepSeek R1 Distill`, `Mistral`, `Phi-4 Mini`, `OLMoE`, `SmolVLM2 500M`) and curated diffusion models (`SD-Turbo`, `SD3 Medium`, `Bonsai Image Ternary 4B`) directly on mobile silicon (RAM: 4 GB+ lightweight text, 6–8 GB+ recommended for 1B–3B & SD-Turbo, 8–12 GB+ for 4B–8B & Bonsai 4B). Because Google suspended the earlier Google Play listing (`com.deardhruv.llmplayground`), I manage distribution directly on **deardhruv.com** and release Android builds via **Firebase App Distribution** (`ai-playground-deardhruv`) with **18+** age assurance, an on-device guard classifier (`Qwen3Guard-Gen-0.6B`, Policy A3), a runtime **Content safety** toggle (default `STRICT`, minors floor always on), a **5,026-hash / 322-repo** import denylist, curated-only image models, and visible `"AI Generated"` output provenance.
+An on-device multimodal AI workstation (`com.deardhruv.aiplayground`, v1.0.0 released, v1.0.1 in dev) running open LLMs (`Llama 3.2`, `Gemma 3`, `Qwen2.5`, `DeepSeek R1 Distill`, `Mistral`, `Phi-4 Mini`, `OLMoE`, `SmolVLM2 500M`) and curated diffusion models (`SD-Turbo`, `SD3 Medium`, `Bonsai Image Ternary 4B`) directly on mobile silicon.
+
+No longer distributed on Google Play — Android builds ship directly via **Firebase App Distribution** (`ai-playground-deardhruv`) with 18+ age assurance, Policy A3 guard checks (`Qwen3Guard-Gen-0.6B`), a runtime Content safety toggle (minors floor always on), a 5,026-hash / 322-repo import denylist, and visible `"AI Generated"` provenance marks.
 
 - **Multi-Engine On-Device Runtimes:** Runs GGUF models via high-performance `llama.cpp` JNI bindings with dynamic multi-binary `LlamaEngineLoader` (OpenCL/Vulkan GPU routing on Android and native Metal GPU on iOS), Safetensors models via Apple MLX Swift on iOS, and MediaPipe `.task` models.
 - **Dual-Model Speculative Turbo Decoding:** Couples compact companion draft models (e.g. Qwen 2.5 0.5B) with target models (e.g. Llama 3.2 1B). Dynamic draft context capping and KV cache session pre-warming double decoding throughput on local mobile silicon without VRAM exhaustion.
@@ -97,7 +99,7 @@ A fast, clean companion, smart launcher, and app hub engineered specifically for
 
 ## 💼 Selected Work by Employer
 
-### 3. Digital Commerce & In-Store Android Touch Systems
+### 1. Digital Commerce & In-Store Android Touch Systems
 **Role:** Lead Android Engineer  
 **Tech:** Kotlin, Jetpack Compose, Clean Architecture, MVI, Custom Android OS, Hardware HAL  
 
@@ -112,7 +114,7 @@ Engineering innovative digital commerce applications and in-store interactive ex
 
 ---
 
-### 4. PLANOLY Visual Planner & StoriesEdit Template Editor
+### 2. PLANOLY Visual Planner & StoriesEdit Template Editor
 **Role:** Senior Android Developer  
 **Tech:** Kotlin, Java, Jetpack Compose, MVP/MVVM, FFmpeg, Photo Manipulation APIs  
 
@@ -128,7 +130,7 @@ Engineered key creative features for PLANOLY (visual planner for Instagram and P
 
 ---
 
-### 5. Client Android Applications & Mobile Engineering Leadership
+### 3. Client Android Applications & Mobile Engineering Leadership
 **Role:** Tech Lead | Android Engineer  
 **Tech:** Android SDK, Java, Kotlin, Agile Engineering, Architecture Consulting  
 
@@ -143,7 +145,7 @@ Led engineering teams delivering diverse Android applications for enterprise cli
 
 ---
 
-### 6. Mobile Platform Delivery & UI Automation
+### 4. Mobile Platform Delivery & UI Automation
 **Role:** Team Lead | Senior Android Developer  
 **Tech:** Android SDK, UI Automator, Clean Architecture, Automated Testing  
 
@@ -157,7 +159,7 @@ Designed, developed, tested, and deployed high-performance mobile applications w
 
 ---
 
-### 7. Early Android, Interactive Games & iPhone Development
+### 5. Early Android, Interactive Games & iPhone Development
 **Role:** Junior Android Developer  
 **Tech:** Android SDK, Java, Objective-C, Game Loops  
 
@@ -167,7 +169,7 @@ Built early commercial Android applications, interactive 2D mobile games, and co
 
 ---
 
-### 8. Early Engineering Foundation & Training
+### 6. Early Engineering Foundation & Training
 - **Orane Inc (Oct 2011 – Dec 2011):** Junior Android Developer: research into Android animations and game mechanics.  
   > **Worked at:** Orane Inc &middot; **Role:** Junior Android Developer &middot; **Period:** Oct 2011–Dec 2011
 - **DataSoft (Feb 2011 – May 2011):** Trainee: created an accessible mobile application catering to the needs of visually impaired individuals.  

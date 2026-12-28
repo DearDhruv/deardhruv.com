@@ -132,8 +132,8 @@ const homeSchemas = [
 
       <div class="layout-grid-2">
         <a href="/portfolio/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Domain 01</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Domain 01</span>
             <span class="badge">Battle-Tested</span>
           </div>
           <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">Android & Native Architecture</h3>
@@ -152,8 +152,8 @@ const homeSchemas = [
         </a>
 
         <a href="/projects/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Domain 02</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Domain 02</span>
             <span class="badge">Production</span>
           </div>
           <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">Kotlin Multiplatform (KMP/CMP)</h3>
@@ -172,8 +172,8 @@ const homeSchemas = [
         </a>
 
         <a href="/posts/ai_playground_series/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Domain 03</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Domain 03</span>
             <span class="badge">Offline-First</span>
           </div>
           <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">On-Device AI & Edge Compute</h3>
@@ -194,8 +194,8 @@ const homeSchemas = [
         </a>
 
         <a href="/portfolio/" class="card card-interactive" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">Domain 04</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">Domain 04</span>
             <span class="badge">Enterprise</span>
           </div>
           <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0;">Commerce & Hardware Integration</h3>
@@ -231,9 +231,9 @@ const homeSchemas = [
         <!-- AI Playground -->
         <article class="card card-interactive">
           <div style="margin-bottom: var(--space-3);">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 01</span>
-              <span class="badge">v1.0.0 &middot; Firebase Dist. &middot; 18+</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">System 01</span>
+              <span class="badge">v1.0.0 &middot; 18+</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
               <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
@@ -243,16 +243,15 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            <em>Private AI. Right on device.</em> <strong>v1.0.0</strong> (<code>com.deardhruv.aiplayground</code>, <strong>18+</strong>) is live on <strong>Firebase App Distribution</strong> (<code>v1.0.1</code> in dev), running open LLMs and curated diffusion models locally (<code>llama.cpp</code> v1.2.0, LiteRT-LM, Apple MLX Metal) with <code>fork()</code> Vulkan crash isolation, Policy A3 guard checks, a runtime Content safety toggle (hard floor always on), and pure-KMP document parsing.
+            <em>Private AI. Right on device.</em> On-device LLM chat and curated diffusion on Android &amp; iOS via <code>llama.cpp</code>, LiteRT-LM, and Apple MLX, with <code>fork()</code> crash isolation and layered safety checks. Live on Firebase App Distribution.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
             <span class="chip">Compose MP</span>
-            <span class="chip">18+ Only</span>
-            <span class="chip">Firebase Dist.</span>
             <span class="chip">llama.cpp</span>
             <span class="chip">LiteRT</span>
             <span class="chip">MLX/Metal</span>
+            <span class="chip">18+ Only</span>
           </div>
           <div class="layout-cluster">
             <a href="https://appdistribution.firebase.dev/i/a2446262425ddbc3" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
@@ -269,11 +268,11 @@ const homeSchemas = [
                 <line x1="12" y1="8" x2="12" y2="12"></line>
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              <span>Distribution &amp; Legal</span>
+              <span>Details &amp; Legal</span>
             </a>
             <a href="/posts/ai_playground_series/" class="btn btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              <span>Read Series</span>
+              <span>Series</span>
             </a>
           </div>
         </article>
@@ -281,9 +280,9 @@ const homeSchemas = [
         <!-- VelociHue -->
         <article class="card card-interactive">
           <div style="margin-bottom: var(--space-3);">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 02</span>
-              <span class="badge">Flagship &middot; Multiplatform Game</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">System 02</span>
+              <span class="badge">Multiplatform Game</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
               <img src="/images/velocihue-icon.png" alt="VelociHue app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
@@ -293,12 +292,12 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            A high-framerate arcade action game (<code>v0.1.9</code> Stable, <code>v0.1.10</code> prepared) in Kotlin Multiplatform (Kotlin 2.5, CMP 1.13) for Android, Android TV, and iOS. Runs at 60–120 FPS with Boost &amp; Overdrive, Cloud Firestore v5 sync, native in-app reviews, UMP ad consent (no ads on TV), offline run starts, 3 languages (EN/DE/ES), and 29 achievements.
+            High-framerate arcade game (<code>v0.1.9</code>) in Kotlin Multiplatform for Android, Android TV, and iOS. 60–120 FPS gameplay with Boost &amp; Overdrive, Cloud Firestore sync, UMP ad consent, and 29 achievements.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">KMP</span>
             <span class="chip">Compose MP</span>
-            <span class="chip">Cloud Firestore</span>
+            <span class="chip">Firestore</span>
             <span class="chip">Android TV</span>
             <span class="chip">SDK 37</span>
           </div>
@@ -321,9 +320,9 @@ const homeSchemas = [
         <!-- Open Store -->
         <article class="card card-interactive">
           <div style="margin-bottom: var(--space-3);">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);">
-              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700;">System 03</span>
-              <span class="badge">Utility &middot; Android TV App Hub</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2);">
+              <span style="font-family: var(--font-mono); font-size: var(--font-overline); text-transform: uppercase; color: var(--color-accent); font-weight: 700; white-space: nowrap;">System 03</span>
+              <span class="badge">Android TV Hub</span>
             </div>
             <h3 style="font-size: var(--font-h3); margin: 0 0 var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2);">
               <img src="/images/openstore-icon.png" alt="Open Store app icon" width="28" height="28" style="width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;" />
@@ -333,13 +332,12 @@ const homeSchemas = [
             </h3>
           </div>
           <p style="color: var(--color-text-secondary); font-size: var(--font-body-small); line-height: 1.6; margin-bottom: var(--space-4);">
-            A fast, ad-free companion, smart launcher, and app hub for Android TV and Google TV (<code>v1.0.7</code> Production, <code>v1.0.8</code> in dev) built with Kotlin 2.5 and Jetpack Compose for TV. Features a 1-click Play Store gateway, TV apps drawer with search, reorderable 6-slot favorites, storage health monitor, 10 OLED themes, 10 languages (RTL), native legal reader (no WebView), and a <strong>Share Usage Data</strong> toggle (<code>v1.0.8</code>).
+            Ad-free app hub and smart launcher for Android TV and Google TV (<code>v1.0.7</code>). One-click Play Store gateway, searchable apps drawer, 6-slot favorites, storage gauge, and 10 OLED themes.
           </p>
           <div class="layout-cluster" style="margin-bottom: var(--space-6);">
             <span class="chip">Android TV</span>
-            <span class="chip">Compose for TV</span>
+            <span class="chip">Compose TV</span>
             <span class="chip">D-Pad Focus</span>
-            <span class="chip">Storage Health</span>
             <span class="chip">SDK 37</span>
           </div>
           <div class="layout-cluster">

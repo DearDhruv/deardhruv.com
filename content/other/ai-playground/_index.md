@@ -7,7 +7,8 @@ description = "AI Playground: On-Device AI (Local Core rebrand). v1.0.0 released
   <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core app icon" width="72" height="72" style="width: 72px; height: 72px; border-radius: 16px; display: block; flex-shrink: 0;" />
   <div>
     <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">AI Playground: On-Device AI</div>
-    <div style="color: var(--color-text-secondary); font-size: 0.95rem;">Private AI. Right on device. &middot; <code>com.deardhruv.aiplayground</code> &middot; v1.0.0 Released (v1.0.1 in dev, 18+ only)</div>
+    <div style="color: var(--color-text-secondary); font-size: 0.95rem;">Private AI. Right on device. &middot; 18+ only</div>
+    <div style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.15rem;"><code>com.deardhruv.aiplayground</code> &middot; v1.0.0 released (v1.0.1 in dev)</div>
   </div>
 </div>
 
@@ -15,7 +16,12 @@ description = "AI Playground: On-Device AI (Local Core rebrand). v1.0.0 released
 
 This section is the central home for distribution status, the **Local Core** visual rebrand, safety practices, acceptable use rules, and legal documentation for **AI Playground: On-Device AI** (`com.deardhruv.aiplayground`, v1.0.0), an on-device generative AI application developed by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
 
-> **Distribution Status (`2026-12-28`):** **AI Playground v1.0.0 (`261227002`)** is now live on **Firebase App Distribution** (`ai-playground-deardhruv`, R8-minified release APK, `106,823,045` bytes / ~102 MB, SHA-256 `71c487d3678bf86968d81c40d4eb49db110988b5b469d5971d62931b53b266da`). Active development continues on **v1.0.1**. Because I am no longer uploading AI Playground to Google Play after the suspension of the earlier `com.deardhruv.llmplayground` listing, all Android releases are managed directly from **deardhruv.com** and **Firebase App Distribution**. Join Android testing via the **[Firebase App Distribution invite link](https://appdistribution.firebase.dev/i/a2446262425ddbc3)** (18+ only) or email [dhruv.time@gmail.com](mailto:dhruv.time@gmail.com).
+<div class="callout callout-info">
+  <div class="callout-content">
+    <div class="callout-title">Distribution Status (2026-12-28)</div>
+    <strong>v1.0.0 (<code>261227002</code>)</strong> is live on <strong>Firebase App Distribution</strong> (~102 MB R8-minified APK), and <strong>v1.0.1</strong> is in active development. AI Playground is no longer on Google Play; Android builds ship directly via Firebase.
+  </div>
+</div>
 
 <div class="layout-cluster" style="margin: 1rem 0 1.25rem 0;">
   <a href="https://appdistribution.firebase.dev/i/a2446262425ddbc3" class="btn btn-primary" target="_blank" rel="noopener noreferrer">

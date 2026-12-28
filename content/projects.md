@@ -20,7 +20,12 @@ This page documents selected engineering case studies across **independent produ
 **Role:** Director & Lead Engineer &middot; **Status:** v1.0.0 Released via Firebase App Distribution (v1.0.1 in dev) &middot; Direct Management via deardhruv.com &middot; **18+** only &middot; iOS in development  
 **Stack:** Kotlin Multiplatform (CMP 1.13), Modern C++20 / NDK (JNI), llama.cpp v1.2.0 (`b13368`, GGML v1.3.0), Google AI Edge LiteRT 2.5.0 / LiteRT-LM 0.21.0, Apple MLX Swift (`mlx-swift-lm` 2.31.3) / Metal GPU, stable-diffusion.cpp, SQLDelight  
 
-> **Distribution Status Note (`2026-12-27`):** Because Google suspended the previous Play package (`com.deardhruv.llmplayground`), I manage AI Playground (`com.deardhruv.aiplayground`, **v1.0.0** build `261227002` released, **v1.0.1** in dev) directly from **deardhruv.com** and distribute Android builds via **Firebase App Distribution** (`ai-playground-deardhruv`). Current builds include the **18+** age gate and Play Age Signals check, on-device `Qwen3Guard-Gen-0.6B` guard classifier (Policy A3, `ADR-231`), runtime **Content safety** toggle in Settings (default `STRICT`, `ADR-232`, with minors floor always on), curated-only SFW image studio, **5,026-hash / 322-repo** SHA-256 import denylist, proactive self-harm support card, local block-mistake feedback, opt-in system speech fallback, and visible `"AI Generated"` provenance marks.
+<div class="callout callout-info">
+  <div class="callout-content">
+    <div class="callout-title">Distribution Status (2026-12-28)</div>
+    AI Playground (<code>com.deardhruv.aiplayground</code>, <strong>v1.0.0</strong> released, <strong>v1.0.1</strong> in dev, <strong>18+</strong>) is no longer on Google Play and ships directly via <a href="https://appdistribution.firebase.dev/i/a2446262425ddbc3" target="_blank" rel="noopener noreferrer">Firebase App Distribution</a>. Current builds include Policy A3 guard checks (<code>ADR-231</code>), a runtime Content safety toggle (<code>ADR-232</code>, minors floor always on), a 5,026-hash import denylist, and visible <code>"AI Generated"</code> provenance marks.
+  </div>
+</div>
 
 #### The Problem
 Most AI applications depend entirely on cloud APIs. For users analyzing personal notes, proprietary code, or confidential spreadsheets, sending raw data to remote servers introduces serious privacy concerns, recurring subscription costs, and requires a continuous network connection. I built AI Playground to explore how far consumer phones could be pushed as self-contained, offline-first inference engines.
@@ -126,7 +131,7 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 ## 💼 Selected Work by Employer
 
-### 3. Digital Commerce & In-Store Android Touch Systems
+### 1. Digital Commerce & In-Store Android Touch Systems
 
 **Summary:** Scalable mobile commerce systems and in-store interactive display software running on custom Android touch hardware.  
 **Role:** Lead Android Engineer &middot; **Period:** Feb 2022–Present  
@@ -142,7 +147,7 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 ---
 
-### 4. POS & Peripheral Hardware Integration Layer
+### 2. POS & Peripheral Hardware Integration Layer
 
 **Summary:** Resilient Hardware Abstraction Layer (HAL) connecting Android point-of-sale applications to physical retail peripherals.  
 **Role:** Lead Android Engineer &middot; **Period:** Feb 2022–Present  
@@ -157,7 +162,7 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 ---
 
-### 5. PLANOLY Visual Planner & StoriesEdit Template Editor
+### 3. PLANOLY Visual Planner & StoriesEdit Template Editor
 
 **Summary:** High-performance visual media planning and template editing applications serving millions of global social media creators on Instagram and Pinterest.  
 **Role:** Senior Android Developer &middot; **Period:** Nov 2018–Feb 2022  
@@ -173,7 +178,7 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 ---
 
-### 6. Client Android Applications & Mobile Team Leadership
+### 4. Client Android Applications & Mobile Team Leadership
 
 **Summary:** Enterprise mobile application design, architecture consulting, and engineering team leadership across varied client industries.  
 **Role:** Tech Lead | Android Engineer &middot; **Period:** Jun 2016–Oct 2018  
@@ -188,7 +193,7 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 
 ---
 
-### 7. Mobile Platform Delivery & UI Automation
+### 5. Mobile Platform Delivery & UI Automation
 
 **Summary:** Production Android application development and test automation framework architecture.  
 **Role:** Team Lead | Senior Android Developer &middot; **Period:** Feb 2014–Jun 2016  
