@@ -79,11 +79,12 @@ for (const p of representativePages) {
   // Viewport meta
   assert(html.includes('name="viewport" content="width=device-width, initial-scale=1.0"'), `${p.title} contains responsive viewport meta`);
 
-  // Design system stylesheets
-  assert(html.includes('/css/design-system.css'), `${p.title} links /css/design-system.css`);
-  assert(html.includes('/css/typography.css'), `${p.title} links /css/typography.css`);
-  assert(html.includes('/css/layout.css'), `${p.title} links /css/layout.css`);
-  assert(html.includes('/css/components.css'), `${p.title} links /css/components.css`);
+  // Design system stylesheet (single content-hashed bundle combining all 5 modules)
+  assert(/\/_astro\/site\.[a-f0-9]+\.css/.test(html), `${p.title} links content-hashed /_astro/site.<hash>.css bundle`);
+}
+
+for (const mod of ['design-system.css', 'typography.css', 'layout.css', 'components.css', 'nav.css']) {
+  assert(fs.existsSync(path.join(DIST_DIR, 'css', mod)), `Source module dist/css/${mod} exists`);
 }
 
 // 3. Responsive Safeguards in CSS

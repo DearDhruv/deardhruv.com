@@ -1,10 +1,10 @@
 # Continuous Site Audit & Health Report
 
-**Audit Timestamp:** 2026-12-28T11:39:55.175Z (12/28/2026, 5:09:55 PM GMT+5:30)  
+**Audit Timestamp:** 2026-12-28T11:53:33.663Z (12/28/2026, 5:23:33 PM GMT+5:30)  
 **Environment:** Static Output (`dist/`)  
 **Target:** [deardhruv.com](https://deardhruv.com)  
 **Auditor Engine:** Built-in Continuous Audit Engine (`scripts/audit.js`)  
-**Execution Duration:** 21.3ms  
+**Execution Duration:** 22.3ms  
 **Overall Status:** **HEALTHY (100% PASS)** (178/178 checks passed - 100.0%)
 
 ---
@@ -74,7 +74,7 @@
 - ✅ Favicon 32x32 PNG exists and valid
 - ✅ Author avatar (pro_pic_small.jpg) exists and exceeds 5KB
 - ✅ HTML document count meets threshold (31 files found)
-- ✅ Internal link integrity (0 broken links out of 1009 crawled)
+- ✅ Internal link integrity (0 broken links out of 1052 crawled)
 - ✅ Custom 404 error page exists and valid
 
 ### 2. SEO, Structured Data & Feeds
@@ -185,10 +185,10 @@
 
 **Score:** 6/6 checks passed
 
-- ✅ Total uncompressed CSS is within budget (43.00 KB < 45.0 KB)
+- ✅ Total uncompressed CSS is within budget (43.44 KB < 45.0 KB)
 - ✅ Total uncompressed Client JS is within budget (4.67 KB < 5.0 KB)
 - ✅ Zero runtime client hydration bundles generated (0 found)
-- ✅ Maximum HTML page size within budget (63.47 KB for index.html < 100 KB)
+- ✅ Maximum HTML page size within budget (63.16 KB for index.html < 100 KB)
 - ✅ Static assets configured with 1-year immutable caching in netlify.toml
 - ✅ Icons configured with 30-day caching in netlify.toml
 
@@ -248,9 +248,9 @@
 | **Machine Discovery Endpoints** | 13 endpoints | 7 `.well-known/*` + `llms.txt`, `llms-full.txt`, `ai.txt`, `robots.txt`, `ads.txt`, `app-ads.txt` |
 | **Syndication & Feeds** | 4 endpoints | `/sitemap.xml`, `/index.xml`, `/index.json`, `/feed.json` (Netlify 200 rewrite) |
 | **Static Downloadable Documents** | 1 file | `/resume.pdf` |
-| **Static UI & Media Assets** | 27 files | Icons, manifests, avatars, product artwork (incl. WebP), CSS stylesheets, JS utilities |
-| **Total Published Artifacts in `dist/`** | 102 files | `find dist -type f` |
-| **Total Tracked Inventory Items** | 103 items | 102 `dist/` files + `/feed.json` Netlify rewrite |
+| **Static UI & Media Assets** | 30 files | Icons, manifests, avatars, product/OG artwork, CSS modules + hashed bundle, JS utilities |
+| **Total Published Artifacts in `dist/`** | 105 files | `find dist -type f` |
+| **Total Tracked Inventory Items** | 106 items | 105 `dist/` files + `/feed.json` Netlify rewrite |
 
 ---
 

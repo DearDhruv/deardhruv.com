@@ -59,14 +59,14 @@ NODE_VERSION = "24"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-vg1JDh1WKmuYOKQrz4Oira2EKyaWzwd2CYCuYiwyObI=' 'sha256-/1/2G8O+WLWIiyI9bl0P8kKGIWaqJl53wIeMBtjkkQ4=' 'sha256-qmJFgB5DFFDf4yWCYZOvc+dXBSEEHG4NH8nRRBAjqBw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;"
     Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
     Content-Signal = "search=yes, ai-train=yes, ai-inference=yes"
     Vary = "Accept"
-    Link = "</llms.txt>; rel=\"describedby\", </llms-full.txt>; rel=\"help\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/mcp.json>; rel=\"mcp\", </sitemap.xml>; rel=\"sitemap\", </about/>; rel=\"service-doc\", </auth.md>; rel=\"service-doc\", </css/design-system.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/typography.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/layout.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/components.css?v=2.3.3>; rel=\"preload\"; as=\"style\", </css/nav.css?v=2.3.3>; rel=\"preload\"; as=\"style\""
+    Link = "</llms.txt>; rel=\"describedby\", </llms-full.txt>; rel=\"help\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/mcp.json>; rel=\"mcp\", </sitemap.xml>; rel=\"sitemap\", </about/>; rel=\"service-doc\", </auth.md>; rel=\"service-doc\""
 
 [[headers]]
   for = "/.well-known/api-catalog"
@@ -126,7 +126,7 @@ NODE_VERSION = "24"
 [[headers]]
   for = "/*.html"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/*.png"

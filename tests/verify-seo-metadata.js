@@ -103,6 +103,9 @@ const testPages = [
   { file: 'posts/index.html', title: 'Posts Index', isArticle: false, is404: false },
   { file: 'posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/index.html', title: 'Article 01', isArticle: true, is404: false },
   { file: 'posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/index.html', title: 'Article 06', isArticle: true, is404: false },
+  { file: 'posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/index.html', title: 'Article 07', isArticle: true, is404: false },
+  { file: 'posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/index.html', title: 'Article 08', isArticle: true, is404: false },
+  { file: 'posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/index.html', title: 'Article 09', isArticle: true, is404: false },
   { file: 'about/index.html', title: 'About', isArticle: false, is404: false },
   { file: '404.html', title: '404 Error Page', isArticle: false, is404: true }
 ];

@@ -99,12 +99,12 @@ All content, metadata, and structured data must align with the verified facts le
 ## 6. Security, Privacy & Edge Infrastructure
 
 * **Strict Content Security Policy (CSP)**:
-  `default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;`
+  `default-src 'self'; script-src 'self' 'sha256-vg1JDh1WKmuYOKQrz4Oira2EKyaWzwd2CYCuYiwyObI=' 'sha256-/1/2G8O+WLWIiyI9bl0P8kKGIWaqJl53wIeMBtjkkQ4=' 'sha256-qmJFgB5DFFDf4yWCYZOvc+dXBSEEHG4NH8nRRBAjqBw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;`
 * **Zero Third-Party Trackers**: Zero tracking cookies, zero Google Analytics, zero Facebook Pixels, zero third-party telemetry.
 * **Browser Isolation**: `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `X-Permitted-Cross-Domain-Policies: none`.
 * **Storage Sandboxing**: All `localStorage` accesses in client scripts (`theme-init.js`, `theme-toggle.js`, inline layout scripts) MUST be wrapped in defensive try/catch blocks with fallback stubs for strict private browsing modes.
 * **Cache Controls**:
-  * Static HTML pages: `Cache-Control: public, max-age=0, must-revalidate`
+  * Static HTML pages: `Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400`
   * Hashed assets (`/_astro/*`, `/images/*`, `/pp/*`): `Cache-Control: public, max-age=31536000, immutable`
   * PDF resume: `Cache-Control: public, max-age=604800`
 * **404 Routing**: Explicit fallback redirect `from = "/*" to = "/404.html" status = 404` in `netlify.toml`.

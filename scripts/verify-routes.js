@@ -134,6 +134,24 @@ console.log(`========================================\n`);
 
 if (failed > 0) {
   process.exit(1);
-} else {
-  process.exit(0);
 }
+
+// Also verify extended canonical series routes added after the 39 frozen legacy routes
+const extendedRoutes = [
+  "/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/",
+  "/posts/ai_playground_series/08-layered-on-device-content-safety-and-guard-policy-a3/",
+  "/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/"
+];
+let extFailed = 0;
+console.log(`🔍 Verifying ${extendedRoutes.length} extended canonical routes...`);
+for (const r of extendedRoutes) {
+  const target = path.join(PUBLIC_DIR, r.replace(/^\//, ""), "index.html");
+  if (fs.existsSync(target) && fs.readFileSync(target, "utf-8").includes("<title>")) {
+    console.log(`  ✅ [EXTENDED] ${r} -> OK`);
+  } else {
+    extFailed++;
+    console.error(`  ❌ [EXTENDED] ${r} -> FAILED: Missing or invalid HTML`);
+  }
+}
+if (extFailed > 0) process.exit(1);
+process.exit(0);

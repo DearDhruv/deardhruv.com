@@ -3,6 +3,8 @@ import { unified } from '@astrojs/markdown-remark';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
+import { transformMermaidInHtmlDir } from './scripts/render-mermaid-svgs.mjs';
 
 function rehypeDemoteHeadings() {
   return (tree) => {
@@ -104,6 +106,8 @@ function markdownOutputsIntegration() {
 
         // 3. Safe build-time CSS minification in dist/css/ (strips comments and newlines while keeping rule syntax compatible with audits)
         const distCssDir = path.join(outDir, 'css');
+        const cssOrder = ['design-system.css', 'typography.css', 'layout.css', 'components.css', 'nav.css'];
+        const cssParts = [];
         if (fs.existsSync(distCssDir)) {
           for (const entry of fs.readdirSync(distCssDir)) {
             if (!entry.endsWith('.css')) continue;
@@ -118,7 +122,48 @@ function markdownOutputsIntegration() {
               .trim();
             fs.writeFileSync(cssPath, minified, 'utf-8');
           }
+          for (const f of cssOrder) {
+            const p = path.join(distCssDir, f);
+            if (fs.existsSync(p)) cssParts.push(fs.readFileSync(p, 'utf-8'));
+          }
         }
+
+        // 4. Emit a single content-hashed CSS bundle (dist/_astro/site.<hash>.css) for 1-request immutable caching
+        let bundleHref = null;
+        if (cssParts.length === cssOrder.length) {
+          const combined = cssParts.join('');
+          const hash = crypto.createHash('sha256').update(combined).digest('hex').slice(0, 10);
+          const astroAssetsDir = path.join(outDir, '_astro');
+          fs.mkdirSync(astroAssetsDir, { recursive: true });
+          const bundleName = `site.${hash}.css`;
+          fs.writeFileSync(path.join(astroAssetsDir, bundleName), combined, 'utf-8');
+          bundleHref = `/_astro/${bundleName}`;
+        }
+
+        // 5. Rewrite HTML pages to link single hashed CSS bundle
+        if (bundleHref) {
+          const rewriteCssLinks = (dirPath) => {
+            for (const item of fs.readdirSync(dirPath, { withFileTypes: true })) {
+              const full = path.join(dirPath, item.name);
+              if (item.isDirectory()) rewriteCssLinks(full);
+              else if (item.name.endsWith('.html')) {
+                const html = fs.readFileSync(full, 'utf-8');
+                const re = /<link rel="stylesheet" href="\/css\/design-system\.css\?v=[^"]*"[^>]*>\s*<link rel="stylesheet" href="\/css\/typography\.css\?v=[^"]*"[^>]*>\s*<link rel="stylesheet" href="\/css\/layout\.css\?v=[^"]*"[^>]*>\s*<link rel="stylesheet" href="\/css\/components\.css\?v=[^"]*"[^>]*>\s*<link rel="stylesheet" href="\/css\/nav\.css\?v=[^"]*"[^>]*>/;
+                if (re.test(html)) {
+                  fs.writeFileSync(
+                    full,
+                    html.replace(re, `<link rel="stylesheet" href="${bundleHref}" fetchpriority="high">`),
+                    'utf-8'
+                  );
+                }
+              }
+            }
+          };
+          rewriteCssLinks(outDir);
+        }
+
+        // 6. Pre-render Mermaid flowcharts into theme-reactive inline SVGs (zero CDN, zero JS, zero CLS)
+        transformMermaidInHtmlDir(outDir);
       }
     }
   };

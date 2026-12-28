@@ -259,7 +259,7 @@ const auditStatusContent = `# Quality Audit Status
 ## Current repository state
 - Framework/version: Astro 7.4.4 (\`astro\`), TypeScript 7.0.2 (\`typescript\`)
 - Node/package manager: Node 24, npm
-- Build command/output: \`npm run build:astro\` -> \`dist/\` (31 HTML documents, 27 Markdown mirrors, 102 total artifacts)
+- Build command/output: \`npm run build:astro\` -> \`dist/\` (31 HTML documents, 27 Markdown mirrors, 105 total artifacts)
 - Deployment provider/environment: Netlify Global Edge CDN
 - Current branch/commit: \`${branchName}\` (\`${commitHash.slice(0, 7)}\`)
 - Last Audit Timestamp: ${timestamp}
