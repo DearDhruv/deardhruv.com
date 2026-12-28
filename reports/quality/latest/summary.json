@@ -1,14 +1,14 @@
 {
   "version": "2.1.0",
-  "commit": "784f175bf63e093279561169e0d9ed0a7c70bd7a",
+  "commit": "4b0c16c540f9fcf6308b45a0ee723e77404ccffc",
   "branch": "master",
-  "timestamp": "2026-12-28T11:53:13.401Z",
+  "timestamp": "2026-12-28T12:14:58.882Z",
   "status": "PASSED",
   "metrics": {
     "htmlDocuments": 31,
     "legacyRoutesTracked": 39,
-    "cssTotalBytes": 44480,
-    "cssTotalKb": "43.44",
+    "cssTotalBytes": 44520,
+    "cssTotalKb": "43.48",
     "clientJsBytes": 4787,
     "clientJsKb": "4.67",
     "clientHydrationBytes": 0,

@@ -275,10 +275,11 @@ html[data-theme="light"] {
 
 .mermaid-chart-container {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: var(--space-6, 1.5rem) 0;
   padding: var(--space-4, 1rem);
   background-color: var(--color-bg-surface-elevated, #18181b);
@@ -288,10 +289,10 @@ html[data-theme="light"] {
 }
 
 .mermaid-chart-container svg {
-  max-width: 100%;
+  flex-shrink: 0;
+  max-width: none;
   height: auto;
   display: block;
-  margin: 0 auto;
 }
 
 @media print {
