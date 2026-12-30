@@ -1,12 +1,12 @@
 +++
 title = "Terms & Conditions - Veloci Hue"
-date = "2026-04-19"
+date = "2026-12-30"
 [ author ]
   name = "Dhruv Patel"
 +++
 **Terms & Conditions**
 
-These terms and conditions apply to the Veloci Hue app (hereby referred to as "Application") for mobile devices that was created by DearDhruv (hereby referred to as "Service Provider") as an Ad Supported service.
+These terms and conditions apply to the Veloci Hue app (hereby referred to as "Application") for mobile devices that was created by DearDhruv (hereby referred to as "Service Provider") as an Ad Supported service with optional purchases.
 
 Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application.
 
@@ -33,11 +33,17 @@ In terms of the Service Provider's responsibility for your use of the applicatio
 
 The Service Provider may wish to update the application at some point. The application is currently available as per the requirements for the operating system (and for any additional systems they decide to extend the availability of the application to) may change, and you will need to download the updates if you want to continue using the application. The Service Provider does not guarantee that it will always update the application so that it is relevant to you and/or compatible with the particular operating system version installed on your device. However, you agree to always accept updates to the application when offered to you. The Service Provider may also wish to cease providing the application and may terminate its use at any time without providing termination notice to you. Unless they inform you otherwise, upon any termination, (a) the rights and licenses granted to you in these terms will end; (b) you must cease using the application, and (if necessary) delete it from your device.
 
+**Purchases and Subscriptions**
+
+You can play the Application without paying. If you want to, you can pay to remove its ads, either once or with a subscription for a month or a year at a time. The price is shown before you buy. You pay in the store that you got the Application from, Google Play or the Apple App Store, and the terms of that store apply too. The purchase belongs to your account in that store, not to your player profile in the Application. The one-time purchase does not renew, and lasts for as long as the Application is available.
+
+A subscription renews automatically, and you are charged at the start of each period, until you cancel it. You can cancel at any time in the subscription settings of the store. The ads then stay away until the end of the period that you have paid for. Uninstalling the Application, signing out of it, or buying the one-time product does not cancel a subscription. For a refund, please ask the store where you paid, or contact the Service Provider. Nothing in this section limits the rights that the law of your country gives you.
+
 **Changes to These Terms and Conditions**
 
 The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2026-04-19
+These terms and conditions are effective as of 2026-12-30
 
 **Contact Us**
 

@@ -1,12 +1,12 @@
 +++
 title = "Privacy Policy - Veloci Hue"
-date = "2026-12-27"
+date = "2026-12-30"
 [ author ]
   name = "Dhruv Patel"
 +++
 **Privacy Policy**
 
-This privacy policy applies to the Veloci Hue app (hereby referred to as "Application") for mobile devices that was created by DearDhruv (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
+This privacy policy applies to the Veloci Hue app (hereby referred to as "Application") for mobile devices that was created by DearDhruv (hereby referred to as "Service Provider") as an Ad Supported service with optional purchases. This service is intended for use "AS IS".
 
 **Information Collection and Use**
 
@@ -38,6 +38,8 @@ Please note that the Application utilizes third-party services that have their o
 *   [Firebase Cloud Firestore & App Check](https://firebase.google.com/support/privacy/) (cloud save sync and integrity verification via Play Integrity / App Attest)
 *   [Firebase Cloud Messaging](https://firebase.google.com/support/privacy/) (optional push notifications, toggleable in Settings)
 *   [Apple Game Center](https://www.apple.com/legal/privacy/) (sign-in and cloud sync on iOS)
+
+**Purchases:** You can pay to remove ads from the Application. The store that you got the Application from, Google Play or the Apple App Store, handles the payment. The Service Provider does not receive your card or bank details. The Application asks the store which ad-free products your store account owns, whether a payment is still open, and whether a subscription renews. It uses this only to decide whether to show ads and what to offer you, and keeps the result on your device, not in your cloud save. Google Analytics for Firebase records which product you chose and how the purchase ended, and for completed purchases also the quantity and the currency. This is used to see whether purchases work and how often they are made.
 
 **Ad Consent & Privacy Options:** Where required by law on Android phones and tablets, the Application asks for advertising consent using Google's User Messaging Platform (UMP) before initializing AdMob or loading ads. You can update your choice anytime under **Settings → About → Privacy Options**. On iOS, the Application uses Apple's App Tracking Transparency (ATT) prompt where applicable. Android TV builds do not show ads and do not request ad consent.
 
@@ -71,7 +73,7 @@ The Service Provider is concerned about safeguarding the confidentiality of your
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 2026-12-27
+This privacy policy is effective as of 2026-12-30
 
 **Your Consent**
 
