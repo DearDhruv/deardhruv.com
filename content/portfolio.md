@@ -72,7 +72,7 @@ A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose
 - **Native In-App Reviews & Localization:** Google Play In-App Review (`play-review-ktx:2.0.2`) and StoreKit `SKStoreReviewController` with TV/quota fallback dialogs and anti-ad collision protection; localized in **English, German, and Spanish**.
 - **Consent, Offline Play & Quality (`v0.1.10`):** Google UMP ad consent & Privacy Options on Android phones/tablets (no ads on TV), offline run starts from Home, transactional cloud merges, PII-scrubbed Crashlytics error reporting, iOS ATT / App Check / encrypted wallet, system splash screen, `:baselineprofile` module, 80 Firestore rules tests, detekt/ktlint/lint, and Kover 72% coverage gate.
 
-👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue) &middot; [Technical Project Deep-Dive](/projects/)
+👉 **Artifacts & Links:** [Google Play Store](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue) &middot; [Technical Project Deep-Dive](/projects/#2-velocihue---high-framerate-arcade-game-in-kmp)
 
 ---
 

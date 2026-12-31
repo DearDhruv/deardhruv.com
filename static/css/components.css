@@ -25,7 +25,9 @@
 .callout-content { line-height: 1.55; color: var(--color-text-secondary); }
 
 .table-container { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-block: var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background-color: var(--color-bg-surface); }
+.table-container :is(.table, .prose table) { margin-block: 0; border: none; border-radius: 0; }
 :is(.table, .prose table) { width: 100%; border-collapse: collapse; text-align: left; font-family: var(--font-sans); font-size: var(--font-small); margin-block: var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background-color: var(--color-bg-surface); overflow: hidden; }
+.prose :is(p, li, a) { overflow-wrap: break-word; }
 :is(.table, .prose table) th { padding: var(--space-3) var(--space-4); background-color: var(--color-bg-surface-elevated); color: var(--color-text-primary); font-weight: 600; border-bottom: 1px solid var(--color-border-subtle); white-space: nowrap; }
 :is(.table, .prose table) td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-divider); color: var(--color-text-secondary); }
 :is(.table, .prose table) tr:last-child td { border-bottom: none; }

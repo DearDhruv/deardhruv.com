@@ -21,7 +21,7 @@
   --page-gutter: var(--gutter);
 }
 
-.layout-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.layout-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .layout-shell > main { flex: 1 0 auto; }
 
 :is(.layout-container, .layout-container-wide, .layout-container-reading) {

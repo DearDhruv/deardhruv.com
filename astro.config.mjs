@@ -6,6 +6,33 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { transformMermaidInHtmlDir } from './scripts/render-mermaid-svgs.mjs';
 
+function rehypeWrapTables() {
+  return (tree) => {
+    function visit(node) {
+      if (!node || !Array.isArray(node.children)) return;
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i];
+        if (child && child.type === 'element' && child.tagName === 'table') {
+          node.children[i] = {
+            type: 'element',
+            tagName: 'div',
+            properties: {
+              className: ['table-container'],
+              role: 'region',
+              tabIndex: 0,
+              ariaLabel: 'Scrollable data table'
+            },
+            children: [child]
+          };
+        } else {
+          visit(child);
+        }
+      }
+    }
+    visit(tree);
+  };
+}
+
 function rehypeDemoteHeadings() {
   return (tree) => {
     let hasH1 = false;
@@ -183,7 +210,7 @@ export default defineConfig({
   integrations: [markdownOutputsIntegration()],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeDemoteHeadings]
+      rehypePlugins: [rehypeDemoteHeadings, rehypeWrapTables]
     }),
     shikiConfig: {
       theme: 'css-variables'

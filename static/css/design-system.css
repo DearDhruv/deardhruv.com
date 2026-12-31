@@ -228,6 +228,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+a, button {
+  touch-action: manipulation;
+}
+
 html,
 body {
   margin: 0;

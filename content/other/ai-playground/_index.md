@@ -4,7 +4,7 @@ description = "AI Playground: On-Device AI (Local Core rebrand). v1.0.0 released
 +++
 
 <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
-  <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core app icon" width="72" height="72" style="width: 72px; height: 72px; border-radius: 16px; display: block; flex-shrink: 0;" />
+  <img src="/images/ai-playground-icon.svg" alt="AI Playground Local Core app icon" width="72" height="72" loading="eager" decoding="async" style="width: 72px; height: 72px; border-radius: 16px; display: block; flex-shrink: 0;" />
   <div>
     <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">AI Playground: On-Device AI</div>
     <div style="color: var(--color-text-secondary); font-size: 0.95rem;">Private AI. Right on device. &middot; 18+ only</div>

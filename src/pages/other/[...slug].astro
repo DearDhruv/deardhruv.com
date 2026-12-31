@@ -32,6 +32,15 @@ const breadcrumbs = isRoot
       { name: entry.data.title, url: `${siteOrigin}/other/${entry.id.replace(/\/_index$/, '').replace(/\.md$/, '')}/` }
     ];
 const isAiPlayground = entry.id && entry.id.startsWith('ai-playground');
+const parts = (entry.id || '').replace(/\/_index$/, '').replace(/\.md$/, '').split('/').filter(Boolean);
+const isAppLeaf = parts.length === 2;
+const parentHubNames: Record<string, string> = {
+  'ai-playground': 'AI Playground Legal',
+  'open-store-app': 'Open Store Legal',
+  'veloci-hue': 'VelociHue Legal'
+};
+const backHref = isAppLeaf ? `/other/${parts[0]}/` : '/other/';
+const backLabel = isAppLeaf ? `Back to ${parentHubNames[parts[0]] || 'App Legal'}` : 'Back to Legal & Policies';
 ---
 
 <PageLayout
@@ -44,9 +53,9 @@ const isAiPlayground = entry.id && entry.id.startsWith('ai-playground');
 >
   {!isRoot && (
     <nav aria-label="Breadcrumb navigation" style="margin-bottom: var(--space-6); font-family: var(--font-mono); font-size: var(--font-small);">
-      <a href="/other/" style="display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-accent); text-decoration: none;">
+      <a href={backHref} style="display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-accent); text-decoration: none;">
         <span aria-hidden="true">&larr;</span>
-        <span>Back to Legal &amp; Policies</span>
+        <span>{backLabel}</span>
       </a>
     </nav>
   )}

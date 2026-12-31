@@ -70,42 +70,80 @@ for (const filePath of htmlFiles) {
     markupIssues++;
   }
 
-  // 2. Internal Link Extraction
-  // Match href="..." or href=... in minified HTML
-  const linkMatches = content.matchAll(/href=(?:["']([^"'#?]+)["']|([^"'#?>\s]+))/g);
+  // 2. Internal Link Extraction (root-relative, relative, and #fragment anchors)
+  const linkMatches = content.matchAll(/href=(?:["']([^"']+)["']|([^"'>\s]+))/g);
+  const isInternalPreview = relFilePath.startsWith('design-preview');
 
   for (const match of linkMatches) {
-    let target = match[1] || match[2] || '';
-    if (target.startsWith('https://deardhruv.com')) {
-      target = target.replace('https://deardhruv.com', '');
+    let rawTarget = (match[1] || match[2] || '').trim();
+    if (!rawTarget || rawTarget.startsWith('mailto:') || rawTarget.startsWith('tel:') || rawTarget.startsWith('javascript:') || rawTarget.startsWith('data:')) continue;
+    if (rawTarget.startsWith('https://deardhruv.com')) {
+      rawTarget = rawTarget.replace('https://deardhruv.com', '') || '/';
+    } else if (/^https?:\/\//i.test(rawTarget) || rawTarget.startsWith('//')) {
+      continue;
     }
 
-    // Ignore external or empty
-    if (!target.startsWith('/')) continue;
+    const [pathWithQuery, hash] = rawTarget.split('#');
+    const targetPath = (pathWithQuery || '').split('?')[0];
 
     checkedLinks++;
 
-    // Resolve target path to file
-    let targetFile = path.join(PUBLIC_DIR, target.replace(/^\//, ''));
+    // Resolve target file (same file for bare #hash, relative path, or root-relative path)
+    let targetFile = filePath;
     let exists = false;
 
-    if (fs.existsSync(targetFile)) {
-      const stat = fs.statSync(targetFile);
-      if (stat.isDirectory()) {
-        const indexHtml = path.join(targetFile, 'index.html');
-        if (fs.existsSync(indexHtml)) exists = true;
+    if (!targetPath) {
+      exists = true;
+    } else if (targetPath.startsWith('/')) {
+      targetFile = path.join(PUBLIC_DIR, targetPath.replace(/^\//, ''));
+      if (fs.existsSync(targetFile)) {
+        const stat = fs.statSync(targetFile);
+        if (stat.isDirectory()) {
+          const indexHtml = path.join(targetFile, 'index.html');
+          if (fs.existsSync(indexHtml)) {
+            targetFile = indexHtml;
+            exists = true;
+          }
+        } else {
+          exists = true;
+        }
       } else {
-        exists = true;
+        const asDir = path.join(PUBLIC_DIR, targetPath.replace(/^\//, ''), 'index.html');
+        if (fs.existsSync(asDir)) {
+          targetFile = asDir;
+          exists = true;
+        }
       }
     } else {
-      // Check if target is a directory without trailing slash
-      const asDir = path.join(PUBLIC_DIR, target.replace(/^\//, ''), 'index.html');
-      if (fs.existsSync(asDir)) exists = true;
+      targetFile = path.resolve(path.dirname(filePath), targetPath);
+      if (fs.existsSync(targetFile)) {
+        const stat = fs.statSync(targetFile);
+        if (stat.isDirectory()) {
+          const indexHtml = path.join(targetFile, 'index.html');
+          if (fs.existsSync(indexHtml)) {
+            targetFile = indexHtml;
+            exists = true;
+          }
+        } else {
+          exists = true;
+        }
+      }
     }
 
     if (!exists) {
-      console.error(`❌ Broken link in ${relFilePath}: ${target}`);
+      console.error(`❌ Broken link in ${relFilePath}: ${rawTarget}`);
       brokenLinks++;
+      continue;
+    }
+
+    // Validate #fragment anchor target inside HTML documents (skip internal design-preview dummy anchors)
+    if (hash && !isInternalPreview && targetFile.endsWith('.html')) {
+      const targetContent = targetFile === filePath ? content : fs.readFileSync(targetFile, 'utf-8');
+      const hasAnchor = targetContent.includes(`id="${hash}"`) || targetContent.includes(`id='${hash}'`) || targetContent.includes(`id=${hash}`);
+      if (!hasAnchor) {
+        console.error(`❌ Broken anchor in ${relFilePath}: ${rawTarget}`);
+        brokenLinks++;
+      }
     }
   }
 }

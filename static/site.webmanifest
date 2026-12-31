@@ -1,6 +1,9 @@
 {
+    "id": "/",
     "name": "Dhruv Patel (@DearDhruv) - Lead Android Engineer",
     "short_name": "DearDhruv",
+    "start_url": "/",
+    "scope": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",

@@ -6,7 +6,7 @@ description = "Legal documentation, terms of service, and privacy policies for O
 <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
   <picture style="display: block; flex-shrink: 0;">
     <source srcset="/images/openstore-icon-128.webp" type="image/webp" />
-    <img src="/images/openstore-icon.png" alt="Open Store app icon" width="64" height="64" decoding="async" style="width: 64px; height: 64px; border-radius: 14px; display: block;" />
+    <img src="/images/openstore-icon.png" alt="Open Store app icon" width="64" height="64" loading="eager" decoding="async" style="width: 64px; height: 64px; border-radius: 14px; display: block;" />
   </picture>
   <div>
     <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">Open Store: TV Apps &amp; Launcher</div>

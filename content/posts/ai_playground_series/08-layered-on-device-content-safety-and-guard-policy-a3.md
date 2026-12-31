@@ -79,15 +79,15 @@ Imported and downloaded models are checked by filename, GGUF metadata, chat-temp
 
 ## Series Navigation
 
-- [Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack](./01-i-wanted-the-model-to-stay-on-the-phone.md)
-- [Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision](./02-the-day-a-chat-box-became-a-document-engine.md)
-- [Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation](./03-the-model-was-fine-the-phone-wasnt.md)
-- [Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models](./04-i-put-an-image-generator-inside-the-phone.md)
-- [Part 5: Multi-Module Clean Architecture, MVI & Platform UX](./05-at-some-point-i-stopped-building-a-chat-app.md)
-- [Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence](./06-pushing-mobile-hardware-to-the-edge.md)
-- [Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](./07-the-suspension-and-the-relaunch-as-local-core.md)
+- [Part 1: Architecture, Local-First Philosophy & Multi-Engine Stack](/posts/ai_playground_series/01-i-wanted-the-model-to-stay-on-the-phone/)
+- [Part 2: Pure-KMP Document Ingestion, Local OCR & Hybrid Vision](/posts/ai_playground_series/02-the-day-a-chat-box-became-a-document-engine/)
+- [Part 3: Memory Guardrails, Thermal Ceilings & Native Crash Isolation](/posts/ai_playground_series/03-the-model-was-fine-the-phone-wasnt/)
+- [Part 4: On-Device Image Studio, Provenance & Retiring Unvetted Models](/posts/ai_playground_series/04-i-put-an-image-generator-inside-the-phone/)
+- [Part 5: Multi-Module Clean Architecture, MVI & Platform UX](/posts/ai_playground_series/05-at-some-point-i-stopped-building-a-chat-app/)
+- [Part 6: Speculative Turbo, On-Demand GPU Backends & Local Persistence](/posts/ai_playground_series/06-pushing-mobile-hardware-to-the-edge/)
+- [Part 7: Incident Post-Mortem: Play Suspension, Local Core & Firebase Distribution](/posts/ai_playground_series/07-the-suspension-and-the-relaunch-as-local-core/)
 - **Part 8: Layered On-Device Content Safety: Qwen3Guard, Policy A3 & ADR-232**
-- [Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering](./09-testing-benchmarks-and-shipping-outside-the-store.md)
+- [Part 9: Verification, Device Benchmarks, Log Privacy & Release Engineering](/posts/ai_playground_series/09-testing-benchmarks-and-shipping-outside-the-store/)
 
 **Project:** AI Playground (`com.deardhruv.aiplayground`)  
 **Availability & Legal:** [AI Playground: Direct Distribution & Legal](/other/ai-playground/)
