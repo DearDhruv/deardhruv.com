@@ -23,13 +23,13 @@ const { Content } = await render(entry);
 
 const isRoot = !entry.id || entry.id === '_index';
 
-// Breadcrumbs hierarchy for Schema.org and navigational trail
+// Breadcrumbs hierarchy for Schema.org and navigational trail (BaseLayout prepends Home)
+const siteOrigin = 'https://deardhruv.com';
 const breadcrumbs = isRoot
-  ? [{ name: 'Home', url: '/' }, { name: 'Legal & Policies', url: '/other/' }]
+  ? [{ name: 'Legal & Policies', url: `${siteOrigin}/other/` }]
   : [
-      { name: 'Home', url: '/' },
-      { name: 'Legal & Policies', url: '/other/' },
-      { name: entry.data.title, url: `/other/${entry.id.replace(/\/_index$/, '').replace(/\.md$/, '')}/` }
+      { name: 'Legal & Policies', url: `${siteOrigin}/other/` },
+      { name: entry.data.title, url: `${siteOrigin}/other/${entry.id.replace(/\/_index$/, '').replace(/\.md$/, '')}/` }
     ];
 const isAiPlayground = entry.id && entry.id.startsWith('ai-playground');
 ---
