@@ -1,6 +1,6 @@
 +++
 title = "Terms & Conditions - Veloci Hue"
-date = "2026-12-30"
+date = "2027-01-01"
 [ author ]
   name = "Dhruv Patel"
 +++
@@ -39,11 +39,31 @@ You can play the Application without paying. If you want to, you can pay to remo
 
 A subscription renews automatically, and you are charged at the start of each period, until you cancel it. You can cancel at any time in the subscription settings of the store. The ads then stay away until the end of the period that you have paid for. Uninstalling the Application, signing out of it, or buying the one-time product does not cancel a subscription. For a refund, please ask the store where you paid, or contact the Service Provider. Nothing in this section limits the rights that the law of your country gives you.
 
+<div lang="de">
+
+**Käufe und Abonnements**
+
+Du kannst die App spielen, ohne zu bezahlen. Wenn du möchtest, kannst du bezahlen, um die Werbung zu entfernen, entweder einmalig oder mit einem Abonnement für jeweils einen Monat oder ein Jahr. Der Preis wird dir vor dem Kauf angezeigt. Du bezahlst in dem Store, aus dem du die App hast, also bei Google Play oder im Apple App Store, und es gelten auch die Bedingungen dieses Stores. Der Kauf gehört zu deinem Konto in diesem Store und nicht zu deinem Spielerprofil in der App. Der einmalige Kauf verlängert sich nicht und gilt so lange, wie die App verfügbar ist.
+
+Ein Abonnement verlängert sich automatisch, und der Preis wird zu Beginn jedes Zeitraums abgebucht, bis du kündigst. Du kannst jederzeit in den Abo-Einstellungen des Stores kündigen. Die Werbung bleibt dann bis zum Ende des Zeitraums weg, den du bezahlt hast. Wenn du die App deinstallierst, dich in ihr abmeldest oder das einmalige Produkt kaufst, ist das Abonnement damit nicht gekündigt. Für eine Erstattung wende dich bitte an den Store, in dem du bezahlt hast, oder an den Anbieter. Nichts in diesem Abschnitt schränkt die Rechte ein, die dir das Gesetz deines Landes gibt.
+
+</div>
+
+<div lang="es">
+
+**Compras y suscripciones**
+
+Puedes jugar a la aplicación sin pagar. Si quieres, puedes pagar para quitar los anuncios, ya sea una sola vez o con una suscripción de un mes o de un año cada vez. El precio se muestra antes de comprar. Pagas en la tienda de la que obtuviste la aplicación, Google Play o la App Store de Apple, y también se aplican las condiciones de esa tienda. La compra pertenece a tu cuenta en esa tienda, no a tu perfil de jugador en la aplicación. La compra única no se renueva y dura mientras la aplicación esté disponible.
+
+La suscripción se renueva automáticamente, y se te cobra al inicio de cada período hasta que la canceles. Puedes cancelarla en cualquier momento en los ajustes de suscripciones de la tienda. En ese caso, los anuncios siguen sin aparecer hasta el final del período que has pagado. Desinstalar la aplicación, cerrar sesión en ella o comprar el producto de pago único no cancela la suscripción. Para pedir un reembolso, dirígete a la tienda donde pagaste o ponte en contacto con el proveedor del servicio. Nada de lo que dice esta sección limita los derechos que te da la ley de tu país.
+
+</div>
+
 **Changes to These Terms and Conditions**
 
 The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2026-12-30
+These terms and conditions are effective as of 2027-01-01
 
 **Contact Us**
 
