@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   date?: string;
   readingTime?: string;
+  wordCount?: number;
   tags?: string[];
   series?: {
     name: string;
@@ -23,6 +24,7 @@ const {
   description,
   date,
   readingTime,
+  wordCount,
   tags = [],
   series,
   modifiedDate,
@@ -66,6 +68,7 @@ const seriesChapters = [
 const prevChapter = series?.part ? seriesChapters.find(c => c.part === series.part! - 1) : undefined;
 const nextChapter = series?.part ? seriesChapters.find(c => c.part === series.part! + 1) : undefined;
 const resolvedOgImage = ogImage || (series ? 'https://deardhruv.com/images/og-ai-playground.jpg' : undefined);
+const dateTimeAttr = publishedIso ? publishedIso.slice(0, 10) : date;
 ---
 
 <BaseLayout
@@ -77,6 +80,7 @@ const resolvedOgImage = ogImage || (series ? 'https://deardhruv.com/images/og-ai
   ogImage={resolvedOgImage}
   tags={tags}
   readingTime={readingTime}
+  wordCount={wordCount}
   author="Dhruv Patel"
   breadcrumbs={breadcrumbs}
   schema={schema}
@@ -91,7 +95,7 @@ const resolvedOgImage = ogImage || (series ? 'https://deardhruv.com/images/og-ai
       <h1 class="page-title">{title}</h1>
       {description && <p class="page-lead">{description}</p>}
       <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--font-small); color: var(--color-text-secondary);">
-        {date && <time datetime={date}>{date}</time>}
+        {date && <time datetime={dateTimeAttr}>{date}</time>}
         {readingTime && <span>· {readingTime}</span>}
         {tags.length > 0 && (
           <div style="display: flex; gap: var(--space-2); margin-left: auto; flex-wrap: wrap;">

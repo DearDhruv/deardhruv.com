@@ -1,62 +1,58 @@
 # Agent Handoff
 
 **Operating Contract:** `AGENTS.md` & `GEMINI.md`  
-**Date:** December 28, 2026  
+**Date:** January 2, 2027  
 **Target:** `https://deardhruv.com/`  
 
 ---
 
 ## Current phase and task
-- **Current Phase:** Post-Release Content, Product Parity & Documentation Synchronization completed.
-- **Current Task:** Ready for review and commit on `master` (uncommitted working tree contains the 9-part *Beyond the Model* rewrite, em-dash removal, and full documentation sync).
+- **Current Phase:** Five-Pass Deep Audit, Bug Fixes & Documentation Sync completed (`docs/audits/2027-01-02-five-pass-audit-log.md`).
+- **Current Task:** Verified clean across all 8 mandatory quality gates and mobile/iPhone viewport checks; ready for review/commit on `master`.
 
 ---
 
-## Completed tasks and commit hashes
-- **`daf0878`:** AI Playground Local Core rebrand/assets (`ai-playground-icon.svg`, `ai-playground-feature.png`), VelociHue (`velocihue-icon.png`) and Open Store (`openstore-icon.png`) icons, and code-parity updates across site pages, legal pages, schemas, and `llms*.txt`.
-- **`dd40adb`:** AI Playground `v1.0.0` (`261227002`) Firebase App Distribution release updates and `sitemap.xml.ts` timestamps.
-- **`6f1e018`:** Added live Firebase App Distribution invite link (`https://appdistribution.firebase.dev/i/a2446262425ddbc3`) and removed old Google Play listing references for AI Playground.
-- **`6b4a777`:** Fixed prose button contrast, 2x2 grid layout, mobile card headers, and homepage copy density.
-- **Working Tree (Uncommitted):**
-  - Rewrote **Beyond the Model** into a **9-part featurewise engineering series** (`content/posts/ai_playground_series/01..09*.md`) matching `Model-Playground` `v1.0.0` / `feature/1.0.1` (10 active Gradle modules, `llama.cpp v1.2.0`, LiteRT `2.5.0` / LiteRT-LM `0.21.0`, Policy A3, `ADR-232`, `5,026` hashes / `322` repos, `29/32` guardrails).
-  - Removed all em-dash (Unicode U+2014 / HTML entity) occurrences across `content/`, `src/`, `static/`, and living documentation.
-  - Synchronized `sitemap/index.astro`, `static/.well-known/mcp.json`, `static/llms-full.txt`, `scripts/audit.js`, `scripts/generate-quality-report.js`, `tests/verify-edge-functions.js`, root docs, and `docs/` living references.
-  - Prior November 2026 performance baseline work remains preserved in `docs/performance/` (frozen baseline snapshots untouched).
-
----
-
-## Current branch and working tree status
-- **Current Branch:** `master` (origin HEAD: `6b4a777`)
-- **Working Tree:** Modified content, templates, static discovery files, scripts, tests, and living docs awaiting final review/commit.
+## Recent commits & current changes
+- **`7fc2c39`:** Added VelociHue purchase terms in German and Spanish (`effective 2027-01-01`).
+- **`fb248ce` / `e07ba87`:** Covered optional ad-free purchases/subscriptions in VelociHue Privacy Policy (`effective 2026-12-30`) and Terms.
+- **`6e9fbe1` / `1aa05f8`:** Fixed series links, deep-link cards, mobile table/viewport polish, alias redirects, breadcrumbs, and Markdown indexing.
+- **Working Tree (2027-01-02 5-Pass Audit):**
+  - Fixed Pass 1–5 findings documented in `docs/audits/2027-01-02-five-pass-audit-log.md`: `/posts/` dates & reading times, `TechArticle.wordCount`, ISO `<time datetime>`, `profile:username` scoping, legal leaf meta descriptions, LinkedIn trailing slashes, `sitemap.xml` `lastmod`, `sitemap/` endpoints (`12`), `llms-full.txt` stale versions/dates, `api-catalog` MIME type, CSS tokens (`--font-base`, `--color-border`), header `isolation: isolate`, ≥44×44px palette/button touch targets, `Header.astro` `aria-pressed="true"`, `theme-toggle.js` runtime fixes (`3.78 KB` total JS), RFC 9110 case-insensitive `markdown-negotiation.ts`, Mermaid skip-edge arcs & Part 2 mobile `flowchart TD`, and ISO `<time datetime>` check in `verify-html-standards.js`.
+  - Refreshed `QUALITY_AUDIT_STATUS.md`, `reports/quality/latest/*`, `docs/audits/latest-health-report.md`, `CHANGELOG.md`, `docs/policies/performance-budgets.md`, and `docs/release/quality-release-and-rollback-checklist.md`.
 
 ---
 
 ## Latest product source-of-truth status
 - **AI Playground (`com.deardhruv.aiplayground`):** `v1.0.0` (`261227002`) live on Firebase App Distribution (`ai-playground-deardhruv`, **18+** only, invite `https://appdistribution.firebase.dev/i/a2446262425ddbc3`); `v1.0.1` in dev (`feature/1.0.1`). Not on Google Play.
-- **VelociHue (`com.deardhruv.velocihue`):** `v0.1.9` Stable (`v0.1.10` prepared, not yet released); Kotlin `2.5.0`, CMP `1.13.0`, Target SDK `37`, Firebase BoM `35.3.0`, AdMob `25.6.0` (UMP consent; no ads on TV).
+- **VelociHue (`com.deardhruv.velocihue`):** `v0.1.9` Stable (`v0.1.10` prepared; optional ad-free purchases/subscriptions documented in Privacy Policy `2026-12-30` and Terms `2027-01-01` in EN/DE/ES); Kotlin `2.5.0`, CMP `1.13.0`, Target SDK `37`, Firebase BoM `35.3.0`, AdMob `25.6.0` (UMP consent; no ads on TV).
 - **Open Store (`com.deardhruv.openstore`):** `v1.0.8` (Build `15`, tagged on `main` / `tv:internal`, moving to production; `v1.0.9` Build `16` in dev on `feature/1.0.9`); no ads, Firebase Analytics (incl. `AD_ID`) + Crashlytics with **Share Usage Data** toggle (`v1.0.8`+).
 
 ---
 
 ## Baseline and latest report locations
-- Baseline metadata & status: `docs/performance/baseline/supplied-reports/`
-- Frozen lab measurements: `docs/performance/baseline/fresh-baseline/baseline-measurements.json`
+- 5-Pass audit log: `docs/audits/2027-01-02-five-pass-audit-log.md`
 - Latest health audit report: `docs/audits/latest-health-report.md`
 - Latest quality audit status: `QUALITY_AUDIT_STATUS.md`
-- Comparative metrics matrix: `docs/performance/comparisons/metrics.csv`
+- Quality JSON/MD reports: `reports/quality/latest/summary.json`, `reports/quality/latest/quality-audit-report.md`
+- Frozen historical baselines (untouched): `docs/audits/2026-11-01-baseline/`, `docs/audit/baseline-2026-11-01/`, `docs/performance/baseline/`, `docs/performance/runs/2026-11-02/`
 
 ---
 
-## Known environment notes
-- **CSS Budget Headroom:** Total minified `dist/css/` is **43.00 KB** raw (**7.82 KB** gzip) out of the **45.0 KB** budget (~2.0 KB headroom). Source files in `static/css/` stay readable and are minified automatically in `astro.config.mjs`.
-- **`static/robots.txt`:** Keeps AI-discovery metadata lines (`llms`, `Content-Signal`, etc.) at the bottom for crawler compatibility while passing `scripts/audit.js`.
-- **External Repo Note:** `OpenStore/app/src/main/assets/legal/privacy_policy.txt` still reflects `2026-05-29` inside the `OpenStore` repository (outside this repo's scope).
-- **Frozen Historical Baselines:** `docs/audits/2026-11-01-baseline/`, `docs/audit/baseline-2026-11-01/`, `docs/performance/baseline/`, and `docs/performance/runs/2026-11-02/` are intentionally preserved as point-in-time records.
+## Open owner-review notes (non-blocking)
+- **Open Store legal boilerplate** (`content/other/open-store-app/terms-open-store-app.md`, `privacy-policy-open-store-app.md`): generic generator wording ("mobile device"/"phone", UGC posting, EU DSA Art. 13 representative, "aggregated, anonymized data" vs IP/`AD_ID` disclosure). Left untouched pending owner legal sign-off.
+- **VelociHue legal headings** (`content/other/veloci-hue/*.md`): `<p><strong>...</strong></p>` instead of semantic `<h2>`. Left untouched to stay synced with in-app copy.
+- **`.work-attribution` contract alignment:** Employer entries use visible `"Worked at: [Employer]"` Markdown blockquotes (keeps pure Markdown mirrors clean); `AGENTS.md` mentions `.work-attribution`.
+
+---
+
+## Current budgets & headroom
+- **CSS (`dist/css/` minified):** `43.76 KB` / `45.0 KB` (`~1.24 KB` headroom).
+- **Client JS (`dist/js/`):** `3.78 KB` / `5.0 KB` (0 KB hydration bundles).
+- **Max HTML (`index.html`):** `63.38 KB` / `100.0 KB`.
 
 ---
 
 ## Verification suite
-Run the full mandatory gate pipeline from `AGENTS.md` before committing:
 ```bash
 npm run check && npm run build:astro && npm test && npm run quality:html && npm run quality:browser && npm run test:perf && npm run quality:release && node scripts/audit.js
 ```

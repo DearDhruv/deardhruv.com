@@ -5,7 +5,7 @@
  * 1. Zero framework client hydration bundles (0 KB React/Vue/Svelte runtime).
  * 2. Total client JS footprint < 5 KB (only lightweight vanilla theme toggle).
  * 3. Total CSS token and primitive budget < 45 KB uncompressed (< 10 KB gzip).
- * 4. Static page build duration < 2.0 seconds.
+ * 4. Static page build duration < 3.5 seconds.
  */
 const fs = require('fs');
 const path = require('path');

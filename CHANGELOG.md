@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.2.1] - 2027-01-02
+
+### Five-Pass Audit, Bug Fixes & Legal Sync
+* **VelociHue Legal Parity (`e07ba87`, `fb248ce`, `7fc2c39`)**: Covered optional ad-free purchases/subscriptions in Privacy Policy (`2026-12-30`) and Terms (`2027-01-01`, English, German, and Spanish). Synced legal hub pages (`content/other/_index.md`, `content/other/veloci-hue/_index.md`), `llms.txt`, `llms-full.txt`, and `index.md.ts`.
+* **Content, SEO & Structured Data**: Fixed article publication dates on `/posts/` (`Oct 5` / `Oct 21` / `Dec 27, 2026`), aligned reading times with actual prose word counts (`5–7 min`) and added `TechArticle.wordCount`, fixed ISO 8601 `<time datetime>` attributes, guarded `profile:username` to profile pages, derived dynamic `copyrightYear`, normalized LinkedIn URLs (`https://www.linkedin.com/in/deardhruv/`), added meta descriptions for all 6 legal leaf routes, updated `/sitemap/` with 12 discovery endpoints, synced `sitemap.xml` `lastmod` timestamps, and fixed `api-catalog` MIME type for `/llms.txt` (`text/markdown`).
+* **AI Grounding Fixes (`static/llms-full.txt`)**: Fixed contradictory career start (`since 2011` → `January 2012`), stale versions (`Kotlin 2.4.0` → `2.5.0`, `Java 21` → `25`, `LiteRT v2.3` → `2.5.0`), and Open Store release wording.
+* **UI, Mobile, A11y & Runtime Hardening**: Fixed undefined `--font-base` and `--color-border` CSS variables, removed unused `--primitive-cyan-700`, added `isolation: isolate` on header buttons, bumped `.btn-sm`/`.palette-btn`/`.palette-close-btn` to `>= 44×44px`, fixed `Header.astro` initial `aria-pressed="true"`, fixed `theme-toggle.js` private-browsing toggle state, `menu-open` Escape collision, and iPhone VoiceOver `touchend` blur issue while removing dead `.scroll-reveal` observer (JS reduced `4.67 KB` → `3.78 KB`).
+* **Edge Function, Mermaid & Validator Hardening**: Made `markdown-negotiation.ts` RFC 9110 case-insensitive with `0 <= q <= 1` bounds, curved `/projects/` Mermaid skip-edge arcs below intermediate nodes, switched Part 2's 8-node diagram from `LR` (`1948×108`) to `TD` (`306×866`) for mobile readability, and added ISO 8601 `<time datetime>` validation to `scripts/verify-html-standards.js`.
+* **Audit Report**: Full 5-pass log recorded in `docs/audits/2027-01-02-five-pass-audit-log.md`.
+
+---
+
 ## [2.2.0] - 2026-12-28
 
 ### Content & Product Parity

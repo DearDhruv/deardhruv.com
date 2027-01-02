@@ -120,13 +120,17 @@ import PageLayout from '../../layouts/PageLayout.astro';
           <h2 style="font-size: var(--font-h3); margin: 0;">Machine Discovery & Static Assets</h2>
           <code style="font-size: var(--font-small); color: var(--color-accent);">RFC 9264 &middot; Agent Endpoints</code>
         </div>
-        <span class="badge">8 endpoints</span>
+        <span class="badge">12 endpoints</span>
       </div>
       <div class="prose">
         <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: var(--space-2);">
           <li><a href="/index.json">JSON Feed (/index.json)</a></li>
+          <li><a href="/index.xml">RSS 2.0 Feed (/index.xml)</a></li>
           <li><a href="/index.md">Root Markdown Mirror (/index.md)</a></li>
           <li><a href="/llms.txt">LLMs.txt Discovery (/llms.txt)</a></li>
+          <li><a href="/llms-full.txt">LLMs Full Knowledge Base (/llms-full.txt)</a></li>
+          <li><a href="/ai.txt">AI Policy File (/ai.txt)</a></li>
+          <li><a href="/robots.txt">Robots Directive (/robots.txt)</a></li>
           <li><a href="/auth.md">Agent Authentication Spec (/auth.md)</a></li>
           <li><a href="/.well-known/mcp.json">MCP Descriptor (/.well-known/mcp.json)</a></li>
           <li><a href="/.well-known/api-catalog">RFC 9264 API Catalog (/.well-known/api-catalog)</a></li>

@@ -1,6 +1,4 @@
 :root {
-  --primitive-cyan-700:  #0369a1;
-
   --primitive-emerald-500: #10b981;
 
   --color-bg-page: #121110;
@@ -30,6 +28,7 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-base: 1rem;
   --font-small: 0.875rem;
   --font-metadata: 0.8125rem;
 

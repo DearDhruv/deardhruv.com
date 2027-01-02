@@ -39,13 +39,23 @@ const parentHubNames: Record<string, string> = {
   'open-store-app': 'Open Store Legal',
   'veloci-hue': 'VelociHue Legal'
 };
+const fallbackDescriptions: Record<string, string> = {
+  'ai-playground/privacy-policy-ai-playground-app': 'Privacy policy for AI Playground (com.deardhruv.aiplayground, 18+): local-first inference, Play Age Signals, opt-in Firebase telemetry, and Policy A3 safety checks.',
+  'ai-playground/terms-ai-playground-app': 'Terms and conditions for AI Playground (com.deardhruv.aiplayground, 18+): acceptable use rules, on-device AI safety safeguards, provenance marks, and enforcement.',
+  'open-store-app/privacy-policy-open-store-app': 'Privacy policy for Open Store: TV Apps & Launcher (com.deardhruv.openstore): no ads, Firebase Analytics/Crashlytics, Share Usage Data opt-out switch, and Auto Backup.',
+  'open-store-app/terms-open-store-app': 'Terms and conditions for Open Store: TV Apps & Launcher (com.deardhruv.openstore) on Android TV and Google TV, covering licensing, liability, and support.',
+  'veloci-hue/privacy-policy-veloci-hue-game': 'Privacy policy for VelociHue (com.deardhruv.velocihue): optional ad-free purchases, Cloud Firestore sync, AdMob with UMP consent (no ads on TV), ATT, and Crashlytics.',
+  'veloci-hue/terms-veloci-hue': 'Terms and conditions for VelociHue (com.deardhruv.velocihue): gameplay terms and optional ad-free purchases and subscriptions in English, German, and Spanish.'
+};
+const normalizedId = (entry.id || '').replace(/\/_index$/, '').replace(/\.md$/, '');
+const resolvedDescription = entry.data.description || fallbackDescriptions[normalizedId] || `${entry.data.title} - Dhruv Patel`;
 const backHref = isAppLeaf ? `/other/${parts[0]}/` : '/other/';
 const backLabel = isAppLeaf ? `Back to ${parentHubNames[parts[0]] || 'App Legal'}` : 'Back to Legal & Policies';
 ---
 
 <PageLayout
   title={entry.data.title}
-  description={entry.data.description || `${entry.data.title} - Dhruv Patel`}
+  description={resolvedDescription}
   lead={entry.data.description}
   ogImage={isAiPlayground ? 'https://deardhruv.com/images/og-ai-playground.jpg' : undefined}
   containerClass="layout-container-wide"

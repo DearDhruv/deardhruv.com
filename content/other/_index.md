@@ -48,9 +48,9 @@ A fast, ad-free companion, smart app launcher, and storage health dashboard craf
 A fast-paced arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5, Compose Multiplatform 1.13) for Android, Android TV, and iOS (`v0.1.9` Stable, `v0.1.10` prepared). It runs a shared deterministic physics loop at 60-120 FPS, features Cloud Firestore schema v5 synchronization, Boost and Overdrive speed surges, native in-app reviews, and 29 achievements.
 
 * **[VelociHue Privacy Policy](/other/veloci-hue/privacy-policy-veloci-hue-game/)**  
-  Covers Google Play Games / Game Center, Cloud Firestore sync, AdMob advertising with UMP consent & Privacy Options (no ads on TV), iOS ATT, Firebase Cloud Messaging, and Crashlytics.
+  Covers Google Play Games / Game Center, Cloud Firestore sync, optional ad-free purchases & subscriptions, AdMob advertising with UMP consent & Privacy Options (no ads on TV), iOS ATT, Firebase Cloud Messaging, and Crashlytics. *(Effective 2026-12-30)*
 * **[VelociHue Terms of Service](/other/veloci-hue/terms-veloci-hue/)**  
-  Standard gameplay terms, user conduct, intellectual property rights, and fair play provisions.
+  Standard gameplay terms, optional ad-free purchases & subscriptions (English, German, and Spanish), user conduct, intellectual property rights, and fair play provisions. *(Effective 2027-01-01)*
 * **[VelociHue Legal Overview](/other/veloci-hue/)**  
   Dedicated hub for VelociHue gaming policies.
 

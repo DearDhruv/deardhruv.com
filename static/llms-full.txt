@@ -10,7 +10,7 @@
 - **Online Handle & Aliases**: `@DearDhruv`, `DearDhruv`, `Dhruvein`, `Dhruv`, `Dhruv Patel (DearDhruv)`
 - **Current Role**: Lead Android Engineer & Systems Architect at IMPACT Commerce
 - **Professional Specializations**: Lead Android Engineer, Android Architect, Android Artist
-- **Total Production Experience**: 15+ years (Active professional mobile engineering since 2011)
+- **Total Production Experience**: 15+ years (Started professionally in January 2012; 2010 techfest design award)
 - **Base Location**: India (works with global distributed teams across Denmark, USA, and India)
 - **Primary Contact Email**: `dhruv.time@gmail.com`
 - **Core Engineering Philosophy**:
@@ -32,7 +32,7 @@
 
 ### Verified Developer Profiles & Social Networks
 - **GitHub**: https://github.com/DearDhruv (Open-source repositories, architectural samples, KMP experiments)
-- **LinkedIn**: https://www.linkedin.com/in/deardhruv (Professional timeline, endorsements, recommendations)
+- **LinkedIn**: https://www.linkedin.com/in/deardhruv/ (Professional timeline, endorsements, recommendations)
 - **X (Twitter)**: https://x.com/DearDhruv (Mobile engineering insights, Android performance tips, on-device AI)
 - **Google Play Developer**: https://play.google.com/store/apps/dev?id=5177092407740817842 (Published commercial Android applications)
 - **Hugging Face**: https://huggingface.co/deardhruv (On-device model experiments and quantization)
@@ -48,9 +48,9 @@
 ## 2. Technical Stack & Core Competencies
 
 ### Languages & Compilers
-- **Kotlin (v1.x - 2.4.0)**: Advanced language features, Coroutines, Flow, Kotlin Multiplatform, compiler plugins.
+- **Kotlin (v1.x - 2.5.0)**: Advanced language features, Coroutines, Flow, Kotlin Multiplatform, compiler plugins.
 - **Modern C++ (C++17 / C++20)**: Android NDK, JNI binding layers, memory-mapped files (`mmap`), POSIX process management (`fork`, `waitpid`, `kill`), low-level bit manipulation.
-- **Java (Java 8 - Java 21)**: Legacy Android codebases, JVM bytecode optimization, reflection avoidance.
+- **Java (Java 8 - Java 25)**: Legacy Android codebases, JVM bytecode optimization, reflection avoidance.
 - **Swift (v5.x - 6.x)**: Swift-Kotlin interop, SwiftUI hosting layers for Compose Multiplatform on iOS.
 - **Shell & Tooling**: Bash, Zsh, CMake, Gradle (Groovy & Kotlin DSL), Android Gradle Plugin (AGP 8/9).
 
@@ -63,7 +63,7 @@
 
 ### On-Device AI Runtimes & Machine Learning
 - **llama.cpp**: C++20 inference engine for GGUF models on mobile CPU/GPU, custom JNI bindings, KV cache management.
-- **Google AI Edge LiteRT (v2.3, formerly TensorFlow Lite)**: Multi-Graph pipelines, GPU delegate acceleration, LiteRT-LM for mobile text models.
+- **Google AI Edge LiteRT (v2.5.0, formerly TensorFlow Lite)**: Multi-Graph pipelines, GPU delegate acceleration, LiteRT-LM for mobile text models.
 - **Apple MLX**: Metal GPU compute execution for Apple silicon (iOS).
 - **Speculative Turbo Decoding**: Paired draft-and-target model speculative drafting (e.g., Qwen 2.5 0.5B draft + Llama 3.2 1B target) producing measured 2x decoding throughput increases on mobile chips without VRAM exhaustion.
 - **On-Device Diffusion**: 4-step image synthesis on mobile GPUs using Bonsai Image Ternary 4B with thermal throttling safeguards.
@@ -185,9 +185,10 @@
   - **29-Achievement Multi-Tiered Progression Engine**: Evaluated by a single pure-function derived unlock engine (`AchievementUnlockComputation`) that backfills retroactive awards upon tier level-ups.
   - **Sensory & Accessibility Safety Suite**: Built-in photo-sensitive and reduced-motion safety mode, granular SFX/music sliders, and adaptive haptic feedback intensity.
   - **Native Android TV Support**: Full 10-foot television experience with Leanback manifest entries, D-pad remote navigation (Down to fire, Up to boost), and living-room TV ad gating.
+  - **Optional Ad-Free Purchases & Legal Parity**: Optional one-time purchase or monthly/yearly subscription to remove ads on mobile (no ads on Android TV), with localized purchase terms in English, German, and Spanish (`2027-01-01`) and updated privacy disclosures (`2026-12-30`).
 
 ### 3. Open Store - TV Apps & Launcher for Android TV
-- **Status**: Live on Google Play (`v1.0.8` Build 15, tagged on `main` / `tv:internal`, moving to production; `v1.0.9` in dev) exclusively for Android TV and Google TV
+- **Status**: `v1.0.8` (Build 15, tagged on `main` / `tv:internal`, moving to production; `v1.0.9` in dev) exclusively for Android TV and Google TV
 - **Google Play Link**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Icon**: https://deardhruv.com/images/openstore-icon.png
 - **Architecture Role**: Author & Lead Engineer

@@ -34,7 +34,7 @@ function contrastRatio(hex1, hex2) {
 }
 
 const tokenPairs = [
-  // Palette 1: Precision Cyan / Slate (Default)
+  // Palette 1: Precision Cyan / Slate
   { palette: 'Precision Cyan', theme: 'Dark', role: 'Primary Body Text', fg: '#f8fafc', bg: '#090d16', minRatio: 4.5 },
   { palette: 'Precision Cyan', theme: 'Dark', role: 'Secondary Text', fg: '#94a3b8', bg: '#090d16', minRatio: 4.5 },
   { palette: 'Precision Cyan', theme: 'Dark', role: 'Muted Text / Metadata', fg: '#94a3b8', bg: '#090d16', minRatio: 4.5 },

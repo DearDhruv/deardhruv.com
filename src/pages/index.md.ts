@@ -35,7 +35,7 @@ export const GET: APIRoute = async () => {
 ## Verified Profiles & Networks
 
 - **GitHub**: https://github.com/DearDhruv
-- **LinkedIn**: https://www.linkedin.com/in/deardhruv
+- **LinkedIn**: https://www.linkedin.com/in/deardhruv/
 - **X (Twitter)**: https://x.com/DearDhruv
 - **Google Play Developer**: https://play.google.com/store/apps/dev?id=5177092407740817842
 - **Hugging Face**: https://huggingface.co/deardhruv
@@ -75,7 +75,7 @@ export const GET: APIRoute = async () => {
   - Shared pure-Kotlin deterministic physics loop at 60 to 120 FPS across Android, Android TV, and iOS.
   - Conflict-free cloud sync engine with transactional merges on Cloud Firestore and PII-scrubbed Crashlytics error reporting.
   - Native In-App Review (Play Review API & StoreKit) with TV/quota fallback dialogs, 3 languages (EN/DE/ES), and 29 achievements.
-  - Offline run starts from Home, Google UMP ad consent & Privacy Options on Android, iOS ATT / App Check / encrypted wallet, and sensory accessibility suite.
+  - Optional ad-free purchases and subscriptions (one-time or monthly/yearly, terms in EN/DE/ES), offline run starts from Home, Google UMP ad consent & Privacy Options on Android, iOS ATT / App Check / encrypted wallet, and sensory accessibility suite.
 
 ### 3. Open Store - TV Apps & Launcher (Android TV / Google TV)
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore

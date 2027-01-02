@@ -15,7 +15,7 @@
   - Android Testing Invite (Firebase App Distribution, 18+): https://appdistribution.firebase.dev/i/a2446262425ddbc3
   - Distribution, Safety & Legal: https://deardhruv.com/other/ai-playground/
   - Brand Icon: https://deardhruv.com/images/ai-playground-icon.svg | Feature Graphic: https://deardhruv.com/images/ai-playground-feature.png
-- [VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue): Fast-paced arcade action game (`v0.1.9` Stable, `v0.1.10` prepared) engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Java 25) for Android, Android TV, and iOS. Features a shared deterministic game loop (60–120 FPS), Boost & Overdrive speed surges, Cloud Firestore schema v5 sync, native in-app reviews, UMP ad consent (no ads on TV), offline run starts, 3 languages (EN/DE/ES), and 29 achievements.
+- [VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue): Fast-paced arcade action game (`v0.1.9` Stable, `v0.1.10` prepared) engineered in Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Java 25) for Android, Android TV, and iOS. Features a shared deterministic game loop (60–120 FPS), Boost & Overdrive speed surges, Cloud Firestore schema v5 sync, native in-app reviews, UMP ad consent (no ads on TV), optional ad-free purchases & subscriptions (terms in EN/DE/ES), offline run starts, 3 languages (EN/DE/ES), and 29 achievements.
   - Google Play: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue | Icon: https://deardhruv.com/images/velocihue-icon.png
 - [Open Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore): Fast, ad-free companion, smart app launcher, and storage health dashboard (`v1.0.8` Build 15, moving to production; `v1.0.9` in dev) crafted exclusively for Android TV and Google TV. Built with Kotlin 2.5.0 / Java 25 and Jetpack Compose for TV (AndroidX TV Material 3). Features an instant Google Play Store gateway, installed TV apps drawer with real-time remote search, reorderable pinned favorites shelf (up to 6 apps), storage health monitoring, 10 OLED dark themes, 10 languages with native RTL support, native Compose legal reader (no WebView), and Firebase Analytics/Crashlytics with an in-app Share Usage Data opt-out switch.
   - Google Play: https://play.google.com/store/apps/details?id=com.deardhruv.openstore | Icon: https://deardhruv.com/images/openstore-icon.png
@@ -40,7 +40,7 @@ A 9-part featurewise engineering series detailing how AI Playground v1.0.0 runs 
 - High-Resolution Profile Photo: https://deardhruv.com/pp/pro_pic.jpg
 - Résumé (PDF): https://deardhruv.com/resume.pdf
 - GitHub: https://github.com/DearDhruv
-- LinkedIn: https://www.linkedin.com/in/deardhruv
+- LinkedIn: https://www.linkedin.com/in/deardhruv/
 - X / Twitter: https://x.com/DearDhruv
 - Google Play Developer: https://play.google.com/store/apps/dev?id=5177092407740817842
 - Hugging Face: https://huggingface.co/deardhruv

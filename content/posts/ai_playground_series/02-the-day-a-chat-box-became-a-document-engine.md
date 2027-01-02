@@ -19,7 +19,7 @@ Rather than pulling heavy native office libraries or cloud document APIs into th
 ### Core Pipeline Stages
 
 ```mermaid
-flowchart LR
+flowchart TD
     File["User File / Uri"] --> Magic["Magic-Byte & Identity Hash"]
     Magic --> Gate["Intake & Size Guard"]
     Gate --> Unzip["Pure RFC 1951 Deflate / ZIP"]

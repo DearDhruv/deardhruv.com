@@ -197,7 +197,7 @@ for (const filePath of htmlFiles) {
     relPath
   );
 
-  // 10. Duplicate IDs
+  // 11. Duplicate IDs
   const idMatches = [...content.matchAll(/\bid=["']([^"'\s>]+)["']/gi)].map(m => m[1]);
   const seenIds = new Set();
   const duplicateIds = new Set();
@@ -213,14 +213,25 @@ for (const filePath of htmlFiles) {
     relPath
   );
 
-  // 11. No illegal nested interactive elements
+  // 12. No illegal nested interactive elements
   const nestedLinks = /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/gi.test(content);
   assert(!nestedLinks, 'Zero illegal nested <a> tags', relPath);
 
   const nestedButtons = /<button\b[^>]*>(?:(?!<\/button>)[\s\S])*?<button\b/gi.test(content);
   assert(!nestedButtons, 'Zero illegal nested <button> tags', relPath);
 
-  // 12. Valid JSON-LD
+  // 13. Valid ISO 8601 datetime attribute on <time datetime="...">
+  const timeMatches = [...content.matchAll(/<time\b[^>]*\bdatetime=["']([^"']+)["']/gi)];
+  const invalidTimes = timeMatches
+    .map(m => m[1])
+    .filter(dt => !/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/.test(dt));
+  assert(
+    invalidTimes.length === 0,
+    `All <time datetime> attributes use ISO 8601 format (${timeMatches.length} checked, invalid: ${invalidTimes.length === 0 ? '0' : invalidTimes.join(', ')})`,
+    relPath
+  );
+
+  // 14. Valid JSON-LD
   const jsonLdMatches = [...content.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   let jsonLdValid = true;
   for (const match of jsonLdMatches) {

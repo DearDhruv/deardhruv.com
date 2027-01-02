@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Complete Route and Content Regression Gate
- * Validates 100% parity across all 38 legacy routes, 7 static assets,
+ * Validates 100% parity across all 39 legacy routes, 7 static assets,
  * internal links, edge function rewrites, and content files against dist/.
  */
 const fs = require('fs');

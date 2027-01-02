@@ -29,9 +29,9 @@ Before deploying any release candidate to production, all of the following requi
   - Touch targets meet or exceed 44x44px.
 - [x] **WCAG 2.2 Level AA Contrast:** All color tokens meet or exceed 4.5:1 (verified up to 17.79:1) in both Dark and Light modes (`npm run test:contrast`).
 - [x] **Performance Budgets Verified:** (`npm run quality:perf`)
-  - Client JavaScript <= 5.0 KB uncompressed (currently 4.67 KB).
+  - Client JavaScript <= 5.0 KB uncompressed (currently 3.78 KB).
   - Client Hydration Runtime: **0.0 KB** (Zero framework code in `_astro/`).
-  - Total CSS <= 45.0 KB uncompressed (currently 44.94 KB).
+  - Total CSS <= 45.0 KB uncompressed (currently 43.76 KB).
   - Static HTML document size <= 100 KB per route.
 - [x] **Netlify Edge Negotiation:** Markdown content negotiation preserves query parameters and honors RFC 9110 quality weights (`npm run test:edge`).
 - [x] **Security & Secret Leaks:** (`npm run quality:security`)
@@ -74,10 +74,10 @@ Immediately upon deployment to the production edge CDN (<https://deardhruv.com>)
    - Verify `/about-us/` and `/about-hugo/` redirect cleanly to `/about/`.
 4. **Static Documents & Feeds:**
    - Verify `/resume.pdf`, `/sitemap.xml`, `/index.xml`, `/index.json`, `/llms.txt`.
-4. **404 Handling:**
+5. **404 Handling:**
    - Request non-existent URL (e.g., `/non-existent-route-smoke-check/`).
    - Confirm proper 404 status code returned (not a soft-200) with custom 404 HTML body.
-5. **Content Negotiation Test:**
+6. **Content Negotiation Test:**
    - `curl -H "Accept: text/markdown" https://deardhruv.com/` returns Markdown representation.
 
 ---

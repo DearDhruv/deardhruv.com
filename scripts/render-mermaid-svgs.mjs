@@ -218,10 +218,22 @@ function renderSubgraphDiagram(graph, uid) {
     let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
     const sameRow = Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) < 20;
     if (sameRow) {
-      x1 = a.x + a.w; y1 = a.y + a.h / 2;
-      x2 = b.x - 2; y2 = b.y + b.h / 2;
-      const mx = (x1 + x2) / 2;
-      cx1 = mx; cy1 = y1; cx2 = mx; cy2 = y2;
+      const skipsNode = nodes.some(n =>
+        n.id !== e.from && n.id !== e.to &&
+        Math.abs((n.y + n.h / 2) - (a.y + a.h / 2)) < 20 &&
+        n.x > Math.min(a.x, b.x) && n.x < Math.max(a.x, b.x)
+      );
+      if (skipsNode) {
+        x1 = a.x + a.w / 2; y1 = a.y + a.h;
+        x2 = b.x + b.w / 2; y2 = b.y + b.h + 2;
+        const arcY = Math.max(a.y + a.h, b.y + b.h) + 18;
+        cx1 = x1; cy1 = arcY; cx2 = x2; cy2 = arcY;
+      } else {
+        x1 = a.x + a.w; y1 = a.y + a.h / 2;
+        x2 = b.x - 2; y2 = b.y + b.h / 2;
+        const mx = (x1 + x2) / 2;
+        cx1 = mx; cy1 = y1; cx2 = mx; cy2 = y2;
+      }
     } else {
       x1 = a.x + a.w / 2; y1 = a.y + a.h;
       x2 = b.x + b.w / 2; y2 = b.y - 2;

@@ -1,20 +1,20 @@
 import type { Context } from "https://edge.netlify.com";
 
 function prefersMarkdown(acceptHeader: string | null): boolean {
-  if (!acceptHeader || !acceptHeader.includes("text/markdown")) {
+  if (!acceptHeader || !acceptHeader.toLowerCase().includes("text/markdown")) {
     return false;
   }
 
   try {
-    // Parse comma-separated MIME types with optional ;q= weights
+    // Parse comma-separated MIME types with optional ;q= weights (RFC 9110)
     const items = acceptHeader.split(",").map(part => {
       const [mime, ...params] = part.trim().split(";");
       let q = 1.0;
       for (const p of params) {
         const [k, v] = p.trim().split("=");
-        if (k && k.trim() === "q" && v) {
+        if (k && k.trim().toLowerCase() === "q" && v) {
           const parsed = parseFloat(v.trim());
-          if (!isNaN(parsed)) q = parsed;
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 1) q = parsed;
         }
       }
       return { mime: mime.trim().toLowerCase(), q };

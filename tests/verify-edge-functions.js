@@ -29,7 +29,7 @@ if (!fs.existsSync(PUBLIC_DIR)) {
 console.log(`🔍 Testing Netlify Edge Function: markdown-negotiation.ts against ${path.relative(ROOT_DIR, PUBLIC_DIR)}/...\n`);
 
 function prefersMarkdown(acceptHeader) {
-  if (!acceptHeader || !acceptHeader.includes("text/markdown")) {
+  if (!acceptHeader || !acceptHeader.toLowerCase().includes("text/markdown")) {
     return false;
   }
 
@@ -39,9 +39,9 @@ function prefersMarkdown(acceptHeader) {
       let q = 1.0;
       for (const p of params) {
         const [k, v] = p.trim().split("=");
-        if (k && k.trim() === "q" && v) {
+        if (k && k.trim().toLowerCase() === "q" && v) {
           const parsed = parseFloat(v.trim());
-          if (!isNaN(parsed)) q = parsed;
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 1) q = parsed;
         }
       }
       return { mime: mime.trim().toLowerCase(), q };
@@ -170,7 +170,14 @@ assert(nullByteReq === null, "Null byte sequence rejected by edge function");
 const malformedReq = runEdgeFunction("/about/", "text/markdown;invalid;q=;;=");
 assert(malformedReq !== null && malformedReq.status === 200, "Malformed Accept header parameter handled gracefully");
 
-// Test Case 4: Content negotiation for key canonical routes
+// Test Case 8: RFC 9110 case-insensitivity and q=0 exclusion
+const upperReq = runEdgeFunction("/about/", "TEXT/MARKDOWN;Q=0.9, TEXT/HTML;Q=0.5");
+assert(upperReq !== null && upperReq.status === 200, "Uppercase TEXT/MARKDOWN and Q= parameter handled per RFC 9110");
+
+const qZeroReq = runEdgeFunction("/about/", "text/markdown;q=0, text/html;q=1");
+assert(qZeroReq === null, "Request with text/markdown;q=0 does not rewrite to markdown");
+
+// Test Case 9: Content negotiation for key canonical routes
 const testRoutes = [
   "/",
   "/about/",

@@ -16,16 +16,16 @@ description = "Legal documentation, terms of service, and privacy policies for t
 
 This section contains all legal documentation and privacy policies for **VelociHue**, a high-speed color-matching reflex arcade game built with Kotlin Multiplatform and Compose Multiplatform for Android (phone, tablet, foldable, Android TV) and iOS by Dhruv Patel ([@DearDhruv](https://github.com/DearDhruv)).
 
-*Last updated: 2026-12-27*
+*Last updated: 2027-01-01*
 
 ---
 
 ## Legal Documents
 
 * **[Privacy Policy for VelociHue](/other/veloci-hue/privacy-policy-veloci-hue-game/)**  
-  Privacy information regarding Cloud Firestore sync, Google Play Games / Game Center sign-in, AdMob advertising (phone/tablet only; no ads on Android TV), Google UMP ad consent & Privacy Options, iOS App Tracking Transparency (ATT), Firebase Analytics/Crashlytics/Messaging, and parental privacy compliance.
+  Privacy information regarding Cloud Firestore sync, Google Play Games / Game Center sign-in, optional ad-free purchases & subscriptions, AdMob advertising (phone/tablet only; no ads on Android TV), Google UMP ad consent & Privacy Options, iOS App Tracking Transparency (ATT), Firebase Analytics/Crashlytics/Messaging, and parental privacy compliance. *(Effective 2026-12-30)*
 * **[Terms of Service for VelociHue](/other/veloci-hue/terms-veloci-hue/)**  
-  End-user terms, fair play guidelines, intellectual property ownership, and disclaimer of warranties.
+  End-user terms, optional ad-free purchases & subscriptions (in English, German, and Spanish), fair play guidelines, intellectual property ownership, and disclaimer of warranties. *(Effective 2027-01-01)*
 
 ---
 

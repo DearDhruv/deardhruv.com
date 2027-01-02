@@ -145,7 +145,7 @@ const personSchema = {
     'https://github.com/DearDhruv',
     'https://x.com/DearDhruv',
     'https://twitter.com/DearDhruv',
-    'https://www.linkedin.com/in/deardhruv',
+    'https://www.linkedin.com/in/deardhruv/',
     'https://instagram.com/deardhruv',
     'https://about.me/deardhruv',
     'https://huggingface.co/deardhruv',
@@ -232,7 +232,7 @@ if (ogType === 'article') {
     ],
     isAccessibleForFree: 'True',
     copyrightHolder: { '@id': `${siteOrigin}/#person` },
-    copyrightYear: 2026,
+    copyrightYear: publishedTime ? new Date(publishedTime).getUTCFullYear() : 2026,
     keywords: tags,
     articleSection: 'Mobile Systems & On-Device AI',
     proficiencyLevel: 'Expert',
@@ -431,7 +431,9 @@ const jsonLdGraph = {
   )}
   <meta property="og:image:type" content={resolvedOgImageType}>
   <meta property="og:image:alt" content={resolvedOgImageAlt}>
-  <meta property="profile:username" content="DearDhruv">
+  {(ogType === 'profile' || normalizedPath === '/' || normalizedPath === '/about/' || normalizedPath === '/portfolio/') && (
+    <meta property="profile:username" content="DearDhruv">
+  )}
 
   {ogType === 'article' && publishedTime && (
     <meta property="article:published_time" content={publishedTime}>
