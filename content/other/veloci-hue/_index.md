@@ -10,7 +10,7 @@ description = "Legal documentation, terms of service, and privacy policies for t
   </picture>
   <div>
     <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.25;">VelociHue: Color Match Arcade</div>
-    <div style="color: var(--color-text-secondary); font-size: 0.95rem;"><code>com.deardhruv.velocihue</code> &middot; v0.1.9 Stable (v0.1.10 prepared) &middot; Android, Android TV &amp; iOS</div>
+    <div style="color: var(--color-text-secondary); font-size: 0.95rem;"><code>com.deardhruv.velocihue</code> &middot; v0.1.13 Production (v0.1.14 in dev) &middot; Android, Android TV &amp; iOS</div>
   </div>
 </div>
 

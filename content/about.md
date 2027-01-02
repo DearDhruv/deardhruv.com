@@ -12,7 +12,7 @@ I'm **Dhruv Patel** (known online as **DearDhruv**), a Lead Android Engineer, An
 
 Currently, I serve as a **Lead Android Engineer at IMPACT Commerce**, where I work on digital commerce applications, custom Android OS touch hardware, and point-of-sale integrations.
 
-Beyond enterprise systems, I design and build independent open-source products. Three projects where I've documented my work in detail are **[AI Playground](/other/ai-playground/)**, an on-device mobile workstation for running local LLMs and curated diffusion models (`v1.0.0` released via **Firebase App Distribution**, `v1.0.1` in development, **18+** only; no longer on Google Play), **[VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue)**, a fast-paced arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS (`v0.1.9` Stable, `v0.1.10` prepared), and **[Open Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore)**, a fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (`v1.0.8` Build 15, moving to production; `v1.0.9` in development).
+Beyond enterprise systems, I design and build independent products. Three projects where I've documented my work in detail are **[AI Playground](/other/ai-playground/)**, an on-device mobile workstation for running local LLMs and curated diffusion models (`v1.0.0` released via **Firebase App Distribution**, `v1.0.1` in development, **18+** only; no longer on Google Play), **[VelociHue](https://play.google.com/store/apps/details?id=com.deardhruv.velocihue)**, a fast-paced arcade action game engineered in Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS (`v0.1.13` Production, `v0.1.14` in development), and **[Open Store](https://play.google.com/store/apps/details?id=com.deardhruv.openstore)**, a fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (`v1.0.8` Build 15 Production; `v1.0.9` Build 16 in development).
 
 👉 **Portfolio:** [Explore engineering highlights and employer case studies](/portfolio/)
 
@@ -66,6 +66,7 @@ Working with physical point-of-sale peripherals (receipt printers, payment termi
 
 I regularly speak with the developer community at Google Developer Group (GDG) DevFest conferences:
 
+- **Nov 2026:** *Prototyping & Production Hardening* at GDG DevFest Rajkot, India (Hands-on workshop covering AI-assisted prototyping in Google AI Studio, repository-level architecture rules, R8 hardening, and live Google Play deployment).
 - **Dec 2025:** *Jetpack Compose - Game changing features* at GDG DevFest Surat, India (Deep dive into Navigation 3, adaptive layouts, performance boosts, and Accessibility).
 - **Nov 2025:** *Android 17 Mandates Adaptive Layouts* at GDG DevFest Ahmedabad, India (Adaptive UI architecture using window size classes across phones, foldables, tablets, and desktop windows).
 - **Jun 2022:** *What's new in Android* at Gandhinagar, India (Technical overview of APIs and system capabilities introduced in Android 13).

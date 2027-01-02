@@ -171,7 +171,7 @@
   - *Integration*: System-wide text selection action (`ACTION_PROCESS_TEXT`), context-aware smart clipboard detection (20+ chars) with one-tap action pills, offline touch-to-talk speech-to-text, and 11 localized languages with native RTL support.
 
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
-- **Status**: Live on Google Play (`v0.1.9` Stable; `v0.1.10` prepared for Android & Android TV); iOS parity complete
+- **Status**: Live on Google Play (`v0.1.13` Production; `v0.1.14` in dev for Android & Android TV); iOS parity complete
 - **Google Play Link**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Icon**: https://deardhruv.com/images/velocihue-icon.png
 - **Architecture Role**: Director & Lead Engineer
@@ -188,7 +188,7 @@
   - **Optional Ad-Free Purchases & Legal Parity**: Optional one-time purchase or monthly/yearly subscription to remove ads on mobile (no ads on Android TV), with localized purchase terms in English, German, and Spanish (`2027-01-01`) and updated privacy disclosures (`2026-12-30`).
 
 ### 3. Open Store - TV Apps & Launcher for Android TV
-- **Status**: `v1.0.8` (Build 15, tagged on `main` / `tv:internal`, moving to production; `v1.0.9` in dev) exclusively for Android TV and Google TV
+- **Status**: Live on Google Play (`v1.0.8` Build 15 Production; `v1.0.9` Build 16 in dev) exclusively for Android TV and Google TV
 - **Google Play Link**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Icon**: https://deardhruv.com/images/openstore-icon.png
 - **Architecture Role**: Author & Lead Engineer
@@ -261,28 +261,31 @@ A technical publication by Dhruv Patel documenting every subsystem, incident, gu
 
 Dhruv Patel is an active speaker in the developer ecosystem, frequently presenting at Google Developer Group (GDG) DevFest conferences:
 
-1. **December 2025: "Jetpack Compose - Game Changing Features"**
+1. **November 2026: "Prototyping & Production Hardening" (Hands-on Workshop)**
+   - *Event*: GDG DevFest Rajkot, India
+   - *Topics*: AI-assisted prototyping in Google AI Studio, repository-level architecture rules, R8 hardening, and live Google Play deployment.
+2. **December 2025: "Jetpack Compose - Game Changing Features"**
    - *Event*: GDG DevFest Surat, India
    - *Topics*: Jetpack Navigation 3, Compose Multiplatform, adaptive layouts, rendering optimizations, and accessibility APIs.
-2. **November 2025: "Android 17 Mandates Adaptive Layouts"**
+3. **November 2025: "Android 17 Mandates Adaptive Layouts"**
    - *Event*: GDG DevFest Ahmedabad, India
    - *Topics*: Designing responsive UIs across phones, foldables, tablets, and desktop windows using Window Size Classes.
-3. **June 2022: "What's New in Android"**
+4. **June 2022: "What's New in Android"**
    - *Event*: Gandhinagar, India
    - *Topics*: Comprehensive technical overview of runtime APIs and privacy features introduced in Android 13.
-4. **September 2019: "UI & UX with Ease for Mobile"**
+5. **September 2019: "UI & UX with Ease for Mobile"**
    - *Event*: GDG DevFest Surat, India
    - *Topics*: Multi-screen responsive layout strategies and cross-form-factor user experience design.
-5. **September 2019: "UI & UX with Ease for Mobile"**
+6. **September 2019: "UI & UX with Ease for Mobile"**
    - *Event*: GDG DevFest Rajkot, India
    - *Topics*: Fluid animations, responsive design systems, and mobile typography.
-6. **September 2018: "Android Jetpack - Slices"**
+7. **September 2018: "Android Jetpack - Slices"**
    - *Event*: GDG DevFest Ahmedabad, India
    - *Topics*: Deep architectural overview and live implementation demo of Android Slices.
-7. **February 2018: "DialogFlow Chatbot Workshop"**
+8. **February 2018: "DialogFlow Chatbot Workshop"**
    - *Event*: Gujarat State Student Convention (GSSC 2018), Anand, India
    - *Topics*: Natural language processing and conversational agent development.
-8. **February 2018: "DialogFlow Workshop"**
+9. **February 2018: "DialogFlow Workshop"**
    - *Event*: Rajkot, India
    - *Topics*: Practical intents, entities, and conversational design for mobile integrations.
 
@@ -315,7 +318,7 @@ AI Playground (`com.deardhruv.aiplayground`, **v1.0.0** / `261227002` released o
 VelociHue is a high-framerate arcade action game built with Kotlin Multiplatform and Compose Multiplatform for Android, Android TV, and iOS. It runs a shared deterministic physics loop at 60 to 120 FPS, features Cloud Firestore Schema v5 synchronization with 3-way union merge, and provides a 29-achievement progression engine with photo-sensitive and reduced-motion accessibility modes.
 
 ### Q: What is Open Store?
-Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free companion, smart app launcher, and storage health dashboard built with Kotlin 2.5.0 and Jetpack Compose for TV exclusively for Android TV and Google TV (`v1.0.8` Build 15, moving to production; `v1.0.9` in dev). Key architectural features:
+Open Store: TV Apps & Launcher (`com.deardhruv.openstore`) is a fast, ad-free companion, smart app launcher, and storage health dashboard built with Kotlin 2.5.0 and Jetpack Compose for TV exclusively for Android TV and Google TV (`v1.0.8` Build 15 Production; `v1.0.9` Build 16 in dev). Key architectural features:
 1. **Google Play Store Gateway**: Direct, instant launch pathways to the official TV Google Play Store, bypassing multi-step OS navigation.
 2. **Lean TV Apps Drawer & Favorites**: Clean, high-contrast application shelf with D-pad search, 3-way sorting, reorderable pinned favorites, live app change detection, and system app discovery.
 3. **Storage Health Monitor**: Real-time internal storage monitoring gauge designed for low-capacity television flash storage.

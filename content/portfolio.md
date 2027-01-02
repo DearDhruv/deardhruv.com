@@ -57,7 +57,7 @@ No longer distributed on Google Play. Android builds ship directly via **Firebas
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 **Role:** Director & Lead Engineer  
 **Tech:** Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Material 3 1.13.0, Java 25, AGP 9.5.3), Target SDK 37 (Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0, SwiftUI & Metal)  
-**Status:** Live on Google Play (v0.1.9 Stable; v0.1.10 prepared) &middot; Android TV Live &middot; iOS Parity Complete
+**Status:** Live on Google Play (v0.1.13 Production; v0.1.14 in dev) &middot; Android TV Live &middot; iOS Parity Complete
 
 A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose Multiplatform, shipping natively on Android and Android TV with shared physics and deterministic progression logic across platforms.
 
@@ -79,7 +79,7 @@ A fast-paced arcade action game engineered with Kotlin Multiplatform and Compose
 ### 3. Open Store - TV Apps & Launcher for Android TV
 **Role:** Author & Lead Engineer  
 **Tech:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
-**Status:** v1.0.8 (Build 15, tagged on `main` / `tv:internal`, moving to production; v1.0.9 in dev) &middot; Exclusively for Android TV & Google TV
+**Status:** Live on Google Play (v1.0.8 Build 15 Production; v1.0.9 Build 16 in dev) &middot; Exclusively for Android TV & Google TV
 
 A fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV, providing an instant gateway to open the Google Play Store, manage installed apps, monitor storage health, and navigate living-room settings with **no advertisements** and transparent Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out switch).
 
@@ -183,6 +183,7 @@ Built early commercial Android applications, interactive 2D mobile games, and co
 
 I regularly speak at Google Developer Group (GDG) DevFest conferences and technical symposiums:
 
+- **Nov 2026:** *Prototyping & Production Hardening* at GDG DevFest Rajkot, India (Hands-on workshop covering AI-assisted prototyping in Google AI Studio, repository-level architecture rules, R8 hardening, and live Google Play deployment).
 - **Dec 2025:** *Jetpack Compose - Game changing features* at GDG DevFest Surat, India (Deep dive into Navigation 3, adaptive layouts, performance boosts, and Accessibility).
 - **Nov 2025:** *Android 17 Mandates Adaptive Layouts* at GDG DevFest Ahmedabad, India (Adaptive UI architecture using window size classes across phones, foldables, tablets, and desktop windows).
 - **Jun 2022:** *What's new in Android* at Gandhinagar, India (Technical overview of APIs and system capabilities introduced in Android 13).

@@ -69,7 +69,7 @@ export const GET: APIRoute = async () => {
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.velocihue
 - **Icon**: https://deardhruv.com/images/velocihue-icon.png
-- **Status**: v0.1.9 Stable (v0.1.10 prepared)
+- **Status**: v0.1.13 Production (v0.1.14 in dev)
 - **Stack**: Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Java 25), Target SDK 37 (Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent; no ads on TV), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0)
 - **Key Innovations**:
   - Shared pure-Kotlin deterministic physics loop at 60 to 120 FPS across Android, Android TV, and iOS.
@@ -80,7 +80,7 @@ export const GET: APIRoute = async () => {
 ### 3. Open Store - TV Apps & Launcher (Android TV / Google TV)
 - **Google Play**: https://play.google.com/store/apps/details?id=com.deardhruv.openstore
 - **Icon**: https://deardhruv.com/images/openstore-icon.png
-- **Status**: v1.0.8 (Build 15, tagged on \`main\` / \`tv:internal\`, moving to production; v1.0.9 in dev)
+- **Status**: v1.0.8 (Build 15, Live on Google Play Production; v1.0.9 Build 16 in dev)
 - **Stack**: Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37, Min SDK 24
 - **Key Innovations**:
   - Direct 1-click Google Play Store gateway bypassing multi-step television OS menus.
@@ -115,6 +115,7 @@ export const GET: APIRoute = async () => {
 
 ## Developer Conference Talks & Speaking Engagements
 
+- **Nov 2026**: *Prototyping & Production Hardening* at GDG DevFest Rajkot (Hands-on workshop: AI-assisted prototyping in Google AI Studio, repository-level architecture rules, R8 hardening, and live Google Play deployment).
 - **Dec 2025**: *Jetpack Compose - Game changing features* at GDG DevFest Surat (Navigation 3, adaptive layouts, performance, accessibility).
 - **Nov 2025**: *Android 17 Mandates Adaptive Layouts* at GDG DevFest Ahmedabad (Window size classes, foldables, tablets, desktop windows).
 - **Jun 2022**: *What's new in Android* at Gandhinagar (Android 13 APIs & runtime capabilities).

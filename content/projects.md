@@ -82,7 +82,7 @@ flowchart TD
 ### 2. VelociHue - High-Framerate Arcade Game in KMP
 
 **Summary:** A fast-paced arcade action game engineered to prove that Kotlin Multiplatform and Compose Multiplatform can deliver fluid 60-120 FPS gameplay across phones, tablets, and TVs.  
-**Role:** Director & Lead Engineer &middot; **Status:** Live on Google Play (v0.1.9 Stable; v0.1.10 prepared) &middot; Android TV Live &middot; iOS Parity Complete  
+**Role:** Director & Lead Engineer &middot; **Status:** Live on Google Play (v0.1.13 Production; v0.1.14 in dev) &middot; Android TV Live &middot; iOS Parity Complete  
 **Stack:** Kotlin Multiplatform (Kotlin 2.5.0, CMP 1.13.0, Material 3 1.13.0, Java 25, Gradle 9.9.4, AGP 9.5.3), Target SDK 37 (Android 17, Min SDK 28), Cloud Firestore (Schema v5, Firebase BoM 35.3.0), AdMob 25.6.0 (UMP Consent), Android TV (Leanback & D-pad), iOS (Swift Packages, Firebase 13.3.0, AdMob 13.13.0, SwiftUI & Metal)  
 
 #### The Problem
@@ -108,7 +108,7 @@ Cross-platform toolkits often struggle with consistent high-framerate rendering 
 ### 3. Open Store - TV Apps & Launcher for Android TV
 
 **Summary:** A lightweight, privacy-first companion, smart launcher, and app hub engineered specifically for Android TV and Google TV devices.  
-**Role:** Author & Lead Engineer &middot; **Status:** v1.0.8 (Build 15, tagged on `main` / `tv:internal`, moving to production; v1.0.9 in dev) &middot; Exclusively for Android TV & Google TV  
+**Role:** Author & Lead Engineer &middot; **Status:** Live on Google Play (v1.0.8 Build 15 Production; v1.0.9 Build 16 in dev) &middot; Exclusively for Android TV & Google TV  
 **Stack:** Kotlin 2.5.0 / Java 25, Gradle 9.9.4, AGP 9.5.3, Jetpack Compose for TV (AndroidX TV Material 3), Target SDK 37 (Android 17, Min SDK 24), Android TV (Leanback), R8 Minification, Background Concurrency (`Dispatchers.IO`)  
 
 #### The Problem
@@ -214,5 +214,5 @@ On Android TV and Google TV devices (such as Chromecast with Google TV or smart 
 ## 🌐 Open Source & Community Leadership
 
 - **GitHub Ecosystem:** Active contributor and maintainer at [@DearDhruv](https://github.com/DearDhruv).
-- **Conference Speaker:** Regular technical speaker at GDG DevFest conferences across India on topics including Jetpack Compose Navigation 3, Android 17 Adaptive Layouts, and on-device AI runtimes.
+- **Conference Speaker:** Regular technical speaker at GDG DevFest conferences across India on topics including AI-assisted Prototyping & Production Hardening, Jetpack Compose Navigation 3, Android 17 Adaptive Layouts, and on-device AI runtimes.
 - **Beyond the Model:** Author of the 9-part featurewise engineering series covering AI Playground v1.0.0 architecture, incidents, Policy A3 safety, and release engineering.

@@ -32,7 +32,7 @@ An on-device generative AI application designed to run large language models, do
 
 ### 2. Open Store
 
-A fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (`v1.0.8` Build 15, moving to production; `v1.0.9` in dev). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with **no advertisements** and Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out toggle).
+A fast, ad-free companion, smart app launcher, and storage health dashboard crafted exclusively for Android TV and Google TV (`v1.0.8` Build 15 Production; `v1.0.9` Build 16 in dev). Built with Kotlin 2.5 and Jetpack Compose for TV, it provides an instant 1-click gateway to launch the Google Play Store, manage installed TV apps, monitor device storage, and customize living-room shortcuts with **no advertisements** and Firebase Analytics/Crashlytics (with an in-app **Share Usage Data** opt-out toggle).
 
 * **[Open Store Privacy Policy](/other/open-store-app/privacy-policy-open-store-app/)**  
   Discloses Firebase Analytics (including `AD_ID`), Firebase Crashlytics, recorded event parameters (launched package names, storage metrics, theme/language choices), the **Share Usage Data** toggle, and Auto Backup scope.
@@ -45,7 +45,7 @@ A fast, ad-free companion, smart app launcher, and storage health dashboard craf
 
 ### 3. VelociHue
 
-A fast-paced arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5, Compose Multiplatform 1.13) for Android, Android TV, and iOS (`v0.1.9` Stable, `v0.1.10` prepared). It runs a shared deterministic physics loop at 60-120 FPS, features Cloud Firestore schema v5 synchronization, Boost and Overdrive speed surges, native in-app reviews, and 29 achievements.
+A fast-paced arcade action game engineered in Kotlin Multiplatform (Kotlin 2.5, Compose Multiplatform 1.13) for Android, Android TV, and iOS (`v0.1.13` Production, `v0.1.14` in dev). It runs a shared deterministic physics loop at 60-120 FPS, features redesigned menus and 3 arenas, Cloud Firestore schema v5 synchronization, Boost and Overdrive speed surges, native in-app reviews, and 29 achievements.
 
 * **[VelociHue Privacy Policy](/other/veloci-hue/privacy-policy-veloci-hue-game/)**  
   Covers Google Play Games / Game Center, Cloud Firestore sync, optional ad-free purchases & subscriptions, AdMob advertising with UMP consent & Privacy Options (no ads on TV), iOS ATT, Firebase Cloud Messaging, and Crashlytics. *(Effective 2026-12-30)*
